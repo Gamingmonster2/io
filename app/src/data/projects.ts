@@ -1,104 +1,130 @@
-export type ProjectStatus = "live" | "legacy" | "soon";
+﻿export type ProjectStatus = "live" | "legacy" | "soon";
+export type Category = "islamic" | "ai" | "tools" | "maps" | "design" | "dev" | "games" | "business" | "archive";
 
 export interface Project {
   slug: string;
   letter: string;
-  /** Original domain or existing subdomain label */
   oldDomain: string;
   name: string;
   nameAr: string;
+  desc: string;
+  category: Category;
   kind: "app" | "legacy" | "external";
   status: ProjectStatus;
   href?: string;
   note?: string;
 }
 
+export const CATEGORIES: { id: Category; name: string; hint: string }[] = [
+  { id: "islamic", name: "إسلامي", hint: "قرآن، حديث، فتاوى" },
+  { id: "ai", name: "ذكاء اصطناعي", hint: "وكلاء وأدوات ذكية" },
+  { id: "tools", name: "أدوات", hint: "خدمات يومية سريعة" },
+  { id: "maps", name: "خرائط وملاحة", hint: "جغرافيا وطقس وطيران" },
+  { id: "design", name: "تصميم وهوية", hint: "شعارات وقوالب" },
+  { id: "dev", name: "تطوير", hint: "برمجة وبناء مواقع" },
+  { id: "games", name: "تجارب وألعاب", hint: "مختبرات وتجارب" },
+  { id: "business", name: "أعمال ونطاقات", hint: "خدمات وأصول رقمية" },
+  { id: "archive", name: "أرشيف", hint: "مشاريع محفوظة" },
+];
+
 export const PROJECTS: Project[] = [
-  { slug: "a", letter: "A", oldDomain: "a.plc.ly", name: "A Tools", nameAr: "أدوات", kind: "legacy", status: "soon" },
-  { slug: "ai", letter: "A", oldDomain: "ai.org.ly", name: "AI Index", nameAr: "فهرس المعرفة", kind: "legacy", status: "soon" },
-  { slug: "at", letter: "A", oldDomain: "at.com.ly", name: "NeuroStrike", nameAr: "نيورو سترايك", kind: "legacy", status: "soon" },
-  { slug: "agent", letter: "A", oldDomain: "agent.to.com.ly", name: "TO Agent", nameAr: "الوكيل الذكي وتحليل البيانات", kind: "external", status: "live", href: "https://agent.to.com.ly" },
+  { slug: "a", letter: "A", oldDomain: "a.plc.ly", name: "A Tools", nameAr: "أدوات A", desc: "مجموعة أدوات ويب سريعة في مكان واحد.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "ai", letter: "A", oldDomain: "ai.org.ly", name: "AI Index", nameAr: "فهرس المعرفة", desc: "فهرس معرفي ذكي يجمّع موضوعات مفيدة.", category: "ai", kind: "legacy", status: "soon" },
+  { slug: "at", letter: "A", oldDomain: "at.com.ly", name: "NeuroStrike", nameAr: "نيورو سترايك", desc: "لعبة تدريب ملاكمة تفاعلية.", category: "games", kind: "legacy", status: "soon" },
+  { slug: "agent", letter: "A", oldDomain: "agent.to.com.ly", name: "TO Agent", nameAr: "وكيل TO", desc: "وكيل ذكي لتحليل البيانات وتنفيذ المهام.", category: "ai", kind: "external", status: "live", href: "https://agent.to.com.ly" },
 
-  { slug: "b", letter: "B", oldDomain: "b.com.ly", name: "B Design", nameAr: "تصميم", kind: "legacy", status: "soon" },
-  { slug: "browser", letter: "B", oldDomain: "browser.com.ly", name: "Browser", nameAr: "متصفح AI", kind: "legacy", status: "soon" },
-  { slug: "bukhari", letter: "B", oldDomain: "bukhari.to.com.ly", name: "Bukhari", nameAr: "صحيح البخاري", kind: "external", status: "live", href: "https://bukhari.to.com.ly" },
-  { slug: "brand", letter: "B", oldDomain: "brand.to.com.ly", name: "Brand Tester", nameAr: "اختبار الهوية البصرية", kind: "external", status: "live", href: "https://brand.to.com.ly" },
+  { slug: "b", letter: "B", oldDomain: "b.com.ly", name: "B Design", nameAr: "تصميم B", desc: "تصميم منشورات وصور سوشيال بسرعة.", category: "design", kind: "legacy", status: "soon" },
+  { slug: "browser", letter: "B", oldDomain: "browser.com.ly", name: "Browser", nameAr: "متصفح AI", desc: "مساحة تصفح وبحث بمساعدة الذكاء الاصطناعي.", category: "ai", kind: "legacy", status: "soon" },
+  { slug: "bukhari", letter: "B", oldDomain: "bukhari.to.com.ly", name: "Bukhari", nameAr: "صحيح البخاري", desc: "تصفح الأحاديث النبوية من صحيح البخاري.", category: "islamic", kind: "external", status: "live", href: "https://bukhari.to.com.ly" },
+  { slug: "brand", letter: "B", oldDomain: "brand.to.com.ly", name: "Brand Tester", nameAr: "اختبار الهوية", desc: "تجربة ومعاينة الهوية البصرية.", category: "design", kind: "external", status: "live", href: "https://brand.to.com.ly" },
 
-  { slug: "code", letter: "C", oldDomain: "code.com.ly", name: "Code", nameAr: "أدوات المطور", kind: "legacy", status: "soon" },
-  { slug: "coin", letter: "C", oldDomain: "coin.com.ly", name: "Coin", nameAr: "الذهب والعملات", kind: "legacy", status: "soon" },
-  { slug: "compass", letter: "C", oldDomain: "compass.org.ly", name: "Compass", nameAr: "بوصلة القبلة", kind: "legacy", status: "soon" },
-  { slug: "com", letter: "C", oldDomain: "com.net.ly", name: "Solutions Code", nameAr: "مساحة AI", kind: "legacy", status: "soon" },
-  { slug: "ck", letter: "C", oldDomain: "ck.to.com.ly", name: "CKeyboard", nameAr: "لوحة مفاتيح ذكية", kind: "external", status: "live", href: "https://ck.to.com.ly" },
+  { slug: "code", letter: "C", oldDomain: "code.com.ly", name: "Code", nameAr: "أدوات الكود", desc: "أدوات نص وكود للمطورين.", category: "dev", kind: "legacy", status: "soon" },
+  { slug: "coin", letter: "C", oldDomain: "coin.com.ly", name: "Coin", nameAr: "الذهب والعملات", desc: "متابعة أسعار الذهب والفضة والعملات.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "compass", letter: "C", oldDomain: "compass.org.ly", name: "Compass", nameAr: "بوصلة القبلة", desc: "تحديد اتجاه القبلة بدقة حسب موقعك.", category: "islamic", kind: "legacy", status: "soon" },
+  { slug: "com", letter: "C", oldDomain: "com.net.ly", name: "Solutions Code", nameAr: "مساحة حلول", desc: "مساحة عمل ذكية لتوليد وبناء الأكواد.", category: "dev", kind: "legacy", status: "soon" },
+  { slug: "ck", letter: "C", oldDomain: "ck.to.com.ly", name: "CKeyboard", nameAr: "لوحة CKeyboard", desc: "لوحة مفاتيح ذكية تدعم الإدخال الصوتي.", category: "tools", kind: "external", status: "live", href: "https://ck.to.com.ly" },
 
-  { slug: "dict", letter: "D", oldDomain: "dict.ly", name: "Dict", nameAr: "القاموس الذكي", kind: "legacy", status: "soon" },
-  { slug: "do", letter: "D", oldDomain: "do.com.ly", name: "Do", nameAr: "المفكرة", kind: "legacy", status: "soon" },
+  { slug: "dict", letter: "D", oldDomain: "dict.ly", name: "Dict", nameAr: "القاموس الذكي", desc: "قاموس وترجمة سريعة بكلمات وأمثلة.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "do", letter: "D", oldDomain: "do.com.ly", name: "Do", nameAr: "المفكرة", desc: "مفكرة نصوص عربية خفيفة تعمل بالمتصفح.", category: "tools", kind: "legacy", status: "soon" },
 
-  { slug: "easy", letter: "E", oldDomain: "easy.com.ly", name: "Easy", nameAr: "استوديو الخط", kind: "legacy", status: "soon" },
-  { slug: "explorer", letter: "E", oldDomain: "explorer.to.com.ly", name: "Blogger Explorer", nameAr: "محرك بحث المدونات", kind: "external", status: "live", href: "https://explorer.to.com.ly" },
+  { slug: "easy", letter: "E", oldDomain: "easy.com.ly", name: "Easy", nameAr: "استوديو الخط", desc: "تصميم مخطوطات وأغلفة بخطوط عربية.", category: "design", kind: "legacy", status: "soon" },
+  { slug: "explorer", letter: "E", oldDomain: "explorer.to.com.ly", name: "Blogger Explorer", nameAr: "مستكشف المدونات", desc: "بحث واستكشاف مدونات بلوجر.", category: "tools", kind: "external", status: "live", href: "https://explorer.to.com.ly" },
 
-  { slug: "f", letter: "F", oldDomain: "f.com.ly", name: "F-Checker", nameAr: "فحص الغذاء", kind: "app", status: "live", note: "كان سابقاً: f.com.ly" },
-  { slug: "fatwa", letter: "F", oldDomain: "fatwa.to.com.ly", name: "Fatwa", nameAr: "موسوعة الفتاوى", kind: "external", status: "live", href: "https://fatwa.to.com.ly" },
+  { slug: "f", letter: "F", oldDomain: "f.com.ly", name: "F-Checker", nameAr: "فاحص الغذاء", desc: "افحص الباركود أو رقم E لمعرفة المضافات والتنبيهات.", category: "tools", kind: "app", status: "live", note: "كان سابقاً: f.com.ly" },
+  { slug: "fatwa", letter: "F", oldDomain: "fatwa.to.com.ly", name: "Fatwa", nameAr: "موسوعة الفتاوى", desc: "أرشيف وبحث في الفتاوى.", category: "islamic", kind: "external", status: "live", href: "https://fatwa.to.com.ly" },
 
-  { slug: "g", letter: "G", oldDomain: "g.com.ly", name: "GeoPoint", nameAr: "جغرافيا", kind: "legacy", status: "soon" },
-  { slug: "gaza", letter: "G", oldDomain: "gaza.ly", name: "Gaza", nameAr: "ذاكرة غزة", kind: "legacy", status: "soon" },
-  { slug: "glob", letter: "G", oldDomain: "glob.ly", name: "Glob", nameAr: "هندسة معمارية", kind: "legacy", status: "soon" },
+  { slug: "g", letter: "G", oldDomain: "g.com.ly", name: "GeoPoint", nameAr: "جيو بوينت", desc: "أدوات وخدمات جغرافية ونقاط مكانية.", category: "maps", kind: "legacy", status: "live", note: "كان سابقاً: g.com.ly" },
+  { slug: "gaza", letter: "G", oldDomain: "gaza.ly", name: "Gaza", nameAr: "ذاكرة غزة", desc: "صفحة توثيق وذاكرة رقمية.", category: "archive", kind: "legacy", status: "soon" },
+  { slug: "glob", letter: "G", oldDomain: "glob.ly", name: "Glob", nameAr: "Glob هندسة", desc: "خدمات هندسة معمارية وتصميم.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "h", letter: "H", oldDomain: "h.com.ly", name: "H", nameAr: "الكتابة الصوتية", kind: "legacy", status: "soon" },
-  { slug: "hold", letter: "H", oldDomain: "hold.ly", name: "Hold", nameAr: "سوق النطاقات", kind: "legacy", status: "soon" },
-  { slug: "huge", letter: "H", oldDomain: "huge.ly", name: "Huge", nameAr: "نطاق", kind: "legacy", status: "soon" },
+  { slug: "h", letter: "H", oldDomain: "h.com.ly", name: "H", nameAr: "الكتابة الصوتية", desc: "حوّل الكلام إلى نص عربي بسهولة.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "hold", letter: "H", oldDomain: "hold.ly", name: "Hold", nameAr: "حجز النطاقات", desc: "عرض وإدارة أسماء نطاقات.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "huge", letter: "H", oldDomain: "huge.ly", name: "Huge", nameAr: "Huge", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "i", letter: "I", oldDomain: "i.com.ly", name: "i", nameAr: "متتبع المصروفات", kind: "legacy", status: "soon" },
-  { slug: "inbox", letter: "I", oldDomain: "inbox.com.ly", name: "Inbox", nameAr: "استشارات رقمية", kind: "legacy", status: "soon" },
+  { slug: "i", letter: "I", oldDomain: "i.com.ly", name: "i", nameAr: "متتبع المصروفات", desc: "تتبع بسيط للمصاريف اليومية.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "inbox", letter: "I", oldDomain: "inbox.com.ly", name: "Inbox", nameAr: "Inbox استشارات", desc: "استشارات وأصول رقمية وبرمجيات.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "j", letter: "J", oldDomain: "j.com.ly", name: "J", nameAr: "صانع الأيقونات", kind: "legacy", status: "soon" },
+  { slug: "j", letter: "J", oldDomain: "j.com.ly", name: "J", nameAr: "صانع الأيقونات", desc: "توليد أيقونات وفافكون للمواقع.", category: "design", kind: "legacy", status: "soon" },
 
-  { slug: "k", letter: "K", oldDomain: "k.com.ly", name: "K", nameAr: "موسوعة", kind: "legacy", status: "soon" },
+  { slug: "k", letter: "K", oldDomain: "k.com.ly", name: "K", nameAr: "موسوعة K", desc: "موسوعة معلومات معرفية خفيفة.", category: "tools", kind: "legacy", status: "soon" },
 
-  { slug: "l", letter: "L", oldDomain: "l.com.ly", name: "L", nameAr: "بوابة رقمية", kind: "legacy", status: "soon" },
-  { slug: "labs", letter: "L", oldDomain: "labs.ly", name: "Labs", nameAr: "مختبر", kind: "legacy", status: "soon" },
-  { slug: "logo", letter: "L", oldDomain: "logo.to.com.ly", name: "Logo Factory", nameAr: "تصميم الشعارات", kind: "external", status: "live", href: "https://logo.to.com.ly" },
+  { slug: "l", letter: "L", oldDomain: "l.com.ly", name: "L", nameAr: "بوابة L", desc: "خدمات رقمية وتصميم مواقع.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "labs", letter: "L", oldDomain: "labs.ly", name: "Labs", nameAr: "المختبر", desc: "تجارب ومشاريع صغيرة.", category: "games", kind: "legacy", status: "soon" },
+  { slug: "logo", letter: "L", oldDomain: "logo.to.com.ly", name: "Logo Factory", nameAr: "مصنع الشعارات", desc: "إنشاء شعارات سريعة بجودة عالية.", category: "design", kind: "external", status: "live", href: "https://logo.to.com.ly" },
 
-  { slug: "mean", letter: "M", oldDomain: "mean.com.ly", name: "Mean", nameAr: "آلة حاسبة", kind: "legacy", status: "soon" },
+  { slug: "mean", letter: "M", oldDomain: "mean.com.ly", name: "Mean", nameAr: "الحاسبة", desc: "آلة حاسبة تفاعلية بسيطة.", category: "tools", kind: "legacy", status: "soon" },
 
-  { slug: "n", letter: "N", oldDomain: "n.com.ly", name: "N", nameAr: "صانع PWA", kind: "legacy", status: "soon" },
+  { slug: "n", letter: "N", oldDomain: "n.com.ly", name: "N", nameAr: "صانع PWA", desc: "حوّل موقعك إلى تطبيق ويب PWA.", category: "dev", kind: "legacy", status: "soon" },
 
-  { slug: "order", letter: "O", oldDomain: "order.com.ly", name: "Order", nameAr: "عقارات", kind: "legacy", status: "soon" },
+  { slug: "order", letter: "O", oldDomain: "order.com.ly", name: "Order", nameAr: "طلبات العقار", desc: "بوابة طلبات وإعلانات عقارية.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "p", letter: "P", oldDomain: "p.com.ly", name: "P", nameAr: "تشخيص السيارات", kind: "legacy", status: "live", note: "كان سابقاً: p.com.ly" },
+  { slug: "p", letter: "P", oldDomain: "p.com.ly", name: "P", nameAr: "تشخيص السيارات", desc: "شرح أكواد أعطال السيارات بشكل مبسط.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: p.com.ly" },
 
-  { slug: "r", letter: "R", oldDomain: "r.com.ly", name: "R Drone", nameAr: "حرب الدرونز", kind: "legacy", status: "soon" },
-  { slug: "rain", letter: "R", oldDomain: "rain.ly", name: "Rain", nameAr: "رادار المطر", kind: "legacy", status: "soon" },
-  { slug: "race", letter: "R", oldDomain: "race.to.com.ly", name: "Naboo Hydro-GP", nameAr: "سباق فضائي", kind: "external", status: "live", href: "https://race.to.com.ly" },
+  { slug: "r", letter: "R", oldDomain: "r.com.ly", name: "R Drone", nameAr: "حرب الدرونز", desc: "لعبة قتال طائرات بدون طيار.", category: "games", kind: "legacy", status: "soon" },
+  { slug: "rain", letter: "R", oldDomain: "rain.ly", name: "Rain", nameAr: "رادار المطر", desc: "متابعة الأمطار والطقس.", category: "maps", kind: "legacy", status: "soon" },
+  { slug: "race", letter: "R", oldDomain: "race.to.com.ly", name: "Naboo Hydro-GP", nameAr: "سباق Naboo", desc: "تجربة سباق فضائي.", category: "games", kind: "external", status: "live", href: "https://race.to.com.ly" },
 
-  { slug: "s", letter: "S", oldDomain: "s.com.ly", name: "S-Scan", nameAr: "ماسح QR/OCR", kind: "legacy", status: "soon" },
-  { slug: "sky", letter: "S", oldDomain: "sky.to.com.ly", name: "Open Sky", nameAr: "رادار الطيران", kind: "external", status: "live", href: "https://sky.to.com.ly" },
+  { slug: "s", letter: "S", oldDomain: "s.com.ly", name: "S-Scan", nameAr: "ماسح S", desc: "مسح QR واستخراج نص من الصور.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "sky", letter: "S", oldDomain: "sky.to.com.ly", name: "Open Sky", nameAr: "رادار الطيران", desc: "تتبع حركة الطيران على الخريطة.", category: "maps", kind: "external", status: "live", href: "https://sky.to.com.ly" },
 
-  { slug: "t", letter: "T", oldDomain: "t.com.ly", name: "T", nameAr: "عارض PDF", kind: "legacy", status: "soon" },
-  { slug: "tank", letter: "T", oldDomain: "tank.plc.ly", name: "Tank", nameAr: "خزانات حديدية", kind: "legacy", status: "soon" },
-  { slug: "tools", letter: "T", oldDomain: "tools.to.com.ly", name: "Web Tools", nameAr: "أدوات المطورين", kind: "external", status: "live", href: "https://tools.to.com.ly" },
-  { slug: "templates", letter: "T", oldDomain: "templates.to.com.ly", name: "Blogger Themes", nameAr: "قوالب بلوجر", kind: "external", status: "live", href: "https://templates.to.com.ly" },
+  { slug: "t", letter: "T", oldDomain: "t.com.ly", name: "T", nameAr: "عارض PDF", desc: "عرض وقراءة ملفات PDF.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "tank", letter: "T", oldDomain: "tank.plc.ly", name: "Tank", nameAr: "خزانات", desc: "شركة تصنيع خزانات حديدية.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "tools", letter: "T", oldDomain: "tools.to.com.ly", name: "Web Tools", nameAr: "أدوات الويب", desc: "أدوات ويب للمطورين والإنتاجية.", category: "tools", kind: "external", status: "live", href: "https://tools.to.com.ly" },
+  { slug: "templates", letter: "T", oldDomain: "templates.to.com.ly", name: "Blogger Themes", nameAr: "قوالب بلوجر", desc: "قوالب بلوجر جاهزة.", category: "design", kind: "external", status: "live", href: "https://templates.to.com.ly" },
 
-  { slug: "u", letter: "U", oldDomain: "u.com.ly", name: "U Engine", nameAr: "مولّد ستوك 3D", kind: "legacy", status: "soon" },
-  { slug: "unit", letter: "U", oldDomain: "unit.ly", name: "Unit", nameAr: "نطاق", kind: "legacy", status: "soon" },
+  { slug: "u", letter: "U", oldDomain: "u.com.ly", name: "U Engine", nameAr: "مولّد 3D", desc: "مولّد مجسمات 3D للاستخدام التجاري.", category: "design", kind: "legacy", status: "soon" },
+  { slug: "unit", letter: "U", oldDomain: "unit.ly", name: "Unit", nameAr: "Unit", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "v", letter: "V", oldDomain: "v.com.ly", name: "V Vault", nameAr: "الموثق الآمن", kind: "legacy", status: "soon" },
-  { slug: "vs", letter: "V", oldDomain: "vs.com.ly", name: "VS", nameAr: "عارض PDF", kind: "legacy", status: "soon" },
+  { slug: "v", letter: "V", oldDomain: "v.com.ly", name: "V Vault", nameAr: "الموثق الآمن", desc: "حفظ رموز ومعلومات بشكل محلي.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "vs", letter: "V", oldDomain: "vs.com.ly", name: "VS", nameAr: "عارض PDF متقدم", desc: "عارض PDF بميزات إضافية.", category: "tools", kind: "legacy", status: "soon" },
 
-  { slug: "way", letter: "W", oldDomain: "way.com.ly", name: "Way", nameAr: "مولّد مباني", kind: "legacy", status: "soon" },
-  { slug: "well", letter: "W", oldDomain: "well.ly", name: "Well", nameAr: "نطاق", kind: "legacy", status: "soon" },
-  { slug: "whisper", letter: "W", oldDomain: "whisper.com.ly", name: "Whisper", nameAr: "الطلاقة", kind: "legacy", status: "soon" },
-  { slug: "word", letter: "W", oldDomain: "word.com.ly", name: "Word", nameAr: "القاموس السريع", kind: "legacy", status: "soon" },
+  { slug: "way", letter: "W", oldDomain: "way.com.ly", name: "Way", nameAr: "مولّد مباني", desc: "توليد تصاميم مباني بارامترية.", category: "design", kind: "legacy", status: "soon" },
+  { slug: "well", letter: "W", oldDomain: "well.ly", name: "Well", nameAr: "Well", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "whisper", letter: "W", oldDomain: "whisper.com.ly", name: "Whisper", nameAr: "همس", desc: "مساعدة على الطلاقة والكلام.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "word", letter: "W", oldDomain: "word.com.ly", name: "Word", nameAr: "كلمة", desc: "قاموس ومعاني كلمات سريع.", category: "tools", kind: "legacy", status: "soon" },
 ];
 
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+export const AR_LETTERS = ["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","هـ","و","ي"];
 
-export function projectsByLetter(letter: string) {
-  return PROJECTS.filter((p) => p.letter === letter);
-}
+export function projectsByLetter(letter: string) { return PROJECTS.filter((p) => p.letter === letter); }
+export function projectsByCategory(cat: Category) { return PROJECTS.filter((p) => p.category === cat); }
 
 export function projectHref(p: Project) {
   if (p.kind === "external" && p.href) return p.href;
   if (p.status === "live" && p.kind === "app") return `?app=${p.slug}`;
   if (p.status === "live" && p.kind === "legacy") return `/legacy/${p.slug}/`;
   return `?preview=${p.slug}`;
+}
+
+export function searchProjects(q: string) {
+  const s = q.trim().toLowerCase();
+  if (!s) return [];
+  return PROJECTS.filter((p) => {
+    const cat = CATEGORIES.find((c) => c.id === p.category)?.name ?? "";
+    return [p.slug, p.letter, p.oldDomain, p.name, p.nameAr, p.desc, cat, p.note ?? "", p.category]
+      .join(" ")
+      .toLowerCase()
+      .includes(s);
+  });
 }
