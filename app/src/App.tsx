@@ -6,8 +6,8 @@ const FApp = lazy(() => import("./apps/f"));
 
 function statusLabel(p: Project) {
   if (p.kind === "external") return "رابط";
+  if (p.status === "live" && p.kind === "legacy") return "نسخة";
   if (p.status === "live") return "جاهز";
-  if (p.status === "legacy") return "نسخة أصلية";
   return "قريباً";
 }
 

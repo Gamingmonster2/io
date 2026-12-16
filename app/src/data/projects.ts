@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
 
   { slug: "order", letter: "O", oldDomain: "order.com.ly", name: "Order", nameAr: "عقارات", kind: "legacy", status: "soon" },
 
-  { slug: "p", letter: "P", oldDomain: "p.com.ly", name: "P", nameAr: "تشخيص السيارات", kind: "legacy", status: "soon" },
+  { slug: "p", letter: "P", oldDomain: "p.com.ly", name: "P", nameAr: "تشخيص السيارات", kind: "legacy", status: "live", note: "كان سابقاً: p.com.ly" },
 
   { slug: "r", letter: "R", oldDomain: "r.com.ly", name: "R Drone", nameAr: "حرب الدرونز", kind: "legacy", status: "soon" },
   { slug: "rain", letter: "R", oldDomain: "rain.ly", name: "Rain", nameAr: "رادار المطر", kind: "legacy", status: "soon" },

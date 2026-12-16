@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>p.com.ly | Global Auto Diagnostic Platform</title>
+    <meta name="description" content="Global platform for automotive diagnostics and code simplification.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🅿️</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tajawal (Arabic) & Roboto (English) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#D32F2F',
+                            dark: '#111827',
+                            gray: '#374151',
+                            accent: '#3B82F6',
+                            gold: '#FFC107',
+                            green: '#10B981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'], // Default (Arabic)
+                        mono: ['Roboto', 'monospace'],   // English/Code
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 2s infinite',
+                        'slide-up': 'slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'ping-slow': 'ping 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f3f4f6; transition: all 0.3s ease; }
+        /* Language dependent fonts */
+        html[lang="en"] body { font-family: 'Roboto', sans-serif; }
+        html[lang="ar"] body { font-family: 'Tajawal', sans-serif; }
+
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .logo-text { font-weight: 900; }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #D32F2F;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .engine-btn { transition: all 0.2s ease; }
+        .engine-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        .modal { transition: opacity 0.3s ease; opacity: 0; pointer-events: none; }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content { transform: scale(0.95); transition: transform 0.3s ease; }
+        .modal.active .modal-content { transform: scale(1); }
+
+        /* Intro Overlay Transitions */
+        #intro-overlay { transition: opacity 0.8s ease, transform 0.8s ease; }
+        #intro-overlay.hidden-overlay { opacity: 0; pointer-events: none; transform: scale(1.1); }
+        
+        /* Guide Bar Transitions */
+        #guide-bar { transition: all 0.5s ease; opacity: 0; transform: translateY(-10px); pointer-events: none; }
+        #guide-bar.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+        /* Iframe Overlay */
+        #external-site-overlay { transition: transform 0.3s ease-in-out; transform: translateY(100%); }
+        #external-site-overlay.open { transform: translateY(0); }
+        
+        /* New Banner Animation */
+        .market-banner {
+            background: linear-gradient(90deg, #064e3b 0%, #10b981 50%, #064e3b 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 5s ease infinite;
+        }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<script type="text/javascript" language="javascript">
+  // Supply ads personalization default for EEA readers
+  // See https://www.blogger.com/go/adspersonalization
+  adsbygoogle = window.adsbygoogle || [];
+  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
+    adsbygoogle.requestNonPersonalizedAds = 1;
+  }
+</script>
+
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col relative">
+
+    <!-- SMART INTRO OVERLAY -->
+    <div id="intro-overlay" class="fixed inset-0 z-[100] bg-brand-dark flex flex-col items-center justify-center text-white text-center">
+        <div class="relative flex items-center justify-center">
+            <span class="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-20 scale-150"></span>
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-40 duration-1000"></span>
+            <div class="relative w-24 h-24 bg-white rounded-full flex items-center justify-center text-brand-red shadow-2xl z-10">
+                <span class="font-black text-5xl">P</span>
+            </div>
+        </div>
+        <p class="mt-8 text-gray-400 text-sm animate-pulse tracking-widest uppercase font-mono" data-i18n="introSearch">Connecting...</p>
+    </div>
+
+    <!-- EXTERNAL SITE OVERLAY (IFRAME CONTAINER) -->
+    <div id="external-site-overlay" class="fixed inset-0 z-[200] bg-white flex flex-col w-full h-full">
+        <!-- Overlay Header -->
+        <div class="bg-brand-dark text-white p-3 shadow-md flex justify-between items-center shrink-0">
+            <div class="flex items-center gap-3">
+                <button onclick="closeExternalSite()" class="bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded-lg text-sm font-bold transition flex items-center gap-2">
+                    <i class="fas fa-arrow-right rtl:rotate-180"></i> <span data-i18n="btnBack">رجوع</span>
+                </button>
+                <div class="flex items-center gap-2 border-r border-gray-600 pr-3 rtl:border-l rtl:border-r-0 rtl:pl-3">
+                    <span class="font-black text-xl text-brand-gold">P</span>
+                    <span id="overlay-title-text" class="text-sm font-medium opacity-80">Loading...</span>
+                </div>
+            </div>
+            <div class="text-xs text-gray-400 hidden md:block">
+                <i class="fas fa-lock text-green-500"></i> Secure Browsing
+            </div>
+        </div>
+        <!-- The Iframe -->
+        <div class="flex-grow relative bg-gray-100">
+            <div class="absolute inset-0 flex items-center justify-center z-0">
+                <div class="loader border-t-brand-dark"></div>
+            </div>
+            <iframe id="external-frame" class="relative z-10 w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-brand-dark text-white shadow-lg border-b-4 border-brand-red sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0">
+            
+            <!-- Branding -->
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-4">
+                    <div class="relative w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center text-brand-red shadow-inner cursor-pointer" onclick="window.location.reload()">
+                        <i class="fas fa-tachometer-alt text-xl md:text-2xl absolute opacity-20"></i>
+                        <span class="font-black text-2xl md:text-3xl z-10">P</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-black tracking-wide logo-text">p.com.ly</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls & Special Button -->
+            <div class="flex flex-wrap items-center justify-center gap-3 w-full md:w-auto">
+                
+                <!-- PARTS DIRECTORY BUTTON -->
+                <button onclick="openExternalSite('https://p-1--p.blogspot.com/', 'partsDirTitle')" class="group relative overflow-hidden bg-brand-gold hover:bg-yellow-400 text-brand-dark px-4 py-2 rounded-lg font-bold shadow-lg shadow-yellow-500/20 transition-all transform hover:-translate-y-0.5 border-2 border-yellow-300 flex items-center gap-2">
+                    <div class="absolute inset-0 w-full h-full bg-white opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                    <i class="fas fa-store text-lg animate-bounce-slow"></i>
+                    <div class="flex flex-col items-start leading-tight">
+                        <span class="text-xs font-black uppercase tracking-wider opacity-80" data-i18n="btnNew">جديد</span>
+                        <span class="text-sm md:text-base font-bold" data-i18n="btnParts">دليل قطع الغيار</span>
+                    </div>
+                </button>
+
+                <div class="h-8 w-px bg-gray-700 mx-1 hidden md:block"></div>
+
+                <!-- Lang Switcher -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg text-sm font-bold transition">
+                    <i class="fas fa-globe"></i>
+                    <span id="langLabel">English</span>
+                </button>
+                
+                <!-- Status Badge -->
+                <div class="hidden lg:flex items-center gap-2 text-xs bg-gray-800 px-3 py-2 rounded-lg border border-gray-700">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span data-i18n="dbStatus">Online</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NEW MARKET REPORT BANNER (RECTANGLE AT TOP) -->
+    <div onclick="openExternalSite('https://p9-9.blogspot.com/', 'marketReportTitle')" class="market-banner cursor-pointer text-white shadow-md border-b border-green-700 relative overflow-hidden group">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3 md:gap-4">
+                <div class="bg-white/20 p-2 rounded-lg backdrop-blur-sm animate-pulse-fast">
+                    <i class="fas fa-chart-line text-xl md:text-2xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs font-bold text-green-200 uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                        <i class="fas fa-bolt text-yellow-300"></i> <span data-i18n="reportTag">تقرير حصري</span>
+                    </span>
+                    <h2 class="text-sm md:text-lg font-bold leading-tight flex flex-col md:flex-row md:items-center gap-1 md:gap-2">
+                        <span data-i18n="marketReportMain">تقرير سوق السيارات 🇱🇾</span>
+                        <span class="hidden md:inline opacity-50">|</span>
+                        <span class="font-medium text-xs md:text-base opacity-90" data-i18n="marketReportSub">تحليل أسعار قطع الغيار الكوري والياباني 2025</span>
+                    </h2>
+                </div>
+            </div>
+            <div class="bg-white/10 p-2 rounded-full group-hover:bg-white/20 transition transform group-hover:scale-110">
+                <i class="fas fa-chevron-left rtl:hidden"></i>
+                <i class="fas fa-chevron-right ltr:hidden"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+        
+        <!-- SECTION: WHY 'P'? -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="md:col-span-1 bg-brand-dark text-white rounded-2xl p-6 shadow-lg flex flex-col justify-center relative overflow-hidden">
+                <i class="fas fa-cogs absolute -right-6 -bottom-6 text-8xl text-gray-700 opacity-20"></i>
+                <h3 class="text-xl font-bold mb-2 text-brand-red" data-i18n="whyPTitle">لماذا الحرف P؟</h3>
+                <p class="text-sm text-gray-300 leading-relaxed" data-i18n="whyPText">
+                    يرمز الحرف <strong>(P)</strong> عالمياً إلى <strong>Powertrain</strong>، وهو النظام المسؤول عن توليد الطاقة (المحرك) ونقلها (ناقل الحركة). هو قلب السيارة، وتخصصنا الأول.
+                </p>
+            </div>
+            
+            <!-- SECTION: SHOWCASE (Examples) -->
+            <div class="md:col-span-2 grid grid-cols-3 gap-2 md:gap-4">
+                <!-- Example 1 -->
+                <div onclick="fillAndSearch('P0420')" class="cursor-pointer bg-white p-3 rounded-xl shadow border border-gray-100 text-center hover:shadow-md transition hover:border-red-200">
+                    <div class="font-mono font-bold text-red-600 mb-1">P0420</div>
+                    <i class="fas fa-filter text-gray-400 text-xl mb-1"></i>
+                    <div class="text-[10px] md:text-xs text-gray-600 font-bold" data-i18n="ex1">دبة البيئة</div>
+                </div>
+                <!-- Example 2 -->
+                <div onclick="fillAndSearch('P0300')" class="cursor-pointer bg-white p-3 rounded-xl shadow border border-gray-100 text-center hover:shadow-md transition hover:border-red-200">
+                    <div class="font-mono font-bold text-red-600 mb-1">P0300</div>
+                    <i class="fas fa-heart-broken text-gray-400 text-xl mb-1"></i>
+                    <div class="text-[10px] md:text-xs text-gray-600 font-bold" data-i18n="ex2">تفتفة / بواجي</div>
+                </div>
+                <!-- Example 3 -->
+                <div onclick="fillAndSearch('P0171')" class="cursor-pointer bg-white p-3 rounded-xl shadow border border-gray-100 text-center hover:shadow-md transition hover:border-red-200">
+                    <div class="font-mono font-bold text-red-600 mb-1">P0171</div>
+                    <i class="fas fa-wind text-gray-400 text-xl mb-1"></i>
+                    <div class="text-[10px] md:text-xs text-gray-600 font-bold" data-i18n="ex3">خليط فقير</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 1: Main Scanner -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 mb-8 border border-gray-100 relative overflow-hidden z-10">
+            <div class="absolute top-0 ltr:right-0 rtl:left-0 w-32 h-32 bg-red-50 rounded-bl-full z-0 pointer-events-none"></div>
+            
+            <h2 class="text-2xl font-bold text-brand-dark mb-6 border-b pb-4 relative z-10 flex items-center gap-2">
+                <i class="fas fa-car-side text-brand-red"></i>
+                <span data-i18n="mainSearchTitle">الفحص الذكي (قاعدة البيانات)</span>
+            </h2>
+            
+            <form id="scannerForm" class="space-y-6 relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Car Model -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2" data-i18n="labelModel">نوع السيارة</label>
+                        <select id="carModel" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-red focus:border-brand-red block p-3 shadow-sm transition-all">
+                            <option value="generic" data-i18n="optSelect">اختر الشركة المصنعة...</option>
+                            <optgroup label="Asian">
+                                <option value="Toyota">Toyota - تويوتا</option>
+                                <option value="Nissan">Nissan - نيسان</option>
+                                <option value="Honda">Honda - هوندا</option>
+                                <option value="Hyundai">Hyundai - هيونداي</option>
+                                <option value="Kia">Kia - كيا</option>
+                            </optgroup>
+                            <optgroup label="American/European">
+                                <option value="Ford">Ford - فورد</option>
+                                <option value="Chevrolet">Chevrolet - شيفروليه</option>
+                                <option value="BMW">BMW - بي إم دبليو</option>
+                                <option value="Mercedes">Mercedes - مرسيدس</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- Year -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2" data-i18n="labelYear">سنة الصنع</label>
+                        <select id="carYear" class="w-full bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-red focus:border-brand-red block p-3 shadow-sm"></select>
+                    </div>
+                </div>
+
+                <!-- Fault Code Input Area -->
+                <div class="relative">
+                    
+                    <!-- GUIDE BAR (Floating Hint) -->
+                    <div id="guide-bar" class="absolute -top-10 ltr:left-0 rtl:right-0 z-20 flex items-center gap-2">
+                        <div class="bg-brand-dark text-white text-xs px-3 py-1 rounded-full shadow-lg flex items-center gap-2 animate-bounce-slow">
+                            <i class="fas fa-hand-point-down text-yellow-400"></i>
+                            <span data-i18n="guideText">أدخل الكود هنا (مثال: P0420)</span>
+                        </div>
+                        <button type="button" onclick="openModal('modal-examples')" class="bg-brand-red hover:bg-red-700 text-white text-xs px-3 py-1 rounded-full shadow-lg transition" data-i18n="btnTry">
+                            لا تعرف الكود؟ جرب مثالاً
+                        </button>
+                    </div>
+
+                    <label class="block text-sm font-bold text-gray-700 mb-2" data-i18n="labelCode">كود العطل (OBD-II Code)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 rtl:left-auto rtl:right-0 flex items-center pl-3 rtl:pr-3 pointer-events-none">
+                            <i class="fas fa-barcode text-gray-400"></i>
+                        </div>
+                        <!-- Input Focus stops guide -->
+                        <input type="text" id="faultCode" onfocus="hideGuideBar()" class="block w-full p-4 ltr:pl-10 rtl:pr-10 text-xl text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-brand-red focus:border-brand-red uppercase placeholder-gray-400 shadow-inner tracking-wider font-mono dir-ltr" placeholder="P0123" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full text-white bg-brand-red hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 font-bold rounded-lg text-lg px-5 py-4 transition-all shadow-md flex justify-center items-center gap-3 transform hover:-translate-y-1">
+                    <span data-i18n="btnAnalyze">تحليل وتشخيص</span> <i class="fas fa-stethoscope"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Container -->
+        <div id="loadingContainer" class="hidden flex-col items-center justify-center py-8">
+            <div class="loader mb-3"></div>
+            <p id="loadingText" class="text-gray-500 text-sm animate-pulse" data-i18n="loading">جاري الاتصال بالخوادم...</p>
+        </div>
+        <div id="resultContainer" class="hidden fade-in mb-12 space-y-8"></div>
+
+        <!-- DIVIDER -->
+        <div class="relative flex py-5 items-center my-8">
+            <div class="flex-grow border-t border-gray-300"></div>
+            <span class="flex-shrink-0 mx-4 text-gray-400 text-sm bg-gray-100 px-2 rounded-full" data-i18n="divider">لم تجد الحل أعلاه؟</span>
+            <div class="flex-grow border-t border-gray-300"></div>
+        </div>
+
+        <!-- SECTION 2: Universal Search Box -->
+        <div class="bg-gray-800 text-white rounded-2xl shadow-2xl p-6 mb-8 border border-gray-700">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-blue-600 p-3 rounded-lg shadow-lg shadow-blue-500/30"><i class="fas fa-globe text-2xl"></i></div>
+                <div>
+                    <h2 class="text-2xl font-bold" data-i18n="uniTitle">البحث العالمي الشامل</h2>
+                    <p class="text-gray-400 text-xs mt-1" data-i18n="uniSubtitle">بحث في 5 محركات عالمية في آن واحد</p>
+                </div>
+            </div>
+
+            <form id="universalForm" class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Universal Brand Input -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1" data-i18n="uniLabelCar">اسم السيارة (إنجليزي)</label>
+                        <input type="text" id="uniBrand" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:border-blue-500 focus:ring-blue-500 placeholder-gray-500 text-left" placeholder="Ex: Mercedes, Volvo..." required>
+                    </div>
+                    <!-- Universal Code Input -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300 mb-1" data-i18n="labelCode">كود العطل</label>
+                        <input type="text" id="uniCode" class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg p-3 focus:border-blue-500 focus:ring-blue-500 uppercase placeholder-gray-500 font-mono text-left" placeholder="Ex: P0300" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-5 rounded-lg transition-all flex justify-center items-center gap-2 shadow-lg">
+                    <span data-i18n="uniBtn">تشغيل البحث العالمي</span>
+                    <i class="fas fa-satellite-dish animate-pulse"></i>
+                </button>
+            </form>
+
+            <!-- Universal Results Area -->
+            <div id="uniLoading" class="hidden mt-6 text-center">
+                <div class="loader mx-auto border-t-blue-500"></div>
+                <p class="text-sm text-gray-400 mt-2" data-i18n="scanning">جاري مسح الشبكة...</p>
+            </div>
+            <div id="uniResultContainer" class="mt-8 hidden fade-in">
+                <!-- Content injected here -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-10 mt-auto border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6 md:gap-0">
+                <div class="text-center md:text-start">
+                    <h3 class="text-2xl font-black logo-text mb-2">p.com.ly</h3>
+                    <p class="text-gray-500 text-sm max-w-xs" data-i18n="footerTagline">منصتك الأولى لفهم لغة سيارتك عالمياً.</p>
+                </div>
+                <!-- Footer Menu Links -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                    <button onclick="openModal('modal-about')" class="hover:text-brand-red transition" data-i18n="linkAbout">من نحن</button>
+                    <button onclick="openModal('modal-privacy')" class="hover:text-brand-red transition" data-i18n="linkPrivacy">سياسة الخصوصية</button>
+                    <button onclick="openModal('modal-disclaimer')" class="hover:text-brand-red transition" data-i18n="linkDisclaimer">إخلاء المسؤولية</button>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-6 flex flex-col items-center">
+                <p class="text-xs text-gray-600 text-center">
+                    &copy; 2026 p.com.ly | Global Tech Standard
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    
+    <!-- 1. Quick Examples -->
+    <div id="modal-examples" class="modal fixed inset-0 z-[110] flex items-center justify-center bg-black bg-opacity-75 p-4">
+        <div class="modal-content bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 relative text-start">
+            <button onclick="closeModal('modal-examples')" class="absolute top-4 ltr:right-4 rtl:left-4 text-gray-400 hover:text-red-600"><i class="fas fa-times text-xl"></i></button>
+            <h3 class="text-lg font-bold text-brand-dark mb-4 border-b pb-2" data-i18n="examplesTitle">جرب أحد الأكواد التالية:</h3>
+            <div class="grid grid-cols-1 gap-3">
+                <button onclick="fillAndSearch('P0420')" class="flex items-center justify-between bg-gray-50 hover:bg-red-50 p-3 rounded-lg border border-gray-200 transition group">
+                    <div>
+                        <span class="font-mono font-bold text-red-600 block">P0420</span>
+                        <span class="text-xs text-gray-500" data-i18n="ex1">دبة البيئة</span>
+                    </div>
+                    <i class="fas fa-arrow-left rtl:hidden group-hover:translate-x-1 transition"></i>
+                    <i class="fas fa-arrow-right ltr:hidden group-hover:-translate-x-1 transition"></i>
+                </button>
+                <button onclick="fillAndSearch('P0300')" class="flex items-center justify-between bg-gray-50 hover:bg-red-50 p-3 rounded-lg border border-gray-200 transition group">
+                    <div>
+                        <span class="font-mono font-bold text-red-600 block">P0300</span>
+                        <span class="text-xs text-gray-500" data-i18n="ex2">تفتفة / بواجي</span>
+                    </div>
+                    <i class="fas fa-arrow-left rtl:hidden group-hover:translate-x-1 transition"></i>
+                    <i class="fas fa-arrow-right ltr:hidden group-hover:-translate-x-1 transition"></i>
+                </button>
+                <button onclick="fillAndSearch('P0123')" class="flex items-center justify-between bg-gray-50 hover:bg-red-50 p-3 rounded-lg border border-gray-200 transition group">
+                    <div>
+                        <span class="font-mono font-bold text-red-600 block">P0123</span>
+                        <span class="text-xs text-gray-500">TPS Sensor</span>
+                    </div>
+                    <i class="fas fa-arrow-left rtl:hidden group-hover:translate-x-1 transition"></i>
+                    <i class="fas fa-arrow-right ltr:hidden group-hover:-translate-x-1 transition"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. About Us -->
+    <div id="modal-about" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-75 p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative text-start">
+            <button onclick="closeModal('modal-about')" class="absolute top-4 ltr:right-4 rtl:left-4 text-gray-400 hover:text-red-600"><i class="fas fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-bold text-brand-dark mb-4 border-l-4 ltr:border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-red pl-3 rtl:pr-3" data-i18n="linkAbout">من نحن</h3>
+            <p class="text-gray-600 leading-relaxed" data-i18n="modalAboutText">
+                p.com.ly هي منصة تقنية عالمية تهدف لدمقراطة معرفة صيانة السيارات. نحن نستخدم الخوارزميات لترجمة أكواد OBD-II المعقدة إلى لغة بشرية مفهومة، مدعومة بمحركات بحث عالمية لتقديم الحل الأمثل لأي سيارة، في أي مكان.
+            </p>
+        </div>
+    </div>
+
+    <!-- 3. Privacy -->
+    <div id="modal-privacy" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-75 p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative text-start">
+            <button onclick="closeModal('modal-privacy')" class="absolute top-4 ltr:right-4 rtl:left-4 text-gray-400 hover:text-red-600"><i class="fas fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-bold text-brand-dark mb-4 border-l-4 ltr:border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-red pl-3 rtl:pr-3" data-i18n="linkPrivacy">سياسة الخصوصية</h3>
+            <p class="text-gray-600 leading-relaxed" data-i18n="modalPrivacyText">
+                نحن نحترم خصوصيتك كمعيار عالمي. لا نقوم بتخزين رقم VIN الخاص بسيارتك، ولا نتتبع موقعك الجغرافي. عمليات البحث مشفرة ولا يتم ربطها بهويتك الشخصية.
+            </p>
+        </div>
+    </div>
+
+    <!-- 4. Disclaimer -->
+    <div id="modal-disclaimer" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-75 p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl p-6 relative text-start">
+            <button onclick="closeModal('modal-disclaimer')" class="absolute top-4 ltr:right-4 rtl:left-4 text-gray-400 hover:text-red-600"><i class="fas fa-times text-xl"></i></button>
+            <h3 class="text-2xl font-bold text-brand-dark mb-4 border-l-4 ltr:border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-red pl-3 rtl:pr-3" data-i18n="linkDisclaimer">إخلاء المسؤولية</h3>
+            <p class="text-gray-600 leading-relaxed" data-i18n="modalDisclaimerText">
+                المعلومات المقدمة هي لأغراض استرشادية وتعليمية. التشخيص النهائي يجب أن يتم بواسطة فني معتمد. المنصة تعمل كمحرك بحث ذكي ولا تتحمل مسؤولية الإصلاحات الميكانيكية.
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGIC SCRIPT -->
+    <script>
+        // --- 1. INTERNATIONALIZATION (i18n) CONFIG ---
+        let currentLang = 'ar'; // Default
+
+        const i18n = {
+            ar: {
+                introSearch: "جاري الاتصال...",
+                introTitle: "أهلاً بك في p.com.ly",
+                introText: "ضع كود العطل، وسنخبرك بالحل بلغة بسيطة.",
+                btnSkip: "ابدأ الآن",
+                guideText: "أدخل الكود هنا (مثال: P0420)",
+                btnTry: "لا تعرف الكود؟ جرب مثالاً",
+                examplesTitle: "جرب أحد الأكواد التالية:",
+                slogan: "\"التشخيص نصف الحل.. ونحن نحاول المساعدة\"",
+                dbStatus: "متصل بقواعد البيانات العالمية",
+                whyPTitle: "لماذا الحرف P؟",
+                whyPText: "يرمز الحرف (P) عالمياً إلى Powertrain، وهو النظام المسؤول عن توليد الطاقة (المحرك) ونقلها (ناقل الحركة). هو قلب السيارة، وتخصصنا الأول.",
+                ex1: "دبة البيئة",
+                ex2: "تفتفة / بواجي",
+                ex3: "خليط فقير",
+                mainSearchTitle: "الفحص الذكي (قاعدة البيانات)",
+                labelModel: "نوع السيارة",
+                labelYear: "سنة الصنع",
+                labelCode: "كود العطل (OBD-II Code)",
+                optSelect: "اختر الشركة المصنعة...",
+                btnAnalyze: "تحليل وتشخيص",
+                loading: "جاري البحث في قاعدة البيانات...",
+                divider: "لم تجد الحل أعلاه؟",
+                uniTitle: "البحث العالمي الشامل",
+                uniSubtitle: "بحث في 5 محركات عالمية في آن واحد",
+                uniLabelCar: "اسم السيارة (إنجليزي)",
+                uniBtn: "تشغيل البحث العالمي",
+                scanning: "جاري مسح الشبكة...",
+                footerTagline: "منصتك الأولى لفهم لغة سيارتك عالمياً.",
+                linkAbout: "من نحن",
+                linkPrivacy: "سياسة الخصوصية",
+                linkDisclaimer: "إخلاء المسؤولية",
+                modalAboutText: "p.com.ly هي منصة تقنية عالمية تهدف لدمقراطة معرفة صيانة السيارات. نحن نستخدم الخوارزميات لترجمة أكواد OBD-II المعقدة إلى لغة بشرية مفهومة.",
+                modalPrivacyText: "نحن نحترم خصوصيتك كمعيار عالمي. لا نقوم بتخزين رقم VIN الخاص بسيارتك. عمليات البحث آمنة.",
+                modalDisclaimerText: "المعلومات المقدمة هي لأغراض استرشادية. التشخيص النهائي يجب أن يتم بواسطة فني معتمد.",
+                resultTitle: "تم التعرف على العطل",
+                resultLocation: "موقع العطل / القطعة المحتملة",
+                resultDesc: "الوصف التقني",
+                resultAdvice: "نصيحة الإصلاح المقترحة:",
+                btnSpeak: "نطق التشخيص",
+                fallbackTitle: "نتائج البحث العالمي",
+                fallbackText: "تم توليد روابط بحث ذكية في أكبر 5 محركات بحث في العالم:",
+                externalResTitle: "شاهد الحلول (فيديو وصور)",
+                externalResText: "تم تجهيز روابط بحث جاهزة لنوع سيارتك:",
+                btnParts: "دليل قطع الغيار",
+                btnNew: "جديد",
+                btnBack: "رجوع للموقع",
+                partsDirTitle: "دليل قطع الغيار - ليبيا",
+                reportTag: "تقرير حصري",
+                marketReportMain: "تقرير سوق السيارات 🇱🇾",
+                marketReportSub: "تحليل أسعار قطع الغيار الكوري والياباني 2025",
+                marketReportTitle: "تقرير سوق السيارات 2025"
+            },
+            en: {
+                introSearch: "Connecting...",
+                introTitle: "Welcome to p.com.ly",
+                introText: "Enter the fault code, we'll tell you the solution simply.",
+                btnSkip: "Start Now",
+                guideText: "Enter Code Here (e.g., P0420)",
+                btnTry: "Don't know code? Try Example",
+                examplesTitle: "Try one of these codes:",
+                slogan: "\"Diagnosis is half the solution... we try to help\"",
+                dbStatus: "Connected to Global Databases",
+                whyPTitle: "Why the letter P?",
+                whyPText: "The letter (P) globally stands for **Powertrain** (Engine & Transmission). It is the heart of the vehicle, and our primary specialization.",
+                ex1: "Cat Converter",
+                ex2: "Misfire / Plugs",
+                ex3: "System Lean",
+                mainSearchTitle: "Smart Scan (Database)",
+                labelModel: "Car Make",
+                labelYear: "Year",
+                labelCode: "Fault Code (OBD-II)",
+                optSelect: "Select Manufacturer...",
+                btnAnalyze: "Analyze & Diagnose",
+                loading: "Searching Database...",
+                divider: "Not found above?",
+                uniTitle: "Universal Global Search",
+                uniSubtitle: "Search 5 global engines simultaneously",
+                uniLabelCar: "Car Name (English)",
+                uniBtn: "Run Global Search",
+                scanning: "Scanning Network...",
+                footerTagline: "Your premier platform for understanding your car.",
+                linkAbout: "About Us",
+                linkPrivacy: "Privacy Policy",
+                linkDisclaimer: "Disclaimer",
+                modalAboutText: "p.com.ly is a global tech platform aiming to democratize car maintenance knowledge. We use algorithms to translate complex OBD-II codes into human language.",
+                modalPrivacyText: "We respect your privacy as a global standard. We do not store VINs or track locations. Searches are anonymous.",
+                modalDisclaimerText: "Information provided is for educational purposes. Final diagnosis should be performed by a certified technician.",
+                resultTitle: "Fault Identified",
+                resultLocation: "Fault Location / Part",
+                resultDesc: "Technical Description",
+                resultAdvice: "Suggested Repair Advice:",
+                btnSpeak: "Speak Diagnosis",
+                fallbackTitle: "Global Search Results",
+                fallbackText: "Smart search links generated across the top 5 global search engines:",
+                externalResTitle: "Watch Solutions (Video & Images)",
+                externalResText: "Pre-configured search links for your specific vehicle:",
+                btnParts: "Parts Directory",
+                btnNew: "NEW",
+                btnBack: "Back to Site",
+                partsDirTitle: "Parts Directory - Libya",
+                reportTag: "Exclusive Report",
+                marketReportMain: "Car Market Report 🇱🇾",
+                marketReportSub: "Korean & Japanese Parts Price Analysis 2025",
+                marketReportTitle: "Market Report 2025"
+            }
+        };
+
+        // --- 2. INTRO & GUIDE LOGIC ---
+        let guideTimeout;
+
+        function runSmartIntro() {
+            setTimeout(() => {
+                skipIntro();
+            }, 2000); 
+        }
+
+        function skipIntro() {
+            const overlay = document.getElementById('intro-overlay');
+            const guideBar = document.getElementById('guide-bar');
+            
+            overlay.classList.add('hidden-overlay');
+            guideBar.classList.add('active');
+
+            guideTimeout = setTimeout(() => {
+                hideGuideBar();
+            }, 10000);
+        }
+
+        function hideGuideBar() {
+            const guideBar = document.getElementById('guide-bar');
+            if (guideBar.classList.contains('active')) {
+                guideBar.classList.remove('active');
+                clearTimeout(guideTimeout);
+            }
+        }
+
+        function fillAndSearch(code) {
+            hideGuideBar();
+            closeModal('modal-examples');
+            document.getElementById('faultCode').value = code;
+            document.getElementById('scannerForm').dispatchEvent(new Event('submit'));
+        }
+
+        // --- 3. MODAL LOGIC ---
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (id === 'modal-examples') hideGuideBar();
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- 4. EXTERNAL SITE LOGIC (IFRAME) ---
+        function openExternalSite(url, titleKey) {
+            const overlay = document.getElementById('external-site-overlay');
+            const frame = document.getElementById('external-frame');
+            const titleEl = document.getElementById('overlay-title-text');
+            
+            // Set Title
+            if (i18n[currentLang][titleKey]) {
+                titleEl.textContent = i18n[currentLang][titleKey];
+            } else {
+                titleEl.textContent = "External Site";
+            }
+
+            // Set source
+            frame.src = url;
+            
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling main page
+        }
+
+        function closeExternalSite() {
+            const overlay = document.getElementById('external-site-overlay');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+            // Optional: clear src to stop video/audio if playing, but keeping it might be better for UX if they return
+            // document.getElementById('external-frame').src = ""; 
+        }
+
+        // --- 5. DATA & TRANSLATIONS ---
+        const localExpertDB = [
+            { 
+                code: "P0420", 
+                descEn: "Catalytic Converter Efficiency Below Threshold", 
+                descAr: "كفاءة دبة التلوث (البيئة) دون الحد المطلوب",
+                slangAr: "دبة البيئة (Rerasa)", 
+                slangEn: "Catalytic Converter",
+                adviceAr: "غالباً دبة البيئة مسدودة أو تحتاج تنظيف. تأكد من الشكمان.",
+                adviceEn: "Cat converter likely clogged or needs cleaning. Check exhaust for leaks."
+            },
+            { 
+                code: "P0171", 
+                descEn: "System Too Lean Bank 1", 
+                descAr: "نظام الوقود فقير (هواء زائد/وقود ناقص)",
+                slangAr: "الخليط فقير (تهريب هواء)", 
+                slangEn: "System Lean (Vacuum Leak)",
+                adviceAr: "السيارة مخنوقة. افحص ليات الهواء (تهريب فاكيوم) أو نظف حساس الهواء (MAF).",
+                adviceEn: "Check for vacuum leaks (hoses) or clean the Mass Air Flow (MAF) sensor."
+            },
+            { 
+                code: "P0300", 
+                descEn: "Random Cylinder Misfire Detected", 
+                descAr: "رصد احتراق عشوائي (تفتفة) في السلندرات",
+                slangAr: "تفتفة / تقطيع محرك", 
+                slangEn: "Engine Misfire / Rough Idle",
+                adviceAr: "فيه تقطيع عشوائي. ابدأ بفحص البواجي (شمعات الاحتراق) ثم الكويلات.",
+                adviceEn: "Check spark plugs and ignition coils first. Could be fuel injector issue."
+            },
+            { 
+                code: "P0123", 
+                descEn: "Throttle Position Sensor Circuit High", 
+                descAr: "دائرة حساس دعسة الوقود مرتفع",
+                slangAr: "بوابة الهواء (الثروتل)", 
+                slangEn: "Throttle Body / TPS",
+                adviceAr: "مشكلة في حساس الدعسة (الثروتل). قد يحتاج تنظيف أو برمجة.",
+                adviceEn: "Issue with Throttle Position Sensor (TPS). May need cleaning or relearn."
+            },
+            { 
+                code: "P0455", 
+                descEn: "Evap System Leak Detected (Gross Leak)", 
+                descAr: "تسريب كبير في نظام بخر الوقود",
+                slangAr: "نظام التبخير (علبة الفحم)", 
+                slangEn: "EVAP System / Gas Cap",
+                adviceAr: "تهريب كبير في بخار البنزين. تأكد أولاً أن غطاء تانكي البنزين مغلق بإحكام.",
+                adviceEn: "Large leak in EVAP system. Check if your gas cap is loose or missing first."
+            }
+        ];
+
+        // --- 6. APP LOGIC ---
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            const resultContainer = document.getElementById('resultContainer');
+            if (!resultContainer.classList.contains('hidden') && resultContainer.innerHTML !== '') {
+               resultContainer.innerHTML = '';
+               resultContainer.classList.add('hidden');
+            }
+        }
+
+        const formSpecific = document.getElementById('scannerForm');
+        const formUniversal = document.getElementById('universalForm');
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            populateYears();
+            runSmartIntro(); 
+            formSpecific.addEventListener('submit', (e) => handleSearch(e, 'specific'));
+            formUniversal.addEventListener('submit', (e) => handleSearch(e, 'universal'));
+        });
+
+        function populateYears() {
+            const select = document.getElementById('carYear');
+            const current = new Date().getFullYear();
+            for (let i = current; i >= 1996; i--) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                select.appendChild(opt);
+            }
+        }
+
+        async function handleSearch(e, type) {
+            e.preventDefault();
+            hideGuideBar();
+
+            let code, brand, year, container, loader, loadingText;
+
+            if (type === 'specific') {
+                code = document.getElementById('faultCode').value.trim().toUpperCase();
+                const sel = document.getElementById('carModel');
+                brand = sel.value === 'generic' ? 'Car' : sel.value;
+                year = document.getElementById('carYear').value;
+                container = document.getElementById('resultContainer');
+                loader = document.getElementById('loadingContainer');
+                loadingText = document.getElementById('loadingText');
+            } else {
+                code = document.getElementById('uniCode').value.trim().toUpperCase();
+                brand = document.getElementById('uniBrand').value.trim() || "Generic Car";
+                year = "";
+
+                container = document.getElementById('uniResultContainer');
+                loader = document.getElementById('uniLoading');
+                loadingText = null; 
+            }
+
+            if (!code) return;
+
+            container.innerHTML = '';
+            container.classList.add('hidden');
+            loader.classList.remove('hidden');
+            if (loadingText) loadingText.textContent = i18n[currentLang].loading;
+
+            try {
+                await new Promise(r => setTimeout(r, 600)); 
+                
+                let data = localExpertDB.find(c => c.code === code);
+                
+                if (data && type === 'specific') {
+                    const successHTML = getSuccessResultHTML(data, brand, year);
+                    const externalHTML = getFiveEnginesHTML(code, brand, type, true);
+                    container.innerHTML = successHTML + externalHTML;
+                } else {
+                    container.innerHTML = getFiveEnginesHTML(code, brand, type, false);
+                }
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = getFiveEnginesHTML(code, brand, type, false);
+            } finally {
+                loader.classList.add('hidden');
+                container.classList.remove('hidden');
+            }
+        }
+
+        function getSuccessResultHTML(data, brand, year) {
+            const isAr = currentLang === 'ar';
+            const slang = isAr ? data.slangAr : data.slangEn;
+            const desc = isAr ? data.descAr : data.descEn;
+            const advice = isAr ? data.adviceAr : data.adviceEn;
+            const strings = i18n[currentLang];
+
+            const speechText = isAr 
+                 ? `رمز العطل ${data.code}.. يعني ${slang}.. ${advice}`
+                 : `Code ${data.code}.. means ${slang}.. ${advice}`;
+
+            return `
+                <div class="bg-white rounded-xl shadow-lg border-t-4 border-green-500 overflow-hidden text-start transform transition-all hover:scale-[1.01]">
+                    <div class="bg-gray-50 p-5 border-b flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Diagnostic Result</span>
+                            <h3 class="text-2xl font-black text-brand-dark mt-1 flex items-center gap-2">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                ${strings.resultTitle}
+                            </h3>
+                        </div>
+                        <div class="bg-gray-800 text-white px-4 py-2 rounded-lg font-mono text-xl font-bold dir-ltr shadow-inner">
+                            ${data.code}
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-5">
+                        <div>
+                            <p class="text-sm text-gray-400 mb-1">${strings.resultLocation}</p>
+                            <div class="inline-block bg-red-50 text-brand-red px-3 py-1 rounded-md font-bold text-lg border border-red-100">
+                                <i class="fas fa-wrench mx-1 text-sm"></i> ${slang}
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400 mb-1">${strings.resultDesc}</p>
+                            <p class="text-gray-700 font-medium leading-relaxed">${desc}</p>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-4">
+                            <h4 class="font-bold text-blue-800 mb-2 flex items-center gap-2">
+                                <i class="fas fa-lightbulb text-yellow-500"></i> ${strings.resultAdvice}
+                            </h4>
+                            <p class="text-gray-700 text-sm leading-relaxed">
+                                ${advice}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 border-t flex gap-3">
+                        <button onclick="speakText('${speechText.replace(/'/g, "\\'")}')" class="flex-1 bg-brand-dark text-white py-2 px-4 rounded-lg hover:bg-black transition flex justify-center items-center gap-2">
+                            <i class="fas fa-volume-up"></i> 🔊 ${strings.btnSpeak}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getFiveEnginesHTML(code, brand, type, isSuccessMode) {
+            const strings = i18n[currentLang];
+            const queryBase = `${brand} ${code} problem fix`;
+            const q = encodeURIComponent(queryBase);
+            const imgQ = encodeURIComponent(`${brand} ${code} location sensor`);
+
+            const engines = [
+                { name: 'Google', icon: 'fab fa-google', color: 'bg-blue-600 hover:bg-blue-700', url: `https://www.google.com/search?q=${q}` },
+                { name: 'YouTube', icon: 'fab fa-youtube', color: 'bg-red-600 hover:bg-red-700', url: `https://www.youtube.com/results?search_query=${q}` },
+                { name: 'Bing', icon: 'fab fa-microsoft', color: 'bg-blue-800 hover:bg-blue-900', url: `https://www.bing.com/search?q=${q}` },
+                { name: 'Yandex', icon: 'fab fa-yandex', color: 'bg-red-500 hover:bg-red-600', url: `https://yandex.com/search/?text=${q}` },
+                { name: 'Images', icon: 'fas fa-images', color: 'bg-green-600 hover:bg-green-700', url: `https://www.google.com/search?tbm=isch&q=${imgQ}` }
+            ];
+
+            const isDark = type === 'universal';
+            const cardBg = isDark ? 'bg-gray-700 border-gray-600' : 'bg-white border-red-100';
+            const textColor = isDark ? 'text-white' : 'text-gray-800';
+            
+            const title = isSuccessMode ? strings.externalResTitle : strings.fallbackTitle;
+            const subtext = isSuccessMode ? strings.externalResText : strings.fallbackText;
+            const icon = isSuccessMode ? 'fas fa-external-link-alt' : 'fas fa-search-location';
+            const iconColor = isSuccessMode ? 'text-blue-600' : 'text-yellow-600';
+            const iconBg = isSuccessMode ? 'bg-blue-100' : 'bg-yellow-100';
+
+            const buttonsHtml = engines.map(eng => `
+                <a href="${eng.url}" target="_blank" class="engine-btn ${eng.color} text-white py-3 px-2 rounded-lg shadow-md flex flex-col items-center justify-center gap-2 text-decoration-none h-24">
+                    <i class="${eng.icon} text-2xl mb-1"></i>
+                    <span class="font-bold text-xs">${eng.name}</span>
+                </a>
+            `).join('');
+
+            return `
+                <div class="${cardBg} border rounded-2xl p-6 shadow-xl text-center fade-in">
+                    <div class="inline-block p-4 rounded-full ${iconBg} ${iconColor} mb-4 shadow-sm">
+                        <i class="${icon} text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold ${textColor} mb-2">${title}</h3>
+                    <p class="text-sm text-gray-400 mb-6 max-w-md mx-auto">
+                        ${subtext} <span class="font-bold text-brand-red">${brand}</span> + <span class="font-bold font-mono">${code}</span>
+                    </p>
+                    <div class="grid grid-cols-3 md:grid-cols-5 gap-3">
+                        ${buttonsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                const voices = window.speechSynthesis.getVoices();
+                let selectedVoice;
+                if(currentLang === 'ar') {
+                    selectedVoice = voices.find(v => v.lang.includes('ar'));
+                    u.lang = 'ar-SA';
+                } else {
+                    selectedVoice = voices.find(v => v.lang.includes('en-US') || v.lang.includes('en-GB'));
+                    u.lang = 'en-US';
+                }
+                if (selectedVoice) u.voice = selectedVoice;
+                u.rate = 0.9;
+                window.speechSynthesis.speak(u);
+            } else {
+                alert("Text-to-Speech not supported.");
+            }
+        }
+    </script>
+
+
+<!-- '\u200fتقع على عاتقك مسؤولية إشعار زوارك بملفات تعريف الارتباط المُستخدمة والبيانات التي يتم جمعها في مدونتك. يوفر لك تطبيق Blogger إشعارًا عاديًا لاستخدمه في مدونتك، ويمكنك تخصيصه أو استبداله بالإشعار الخاص بك. لمزيد من المعلومات، راجع http://www.blogger.com/go/cookiechoices.' -->`n<script>
+  document.addEventListener('DOMContentLoaded', function(event) {
+    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
+        (window.cookieOptions && cookieOptions.msg) || '\u200fيستخدم الموقع الإلكتروني هذا ملفات تعريف الارتباط من Google لتقديم خدماته وتحليل عدد الزيارات. لهذا السبب، تتم مشاركة عنوان IP ووكيل المستخدم التابعَين لك مع Google، بالإضافة إلى مقاييس الأداء والأمان، لضمان جودة الخدمة وإنشاء إحصاءات الاستخدام واكتشاف إساءة الاستخدام ومعالجتها.',
+        (window.cookieOptions && cookieOptions.close) || 'أعي ذلك',
+        (window.cookieOptions && cookieOptions.learn) || 'معرفة المزيد',
+        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
+  });
+</script>`n</body>
+</html>
