@@ -1,4 +1,4 @@
-# to.com.ly Hub
+﻿# to.com.ly Hub
 
 ## الفكرة
 
@@ -22,28 +22,28 @@
 
 ```
 to-hub/
-├── README.md              # هذا الملف
-├── PLAN.md                # خطة العمل وتسجيل المشاريع
+├── README.md
+├── PLAN.md
 ├── .gitignore
 ├── sites/
 │   └── f/
-│       ├── source/index.html   # نسخة طبق الأصل من الموقع القديم
-│       └── analysis.md         # تحليل الوظائف والمنطق والفجوات
-└── app/                   # scaffold التطبيق الجديد (Vite + React + TS)
+│       ├── source/index.html
+│       └── analysis.md
+└── app/                   # Vite + React + TS
+    └── public/legacy/     # للصق HTML الخام لكل موقع سريعاً
 ```
 
-## التقنيات المختارة
+## التقنيات
 
-- **Vite + React + TypeScript** — مناسب للأدوات التي تعمل بالكامل في المتصفح.
-- **Tailwind CSS v3** + **MagicUI** (مكوّنات تُنسخ من سجل `magicui.design`، تعتمد على `framer-motion`) للتصميم الحديث.
-- **Cloudflare Pages** للبناء والنشر، مع نطاقات فرعية `_` عبر DNS wildcard.
-
-> ملاحظة: المكوّنات تُضاف من سجل MagicUI عند بناء كل صفحة على حدة؛ لا نستورد المستودع كاملاً.
+- **Vite + React + TypeScript**
+- **Tailwind CSS v3** + **MagicUI** (مكوّنات من سجل `magicui.design`)
+- **Cloudflare Pages** للنشر لاحقاً (نطاق مخصص/فرعي)
 
 ## الحالة الحالية
 
-- [x] سحب مصدر `f.com.ly` محلياً (133,705 بايت، ملف HTML واحد).
-- [x] تحليل الوظائف والمنطقالخاص به.
-- [x] إنشاء scaffold التطبيق (نجح البناء محلياً).
-- [x] إعادة بناء `f.to.com.ly` بالتصميم الجديد (اختُبر E120 في المتصفح).
-- [ ] الرفع إلى المستودع والبناء على Cloudflare.
+- [x] سحب مصدر `f.com.ly` محلياً.
+- [x] تحليل الوظائف والمنطق.
+- [x] إنشاء scaffold التطبيق.
+- [x] إعادة بناء `f.to.com.ly`.
+- [x] صفحة رئيسية أبجدية A–Z + قالب `legacy/` للّصق السريع.
+- [ ] رفع/ربط Cloudflare.
