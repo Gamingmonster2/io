@@ -1,4 +1,7 @@
+import { lazy, Suspense } from "react";
 import { ArrowUpRight, LayoutGrid } from "lucide-react";
+
+const FApp = lazy(() => import("./apps/f"));
 
 const sections = [
   { label: "الغذاء", subdomain: "f.to.com.ly", status: "قيد البناء" },
@@ -14,6 +17,18 @@ const sections = [
 ];
 
 export default function App() {
+  const host = window.location.hostname;
+  const requested = new URLSearchParams(window.location.search).get("app");
+  const app = requested || (host === "f.to.com.ly" ? "f" : null);
+
+  if (app === "f") {
+    return (
+      <Suspense fallback={<div className="p-10 text-center font-bold">جاري التحميل...</div>}>
+        <FApp />
+      </Suspense>
+    );
+  }
+
   return (
     <main className="mx-auto min-h-screen max-w-5xl px-6 py-16">
       <header className="mb-12 flex items-center gap-3">
