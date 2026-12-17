@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" x-data="appData()" x-init="initApp()">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title x-text="t('page_title')">i.com.ly | Expense Tracker</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for State Management -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    
+    <!-- Chart.js for Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base & Scrollbar */
+        body { -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animations */
+        .blob {
+            position: absolute;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 12s infinite ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Chart container */
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        
+        /* Hide number input arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+    </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body class="bg-slate-50 text-slate-800 selection:bg-brand-200 selection:text-brand-900 overflow-x-hidden transition-all duration-300" :class="lang === 'ar' ? 'font-[Tajawal]' : 'font-[Inter]'">
+
+    <!-- Background Blobs -->
+    <div class="blob bg-brand-400 w-[600px] h-[600px] rounded-full top-0 end-0 translate-x-1/4 -translate-y-1/4"></div>
+    <div class="blob bg-indigo-400 w-[500px] h-[500px] rounded-full bottom-0 start-0 -translate-x-1/4 translate-y-1/4"></div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full glass border-b border-slate-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" @click="window.scrollTo(0,0)">
+                    <svg class="h-8 w-8 text-brand-600" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" rx="20" fill="currentColor" fill-opacity="0.1"/>
+                        <path d="M50 25C54.1421 25 57.5 28.3579 57.5 32.5C57.5 36.6421 54.1421 40 50 40C45.8579 40 42.5 36.6421 42.5 32.5C42.5 28.3579 45.8579 25 50 25Z" fill="currentColor"/>
+                        <rect x="42.5" y="47.5" width="15" height="32.5" rx="4" fill="currentColor"/>
+                        <circle cx="75" cy="75" r="6" fill="#4f46e5"/>
+                    </svg>
+                    <span class="font-extrabold text-2xl tracking-tight text-slate-900">i.com<span class="text-brand-600">.ly</span></span>
+                </div>
+
+                <!-- Controls: Lang, Currency, Actions -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    
+                    <!-- Currency Selector -->
+                    <select x-model="currency" class="bg-slate-100 border-none text-sm font-medium rounded-lg py-1.5 ps-3 pe-8 focus:ring-2 focus:ring-brand-500 cursor-pointer">
+                        <template x-for="(sym, code) in currencies" :key="code">
+                            <option :value="code" x-text="code"></option>
+                        </template>
+                    </select>
+
+                    <!-- Language Toggle -->
+                    <button @click="toggleLang()" class="text-slate-500 hover:text-brand-600 font-bold text-sm uppercase px-2 transition">
+                        <span x-text="lang === 'en' ? 'عربي' : 'EN'"></span>
+                    </button>
+
+                    <!-- About Btn -->
+                    <button @click="modals.about = true" class="hidden sm:block text-slate-500 hover:text-slate-900 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </button>
+
+                    <!-- Login Btn -->
+                    <button @click="modals.login = true" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-lg shadow-slate-900/20" x-text="t('login')">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative pt-8 pb-20 lg:pt-12 lg:pb-32 min-h-screen flex flex-col">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full flex-grow">
+            
+            <!-- Hero Header -->
+            <div class="text-center mb-10">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4" x-html="t('hero_title')"></h1>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto" x-text="t('hero_subtitle')"></p>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                
+                <!-- LEFT/START: INPUTS -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-8 relative overflow-hidden group">
+                        <div class="absolute top-0 start-0 w-full h-1 bg-gradient-to-r from-brand-500 to-indigo-500"></div>
+                        
+                        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            <span x-text="t('enter_data')"></span>
+                        </h3>
+
+                        <!-- Income Input -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-bold text-slate-700 mb-2" x-text="t('total_income')"></label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 start-0 ps-4 flex items-center pointer-events-none">
+                                    <span class="text-brand-600 font-bold" x-text="currencies[currency]"></span>
+                                </div>
+                                <input type="number" x-model.number="income" placeholder="0.00" class="block w-full ps-10 pe-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 font-bold text-lg focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition">
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 my-6"></div>
+
+                        <!-- Fixed Expenses -->
+                        <div class="space-y-4 mb-6">
+                            <!-- Coffee -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex justify-between">
+                                    <span>☕ <span x-text="t('morning_coffee')"></span></span>
+                                    <span class="text-xs text-slate-400 font-normal" x-text="t('daily')"></span>
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-400" x-text="currencies[currency]"></span>
+                                    </div>
+                                    <input type="number" x-model.number="fixed.coffee" placeholder="0.00" class="block w-full ps-8 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 transition">
+                                </div>
+                            </div>
+                            <!-- House -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5 flex justify-between">
+                                    <span>🏠 <span x-text="t('house_exp')"></span></span>
+                                    <span class="text-xs text-slate-400 font-normal" x-text="t('needs')"></span>
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
+                                        <span class="text-slate-400" x-text="currencies[currency]"></span>
+                                    </div>
+                                    <input type="number" x-model.number="fixed.house" placeholder="0.00" class="block w-full ps-8 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-indigo-500 transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 my-6"></div>
+
+                        <!-- Dynamic/Custom Expenses -->
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
+                                🛒 <span x-text="t('other_exp')"></span>
+                            </h4>
+                            
+                            <!-- Add Form -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                                    <!-- Suggestion Dropdown -->
+                                    <select x-model="selectedSuggest" @change="if(selectedSuggest) customName = t(selectedSuggest)" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 focus:ring-2 focus:ring-brand-500">
+                                        <option value="" x-text="t('select_suggest')"></option>
+                                        <template x-for="item in suggestions" :key="item">
+                                            <option :value="item" x-text="t(item)"></option>
+                                        </template>
+                                    </select>
+                                    
+                                    <!-- Custom Name Input -->
+                                    <input type="text" x-model="customName" :placeholder="t('exp_name')" class="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500">
+                                </div>
+                                
+                                <div class="flex gap-3">
+                                    <div class="relative flex-grow">
+                                        <div class="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
+                                            <span class="text-slate-400" x-text="currencies[currency]"></span>
+                                        </div>
+                                        <input type="number" x-model.number="customAmount" placeholder="0.00" @keydown.enter="addCustomExpense()" class="w-full bg-white border border-slate-200 rounded-lg ps-8 pe-3 py-2 text-sm focus:ring-2 focus:ring-brand-500">
+                                    </div>
+                                    <button @click="addCustomExpense()" class="bg-brand-100 hover:bg-brand-200 text-brand-700 px-4 py-2 rounded-lg text-sm font-bold transition whitespace-nowrap" x-text="t('add')"></button>
+                                </div>
+                            </div>
+
+                            <!-- List of added expenses -->
+                            <div class="space-y-2 max-h-40 overflow-y-auto pe-2">
+                                <template x-for="(exp, index) in customList" :key="index">
+                                    <div class="flex justify-between items-center bg-white border border-slate-100 p-2.5 rounded-lg shadow-sm">
+                                        <span class="text-sm font-medium text-slate-700" x-text="exp.name"></span>
+                                        <div class="flex items-center gap-3">
+                                            <span class="text-sm font-bold text-slate-900"><span x-text="currencies[currency]"></span><span x-text="exp.amount"></span></span>
+                                            <button @click="removeCustomExpense(index)" class="text-red-400 hover:text-red-600 transition">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT/END: RESULTS & ACTIONS -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Result Card -->
+                    <div class="glass-dark text-white rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[400px]">
+                        <div class="absolute top-0 end-0 -me-20 -mt-20 w-64 h-64 rounded-full bg-brand-500 opacity-20 blur-3xl"></div>
+                        <div class="absolute bottom-0 start-0 -ms-20 -mb-20 w-64 h-64 rounded-full bg-indigo-500 opacity-20 blur-3xl"></div>
+
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-slate-400 font-medium text-sm uppercase tracking-wider" x-text="t('summary')"></h3>
+                                <div class="px-3 py-1 rounded-full text-xs font-bold" :class="statusClass()" x-text="statusText()"></div>
+                            </div>
+
+                            <!-- Main Result: Balance -->
+                            <div class="mb-10 text-center">
+                                <span class="text-slate-400 text-sm sm:text-base block mb-2" x-text="t('remaining')"></span>
+                                <div class="flex items-baseline justify-center gap-2" dir="ltr">
+                                    <span class="text-2xl text-slate-500 font-bold" x-text="currencies[currency]"></span>
+                                    <span class="text-6xl sm:text-8xl font-extrabold tracking-tight" :class="balance() < 0 ? 'text-red-400' : 'text-white'" x-text="formatNum(balance())"></span>
+                                </div>
+                            </div>
+
+                            <!-- Grid Stats -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                                    <div class="text-slate-400 text-xs sm:text-sm font-medium mb-1" x-text="t('total_income')"></div>
+                                    <div class="text-xl sm:text-2xl font-bold text-green-400" dir="ltr"><span x-text="currencies[currency]"></span><span x-text="formatNum(income || 0)"></span></div>
+                                </div>
+                                <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700/50 backdrop-blur-sm">
+                                    <div class="text-slate-400 text-xs sm:text-sm font-medium mb-1" x-text="t('total_expenses')"></div>
+                                    <div class="text-xl sm:text-2xl font-bold text-red-400" dir="ltr"><span x-text="currencies[currency]"></span><span x-text="formatNum(totalExpenses())"></span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="relative z-10 mt-8">
+                            <div class="flex justify-between text-xs text-slate-400 mb-2">
+                                <span x-text="t('spent_ratio')"></span>
+                                <span x-text="spendRatio() + '%'"></span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                <div class="h-2.5 rounded-full transition-all duration-500" :class="balance() < 0 ? 'bg-red-500' : 'bg-gradient-to-r from-brand-500 to-indigo-500'" :style="`width: ${spendRatio()}%`"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-4">
+                        <button @click="saveDay()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-brand-600/30 transition flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                            <span x-text="t('save_day')"></span>
+                        </button>
+                        <button @click="clearData()" class="px-6 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-red-500 py-4 rounded-2xl font-bold transition tooltip" :title="t('clear')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History & Chart Section -->
+            <div x-show="history.length > 0" class="mt-16 bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-8" x-transition>
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold text-slate-800" x-text="t('history_chart')"></h3>
+                    <button @click="clearHistory()" class="text-sm text-red-500 hover:text-red-700 font-medium" x-text="t('clear_history')"></button>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center gap-2">
+            <div class="flex items-center gap-2 text-slate-300">
+                <span x-text="t('dev_by')"></span>
+                <svg class="w-4 h-4 text-red-500 animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+                <span x-text="t('dev_love')"></span>
+            </div>
+            <p>&copy; 2026 i.com.ly. <span x-text="t('rights')"></span></p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div x-show="modals.login" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="display: none;">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" @click="modals.login = false" x-transition.opacity></div>
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full relative z-10 shadow-2xl text-center" x-transition.scale>
+            <button @click="modals.login = false" class="absolute top-4 end-4 text-slate-400 hover:text-slate-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 mb-2" x-text="t('login')"></h2>
+            <p class="text-slate-500 mb-6" x-text="t('coming_soon')"></p>
+            <button @click="modals.login = false" class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold" x-text="t('close')"></button>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div x-show="modals.about" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="display: none;">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" @click="modals.about = false" x-transition.opacity></div>
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full relative z-10 shadow-2xl" x-transition.scale>
+            <button @click="modals.about = false" class="absolute top-4 end-4 text-slate-400 hover:text-slate-900">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <svg class="w-6 h-6 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span x-text="t('about_app')"></span>
+            </h2>
+            <div class="space-y-4 text-slate-600 text-sm leading-relaxed">
+                <p x-text="t('about_p1')"></p>
+                <p x-text="t('about_p2')"></p>
+                <ul class="list-disc list-inside space-y-1 ps-2">
+                    <li x-text="t('feat_1')"></li>
+                    <li x-text="t('feat_2')"></li>
+                    <li x-text="t('feat_3')"></li>
+                </ul>
+            </div>
+            <button @click="modals.about = false" class="mt-8 w-full bg-brand-50 text-brand-700 hover:bg-brand-100 py-3 rounded-xl font-bold transition" x-text="t('close')"></button>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        function appData() {
+            return {
+                lang: 'en',
+                currency: 'USD',
+                currencies: {
+                    'USD': '$', 'LYD': 'ل.د', 'EUR': '€', 'GBP': '£', 'JPY': '¥', 
+                    'CAD': 'C$', 'AUD': 'A$', 'CHF': 'Fr', 'CNY': '¥', 'SEK': 'kr', 'NZD': '$'
+                },
+                
+                income: null,
+                fixed: { coffee: null, house: null },
+                
+                suggestions: ['transport', 'groceries', 'dining', 'bills', 'health'],
+                selectedSuggest: '',
+                customName: '',
+                customAmount: null,
+                customList: [],
+                
+                history: [],
+                chartInstance: null,
+                
+                modals: { login: false, about: false },
+
+                translations: {
+                    en: {
+                        page_title: "i.com.ly | Expense Tracker",
+                        hero_title: "Control your <span class='text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600'>Daily Expenses</span>",
+                        hero_subtitle: "A smart tool to calculate your income and daily expenses. Know exactly where your money goes.",
+                        login: "Login",
+                        about_app: "About Application",
+                        enter_data: "Enter Data",
+                        total_income: "Total Income (Salary/Other)",
+                        morning_coffee: "Morning Coffee",
+                        daily: "Daily",
+                        house_exp: "Household",
+                        needs: "Groceries & Needs",
+                        other_exp: "Other Daily Expenses",
+                        select_suggest: "-- Quick Select --",
+                        transport: "Transportation",
+                        groceries: "Groceries",
+                        dining: "Dining Out",
+                        bills: "Utilities & Bills",
+                        health: "Healthcare",
+                        exp_name: "Expense Name",
+                        add: "Add",
+                        summary: "Summary",
+                        remaining: "Remaining Balance",
+                        total_expenses: "Total Expenses",
+                        spent_ratio: "Spent Ratio",
+                        save_day: "Save Day Data",
+                        clear: "Clear Form",
+                        history_chart: "Expenses History",
+                        clear_history: "Clear History",
+                        dev_by: "Developed by i.com.ly with",
+                        dev_love: "much love and gratitude.",
+                        rights: "All rights reserved.",
+                        coming_soon: "Login feature is coming soon. Stay tuned!",
+                        close: "Close",
+                        status_wait: "Waiting for data...",
+                        status_good: "Finances looking good",
+                        status_warn: "Budget exceeded!",
+                        about_p1: "i.com.ly Expense Tracker is a simple, private tool designed to help you manage your daily finances without the clutter of complex accounting software.",
+                        about_p2: "All your data is saved locally on your device ensuring complete privacy.",
+                        feat_1: "Track daily expenses easily.",
+                        feat_2: "Support for multiple global currencies.",
+                        feat_3: "Visual charts to analyze spending habits over time."
+                    },
+                    ar: {
+                        page_title: "i.com.ly | حاسبة المصاريف",
+                        hero_title: "تحكم في <span class='text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600'>مصروفاتك اليومية</span>",
+                        hero_subtitle: "أداة ذكية وبسيطة لحساب دخلك ومصروفاتك اليومية. اعرف أين تذهب أموالك بدقة.",
+                        login: "تسجيل الدخول",
+                        about_app: "عن التطبيق",
+                        enter_data: "أدخل البيانات",
+                        total_income: "الدخل الكلي (الراتب/أخرى)",
+                        morning_coffee: "قهوة الصباح",
+                        daily: "يومياً",
+                        house_exp: "مصروف البيت",
+                        needs: "احتياجات المنزل",
+                        other_exp: "مصاريف يومية أخرى",
+                        select_suggest: "-- اختر سريعاً --",
+                        transport: "مواصلات",
+                        groceries: "بقالة وسوبر ماركت",
+                        dining: "أكل بالخارج",
+                        bills: "فواتير واشتراكات",
+                        health: "صحة وعلاج",
+                        exp_name: "اسم المصروف",
+                        add: "إضافة",
+                        summary: "ملخص الحساب",
+                        remaining: "المبلغ المتبقي لديك",
+                        total_expenses: "إجمالي المصروفات",
+                        spent_ratio: "نسبة الصرف",
+                        save_day: "حفظ بيانات اليوم",
+                        clear: "مسح الحقول",
+                        history_chart: "سجل المصروفات",
+                        clear_history: "مسح السجل",
+                        dev_by: "تم التطوير بواسطة i.com.ly بـ",
+                        dev_love: "الكثير من الحب والامتنان.",
+                        rights: "جميع الحقوق محفوظة.",
+                        coming_soon: "ميزة تسجيل الدخول ستتوفر قريباً!",
+                        close: "إغلاق",
+                        status_wait: "بانتظار البيانات...",
+                        status_good: "وضعك المالي جيد",
+                        status_warn: "لقد تجاوزت ميزانيتك!",
+                        about_p1: "تطبيق i.com.ly هو أداة بسيطة وخاصة مصممة لمساعدتك في إدارة أموالك اليومية بعيداً عن تعقيدات برامج المحاسبة.",
+                        about_p2: "يتم حفظ جميع بياناتك محلياً على جهازك لضمان الخصوصية التامة.",
+                        feat_1: "تتبع المصروفات اليومية بسهولة.",
+                        feat_2: "دعم لعملات عالمية متعددة.",
+                        feat_3: "رسوم بيانية لتحليل عادات الإنفاق بمرور الوقت."
+                    }
+                },
+
+                initApp() {
+                    // Load history
+                    const saved = localStorage.getItem('icomly_history');
+                    if (saved) this.history = JSON.parse(saved);
+                    
+                    // Set initial direction
+                    document.documentElement.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
+                    
+                    // Watch for history changes to update chart
+                    this.$watch('history', () => {
+                        this.updateChart();
+                    });
+
+                    // Initial chart render if data exists
+                    setTimeout(() => { if(this.history.length > 0) this.updateChart(); }, 100);
+                },
+
+                t(key) {
+                    return this.translations[this.lang][key] || key;
+                },
+
+                toggleLang() {
+                    this.lang = this.lang === 'en' ? 'ar' : 'en';
+                    document.documentElement.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
+                    // Re-render chart to update labels if needed
+                    if(this.history.length > 0) setTimeout(() => this.updateChart(), 100);
+                },
+
+                formatNum(num) {
+                    return Number(num).toLocaleString(this.lang === 'ar' ? 'ar-EG' : 'en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+                },
+
+                addCustomExpense() {
+                    if (this.customName.trim() && this.customAmount > 0) {
+                        this.customList.push({
+                            name: this.customName,
+                            amount: parseFloat(this.customAmount)
+                        });
+                        this.customName = '';
+                        this.customAmount = null;
+                        this.selectedSuggest = '';
+                    }
+                },
+
+                removeCustomExpense(index) {
+                    this.customList.splice(index, 1);
+                },
+
+                totalExpenses() {
+                    let total = (parseFloat(this.fixed.coffee) || 0) + (parseFloat(this.fixed.house) || 0);
+                    this.customList.forEach(item => total += item.amount);
+                    return total;
+                },
+
+                balance() {
+                    const inc = parseFloat(this.income) || 0;
+                    return inc - this.totalExpenses();
+                },
+
+                spendRatio() {
+                    const inc = parseFloat(this.income) || 0;
+                    if (inc === 0) return 0;
+                    return Math.min(Math.round((this.totalExpenses() / inc) * 100), 100);
+                },
+
+                statusText() {
+                    const inc = parseFloat(this.income) || 0;
+                    if (inc === 0) return this.t('status_wait');
+                    return this.balance() < 0 ? this.t('status_warn') : this.t('status_good');
+                },
+
+                statusClass() {
+                    const inc = parseFloat(this.income) || 0;
+                    if (inc === 0) return 'bg-slate-800 text-slate-300';
+                    return this.balance() < 0 ? 'bg-red-500/20 text-red-300 border border-red-500/30' : 'bg-green-500/20 text-green-300 border border-green-500/30';
+                },
+
+                clearData() {
+                    this.income = null;
+                    this.fixed.coffee = null;
+                    this.fixed.house = null;
+                    this.customList = [];
+                },
+
+                saveDay() {
+                    const inc = parseFloat(this.income) || 0;
+                    const exp = this.totalExpenses();
+                    
+                    if (inc === 0 && exp === 0) return; // Don't save empty days
+
+                    const today = new Date().toLocaleDateString(this.lang === 'en' ? 'en-CA' : 'en-GB'); // YYYY-MM-DD approx
+                    
+                    const entry = {
+                        date: today,
+                        income: inc,
+                        expenses: exp,
+                        balance: this.balance(),
+                        currency: this.currency
+                    };
+
+                    this.history.push(entry);
+                    localStorage.setItem('icomly_history', JSON.stringify(this.history));
+                    
+                    // Visual feedback
+                    const btn = event.currentTarget;
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '✓ Saved';
+                    btn.classList.add('bg-green-500');
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('bg-green-500');
+                    }, 2000);
+                },
+
+                clearHistory() {
+                    if(confirm(this.lang === 'en' ? 'Are you sure you want to delete all history?' : 'هل أنت متأكد من مسح جميع السجلات؟')) {
+                        this.history = [];
+                        localStorage.removeItem('icomly_history');
+                        if(this.chartInstance) {
+                            this.chartInstance.destroy();
+                            this.chartInstance = null;
+                        }
+                    }
+                },
+
+                updateChart() {
+                    if (!document.getElementById('expenseChart')) return;
+                    
+                    const ctx = document.getElementById('expenseChart').getContext('2d');
+                    
+                    if (this.chartInstance) {
+                        this.chartInstance.destroy();
+                    }
+
+                    // Group by date to avoid duplicates on same day
+                    const grouped = {};
+                    this.history.forEach(item => {
+                        grouped[item.date] = item; // Overwrites if same date, acting as latest update for that day
+                    });
+
+                    const labels = Object.keys(grouped).slice(-15); // Last 15 entries
+                    const expData = labels.map(d => grouped[d].expenses);
+                    const incData = labels.map(d => grouped[d].income);
+
+                    const isRtl = this.lang === 'ar';
+
+                    this.chartInstance = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [
+                                {
+                                    label: this.t('total_expenses'),
+                                    data: expData,
+                                    borderColor: '#ef4444',
+                                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                                    tension: 0.4,
+                                    fill: true
+                                },
+                                {
+                                    label: this.t('total_income'),
+                                    data: incData,
+                                    borderColor: '#10b981',
+                                    backgroundColor: 'transparent',
+                                    borderDash: [5, 5],
+                                    tension: 0.4
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            rtl: isRtl,
+                            interaction: {
+                                mode: 'index',
+                                intersect: false,
+                            },
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                    align: isRtl ? 'end' : 'start',
+                                    labels: { font: { family: isRtl ? 'Tajawal' : 'Inter' } }
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    position: isRtl ? 'right' : 'left',
+                                    grid: { color: '#f1f5f9' }
+                                },
+                                x: {
+                                    grid: { display: false }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f53f20f4f8fa4579b4b13ebd40d8c7ff","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

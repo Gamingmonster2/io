@@ -23,3 +23,19 @@ zone_id = "070245461754db8bc7b088ebde92f860"
 [[routes]]
 pattern = "g.to.com.ly/*"
 zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "h.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "a.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "n.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "i.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"

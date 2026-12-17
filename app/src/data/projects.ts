@@ -28,7 +28,7 @@ export const CATEGORIES: { id: Category; name: string; hint: string }[] = [
 ];
 
 export const PROJECTS: Project[] = [
-  { slug: "a", letter: "A", oldDomain: "a.plc.ly", name: "A Tools", nameAr: "أدوات A", desc: "مجموعة أدوات ويب سريعة في مكان واحد.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "a", letter: "A", oldDomain: "a.plc.ly", name: "A Tools", nameAr: "أدوات A", desc: "مجموعة أدوات ويب سريعة في مكان واحد.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: a.plc.ly" },
   { slug: "ai", letter: "A", oldDomain: "ai.org.ly", name: "AI Index", nameAr: "فهرس المعرفة", desc: "فهرس معرفي ذكي يجمّع موضوعات مفيدة.", category: "ai", kind: "legacy", status: "soon" },
   { slug: "at", letter: "A", oldDomain: "at.com.ly", name: "NeuroStrike", nameAr: "نيورو سترايك", desc: "لعبة تدريب ملاكمة تفاعلية.", category: "games", kind: "legacy", status: "soon" },
   { slug: "agent", letter: "A", oldDomain: "agent.to.com.ly", name: "TO Agent", nameAr: "وكيل TO", desc: "وكيل ذكي لتحليل البيانات وتنفيذ المهام.", category: "ai", kind: "external", status: "live", href: "https://agent.to.com.ly" },
@@ -57,11 +57,11 @@ export const PROJECTS: Project[] = [
   { slug: "gaza", letter: "G", oldDomain: "gaza.ly", name: "Gaza", nameAr: "ذاكرة غزة", desc: "صفحة توثيق وذاكرة رقمية.", category: "archive", kind: "legacy", status: "soon" },
   { slug: "glob", letter: "G", oldDomain: "glob.ly", name: "Glob", nameAr: "Glob هندسة", desc: "خدمات هندسة معمارية وتصميم.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "h", letter: "H", oldDomain: "h.com.ly", name: "H", nameAr: "الكتابة الصوتية", desc: "حوّل الكلام إلى نص عربي بسهولة.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "h", letter: "H", oldDomain: "h.com.ly", name: "H", nameAr: "الكتابة الصوتية", desc: "حوّل الكلام إلى نص عربي بسهولة.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: h.com.ly" },
   { slug: "hold", letter: "H", oldDomain: "hold.ly", name: "Hold", nameAr: "حجز النطاقات", desc: "عرض وإدارة أسماء نطاقات.", category: "business", kind: "legacy", status: "soon" },
   { slug: "huge", letter: "H", oldDomain: "huge.ly", name: "Huge", nameAr: "Huge", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "i", letter: "I", oldDomain: "i.com.ly", name: "i", nameAr: "متتبع المصروفات", desc: "تتبع بسيط للمصاريف اليومية.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "i", letter: "I", oldDomain: "i.com.ly", name: "i", nameAr: "متتبع المصروفات", desc: "تتبع بسيط للمصاريف اليومية.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: i.com.ly" },
   { slug: "inbox", letter: "I", oldDomain: "inbox.com.ly", name: "Inbox", nameAr: "Inbox استشارات", desc: "استشارات وأصول رقمية وبرمجيات.", category: "business", kind: "legacy", status: "soon" },
 
   { slug: "j", letter: "J", oldDomain: "j.com.ly", name: "J", nameAr: "صانع الأيقونات", desc: "توليد أيقونات وفافكون للمواقع.", category: "design", kind: "legacy", status: "soon" },
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
 
   { slug: "mean", letter: "M", oldDomain: "mean.com.ly", name: "Mean", nameAr: "الحاسبة", desc: "آلة حاسبة تفاعلية بسيطة.", category: "tools", kind: "legacy", status: "soon" },
 
-  { slug: "n", letter: "N", oldDomain: "n.com.ly", name: "N", nameAr: "صانع PWA", desc: "حوّل موقعك إلى تطبيق ويب PWA.", category: "dev", kind: "legacy", status: "soon" },
+  { slug: "n", letter: "N", oldDomain: "n.com.ly", name: "N", nameAr: "صانع PWA", desc: "حوّل موقعك إلى تطبيق ويب PWA.", category: "dev", kind: "legacy", status: "live", note: "كان سابقاً: n.com.ly" },
 
   { slug: "order", letter: "O", oldDomain: "order.com.ly", name: "Order", nameAr: "طلبات العقار", desc: "بوابة طلبات وإعلانات عقارية.", category: "business", kind: "legacy", status: "soon" },
 

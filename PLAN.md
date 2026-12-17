@@ -13,15 +13,16 @@
 | # | الموقع القديم | النطاق الفرعي | التركيز | الحالة |
 |---|---|---|---|---|
 | 1 | f.com.ly | f.to.com.ly | فحص الغذاء والمضافات | **تم البناء محلياً** |
-| 2 | p.com.ly | p.to.com.ly | تشخيص أعطال السيارات | لم يبدأ |
-| 3 | g.com.ly | g.to.com.ly | الجغرافيا / GeoPoint | لم يبدأ |
-| 4 | b.com.ly | b.to.com.ly | تصميم السوشيال | لم يبدأ |
-| 5 | s.com.ly | s.to.com.ly | QR و OCR | لم يبدأ |
-| 6 | u.com.ly | u.to.com.ly | ستوك three-dimensional | لم يبدأ |
-| 7 | n.com.ly | n.to.com.ly | صانع PWA | لم يبدأ |
-| 8 | h.com.ly | h.to.com.ly | الكتابة الصوتية | لم يبدأ |
-| 9 | i.com.ly | i.to.com.ly | المصروفات | لم يبدأ |
-| 10 | k.com.ly | k.to.com.ly | الموسوعة | لم يبدأ |
+| 2 | p.com.ly | p.to.com.ly | تشخيص أعطال السيارات | **تم النقل (legacy)** |
+| 3 | g.com.ly | g.to.com.ly | الجغرافيا / GeoPoint | **تم النقل (legacy)** |
+| 4 | b.com.ly | b.to.com.ly | تصميم السوشيال | لم يبدأ (مُبقى) |
+| 5 | s.com.ly | s.to.com.ly | QR و OCR | مؤجل (ميزانية) |
+| 6 | u.com.ly | u.to.com.ly | ستوك three-dimensional | مؤجل (ميزانية) |
+| 7 | n.com.ly | n.to.com.ly | صانع PWA | **تم النقل (legacy)** |
+| 8 | h.com.ly | h.to.com.ly | الكتابة الصوتية | **تم النقل (legacy)** |
+| 9 | i.com.ly | i.to.com.ly | المصروفات | **تم النقل (legacy)** |
+| 10 | k.com.ly | k.to.com.ly | الموسوعة | لم يبدأ (مُجدَّد) |
+| 11 | a.plc.ly | a.to.com.ly | أدوات A (مجموعة أدوات) | **تم النقل (legacy)** |
 
 > الترتيب بعد العاشر يُحدد عند وصولنا إليه.
 
@@ -38,3 +39,8 @@
 | التاريخ | الموقع | ما تم | ملاحظات |
 |---|---|---|---|
 | 2026-12-16 | f.com.ly | سحب المصدر + تحليل + إعادة بناء | مفتاح Pixabay شُطب؛ البناء ناجح؛ اختُبر E120 |
+| 2026-12-17 | p.com.ly, g.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب beacon/cookienotice |
+| 2026-12-17 | h.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب gtag |
+| 2026-12-17 | a.plc.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cookienotice + cloudflareinsights؛ النطاق القديم يُترك |
+| 2026-12-17 | n.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | لا أقسام تتبع مضافة |
+| 2026-12-17 | i.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights |

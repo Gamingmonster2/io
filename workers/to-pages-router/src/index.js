@@ -14,6 +14,14 @@ export default {
       targetPath = "/legacy/p/";
     } else if (host === "g.to.com.ly" && incoming.pathname === "/") {
       targetPath = "/legacy/g/";
+    } else if (host === "h.to.com.ly" && incoming.pathname === "/") {
+      targetPath = "/legacy/h/";
+    } else if (host === "a.to.com.ly" && incoming.pathname === "/") {
+      targetPath = "/legacy/a/";
+    } else if (host === "n.to.com.ly" && incoming.pathname === "/") {
+      targetPath = "/legacy/n/";
+    } else if (host === "i.to.com.ly" && incoming.pathname === "/") {
+      targetPath = "/legacy/i/";
     }
 
     const upstream = new URL(PAGES_ORIGIN + targetPath);
