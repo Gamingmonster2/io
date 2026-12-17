@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useMemo, useState } from "react";
+﻿import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Search, ExternalLink, ArrowUpRight, Moon, Sun, LayoutGrid, Languages, FolderKanban } from "lucide-react";
 import {
   PROJECTS, CATEGORIES, LETTERS, AR_LETTERS,
@@ -259,16 +259,38 @@ function LegacyFrame({ slug }: { slug: string }) {
   );
 }
 
+function slugForHost(host: string) {
+  const h = host.toLowerCase().replace(/:\d+$/, "");
+  const exact = PROJECTS.find((p) => p.oldDomain.toLowerCase() === h);
+  if (exact) return exact.slug;
+  const sub = h.match(/^([a-z0-9-]+)\.to\.com\.ly$/)?.[1];
+  if (sub && PROJECTS.some((p) => p.slug === sub)) return sub;
+  return null;
+}
+
 export default function App() {
   const host = window.location.hostname;
   const params = new URLSearchParams(window.location.search);
   const requested = params.get("app");
   const preview = params.get("preview");
-  const app = requested || (host.startsWith("f.") ? "f" : null);
+  const hostSlug = slugForHost(host);
+  const hostProject = hostSlug ? PROJECTS.find((p) => p.slug === hostSlug) : undefined;
+  const redirectTo =
+    !requested && !preview && hostProject?.status === "live" && hostProject.kind === "legacy"
+      ? `/legacy/${hostProject.slug}/`
+      : null;
+
+  useEffect(() => {
+    if (redirectTo) window.location.replace(redirectTo);
+  }, [redirectTo]);
+
+  const app = requested || (hostSlug === "f" ? "f" : null);
 
   if (app === "f") {
     return <Suspense fallback={<div className="min-h-screen bg-[#0f172a] p-10 text-center font-bold text-white">جاري التحميل...</div>}><FApp /></Suspense>;
   }
   if (preview) return <LegacyFrame slug={preview} />;
+  if (redirectTo) return <div className="min-h-screen bg-[#0f172a] p-10 text-center font-bold text-white">جاري فتح المشروع...</div>;
+  if (hostSlug && hostProject?.kind !== "external") return <LegacyFrame slug={hostSlug} />;
   return <Home />;
 }
