@@ -26,6 +26,8 @@ export default {
       targetPath = "/legacy/r/";
     } else if (host === "t.to.com.ly" && incoming.pathname === "/") {
       targetPath = "/legacy/t/";
+    } else if (host === "v.to.com.ly" && incoming.pathname === "/") {
+      targetPath = "/legacy/v/";
     }
 
     const upstream = new URL(PAGES_ORIGIN + targetPath);

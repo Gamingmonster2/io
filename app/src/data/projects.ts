@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
   { slug: "u", letter: "U", oldDomain: "u.com.ly", name: "U Engine", nameAr: "مولّد 3D", desc: "مولّد مجسمات 3D للاستخدام التجاري.", category: "design", kind: "legacy", status: "soon" },
   { slug: "unit", letter: "U", oldDomain: "unit.ly", name: "Unit", nameAr: "Unit", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
-  { slug: "v", letter: "V", oldDomain: "v.com.ly", name: "V Vault", nameAr: "الموثق الآمن", desc: "حفظ رموز ومعلومات بشكل محلي.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "v", letter: "V", oldDomain: "v.com.ly", name: "V Vault", nameAr: "الموثق الآمن", desc: "حفظ رموز ومعلومات بشكل محلي.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: v.com.ly" },
   { slug: "vs", letter: "V", oldDomain: "vs.com.ly", name: "VS", nameAr: "عارض PDF متقدم", desc: "عارض PDF بميزات إضافية.", category: "tools", kind: "legacy", status: "soon" },
 
   { slug: "way", letter: "W", oldDomain: "way.com.ly", name: "Way", nameAr: "مولّد مباني", desc: "توليد تصاميم مباني بارامترية.", category: "design", kind: "legacy", status: "soon" },

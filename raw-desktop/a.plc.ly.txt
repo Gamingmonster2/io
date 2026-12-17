@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a.plc.ly | أدوات احترافية مجانية</title>
+    <meta name="description" content="موقع أدوات مجاني يحتوي على 20 أداة احترافية: حساب العمر، تحويل وحدات، مؤقت، والمزيد. تصميم بسيط وسريع.">
+  
+  
+  
+  <!-- وسوم إضافية لتحسين الأرشفة (SEO) -->
+    <meta name="keywords" content="أدوات تقنية, تحويل وحدات, حاسبة, أدوات المطورين, a.plc.ly, أدوات مجانية, برمجيات ويب, تطبيق ويب">
+    <meta name="author" content="Seif-Deen">
+    <meta property="og:title" content="a.plc.ly | أدوات تقنية احترافية">
+    <meta property="og:description" content="موقع أدوات مجاني يحتوي على 20 أداة احترافية: حساب العمر، تحويل وحدات، مؤقت، والمزيد. تصميم بسيط وسريع.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://a.plc.ly">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Cairo', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'flat-light': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'flat-dark': '4px 4px 0px 0px rgba(255,255,255,1)',
+                        'flat-btn-light': '2px 2px 0px 0px rgba(0,0,0,1)',
+                        'flat-btn-dark': '2px 2px 0px 0px rgba(255,255,255,1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        /* Custom Neo-Brutalist / Flat 2D Styles */
+        .neo-card {
+            @apply bg-white dark:bg-zinc-900 border-2 border-black dark:border-white p-5 rounded-none transition-all duration-200;
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .dark .neo-card {
+            box-shadow: 4px 4px 0px 0px rgba(255,255,255,1);
+        }
+        .neo-btn {
+            @apply border-2 border-black dark:border-white font-bold py-2 px-4 rounded-none transition-all duration-150 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+            box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+        }
+        .dark .neo-btn {
+            box-shadow: 2px 2px 0px 0px rgba(255,255,255,1);
+        }
+        .neo-input {
+            @apply border-2 border-black dark:border-white bg-white dark:bg-zinc-800 p-2 rounded-none focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black dark:text-white;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-left: 2px solid #000;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #18181b;
+            border-left: 2px solid #fff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #000;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #fff;
+        }
+    </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<script type="text/javascript" language="javascript">
+  // Supply ads personalization default for EEA readers
+  // See https://www.blogger.com/go/adspersonalization
+  adsbygoogle = window.adsbygoogle || [];
+  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
+    adsbygoogle.requestNonPersonalizedAds = 1;
+  }
+</script>
+
+</head>
+<body class="bg-neutral-50 dark:bg-zinc-950 text-black dark:text-white font-sans transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="border-b-4 border-black dark:border-white bg-white dark:bg-zinc-900 sticky top-0 z-50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <!-- Logo & Title -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="bg-yellow-300 dark:bg-yellow-400 p-2 border-2 border-black dark:border-white transition-transform group-hover:-rotate-6">
+                    <svg class="w-8 h-8 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-tight" data-i18n="logo_title">a.plc.ly</h1>
+                    <p class="text-xs font-bold text-neutral-500 dark:text-neutral-400" data-i18n="logo_subtitle">بوابة الأدوات الاحترافية</p>
+                </div>
+            </a>
+
+            <!-- Quick Links -->
+            <nav class="hidden lg:flex items-center gap-4 text-xs font-black">
+                <a href="https://birthdayrose.com" target="_blank" class="hover:underline">Birthday Rose 🎁</a>
+                <a href="https://coinscanners.com" target="_blank" class="hover:underline">Coin Scanners 🪙</a>
+                <a href="https://deepermail.com" target="_blank" class="hover:underline">Deeper Mail 📧</a>
+                <a href="https://game.com.ly" target="_blank" class="hover:underline">Games 🎮</a>
+                <a href="https://goldcoinset.com" target="_blank" class="hover:underline">Gold Sets 🏆</a>
+                <a href="https://html.com.ly" target="_blank" class="hover:underline">HTML Resources 💻</a>
+            </nav>
+
+            <!-- Control Actions -->
+            <div class="flex items-center gap-3">
+                <!-- Language Switcher -->
+                <button onclick="ToolsApp.switchLang()" class="neo-btn bg-purple-200 dark:bg-purple-600 text-black dark:text-white text-sm px-3 py-1.5 flex items-center gap-2">
+                    <span id="lang-flag">🇺🇸</span>
+                    <span id="lang-label" class="font-bold">English</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="ToolsApp.toggleTheme()" class="neo-btn bg-cyan-200 dark:bg-cyan-600 text-black dark:text-white p-2" aria-label="Toggle Theme">
+                    <svg id="theme-icon-light" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.364l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <svg id="theme-icon-dark" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN WRAPPER -->
+    <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-4 py-8">
+        
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="block">
+            <!-- HERO SECTION -->
+            <section class="text-center py-10 px-4 bg-amber-100 dark:bg-zinc-900 border-4 border-black dark:border-white mb-10 relative overflow-hidden transition-colors duration-300">
+                <!-- Background Decorative Grid -->
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:16px_16px] dark:bg-[radial-gradient(#fff_1px,transparent_1px)]"></div>
+                
+                <div class="relative z-10">
+                    <span class="inline-block bg-pink-300 text-black border-2 border-black text-xs font-black px-3 py-1 uppercase tracking-wider mb-4 rotate-1" data-i18n="hero_tag">100% مجاني وسريع</span>
+                    <h2 class="text-4xl md:text-6xl font-black tracking-tight mb-4" data-i18n="hero_title">كل الأدوات التي تحتاجها في مكان واحد</h2>
+                    <p class="text-lg md:text-xl font-bold text-neutral-700 dark:text-neutral-300 max-w-2xl mx-auto mb-8" data-i18n="hero_subtitle">تصفح واستخدم 20 أداة احترافية متميزة بضغطة زر واحدة دون أي رسوم أو تسجيل.</p>
+                    
+                    <!-- Search & Filters Container -->
+                    <div class="max-w-2xl mx-auto flex flex-col md:flex-row gap-4 items-stretch">
+                        <div class="relative flex-grow">
+                            <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-black">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            </span>
+                            <input type="text" id="search-bar" oninput="ToolsApp.handleSearch(this.value)" class="w-full neo-input pr-10 pl-4 py-3 text-base" placeholder="ابحث عن أداة معينة..." data-i18n-placeholder="search_placeholder">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORY FILTERS -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="ToolsApp.filterCategory('all')" id="cat-all" class="neo-btn bg-black text-white dark:bg-white dark:text-black font-black text-sm px-4 py-2" data-i18n="cat_all">الكل</button>
+                <button onclick="ToolsApp.filterCategory('math')" id="cat-math" class="neo-btn bg-emerald-200 text-black font-black text-sm px-4 py-2" data-i18n="cat_math">الرياضيات والحساب</button>
+                <button onclick="ToolsApp.filterCategory('text')" id="cat-text" class="neo-btn bg-sky-200 text-black font-black text-sm px-4 py-2" data-i18n="cat_text">النصوص والمطورين</button>
+                <button onclick="ToolsApp.filterCategory('daily')" id="cat-daily" class="neo-btn bg-violet-200 text-black font-black text-sm px-4 py-2" data-i18n="cat_daily">الحياة اليومية</button>
+                <button onclick="ToolsApp.filterCategory('converters')" id="cat-converters" class="neo-btn bg-rose-200 text-black font-black text-sm px-4 py-2" data-i18n="cat_converters">المحولات</button>
+            </div>
+
+            <!-- AD SLOT 1 -->
+            <div class="border-2 border-dashed border-black dark:border-white bg-neutral-100 dark:bg-zinc-900 p-4 text-center text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-8 transition-colors duration-300">
+                <span data-i18n="ad_placeholder">مساحة إعلانية (Header Ad)</span>
+            </div>
+
+            <!-- TOOLS GRID -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="tools-grid">
+                
+                <!-- 1. Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="calculator الآلة الحاسبة">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">🧮</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool1_title">الآلة الحاسبة</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool1_desc">إجراء العمليات الحسابية الأساسية بسرعة وسهولة.</p>
+                    </div>
+                    <a href="#calculator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 2. Age Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="age calculator حساب العمر">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">📅</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool2_title">حساب العمر</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool2_desc">احسب عمرك بالتفصيل بالسنوات، الشهور، والأيام.</p>
+                    </div>
+                    <a href="#age-calculator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 3. Password Generator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="password generator مولد كلمات المرور">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">🔐</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool3_title">مولد كلمات مرور</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool3_desc">إنشاء كلمات مرور قوية وعشوائية لحماية حساباتك.</p>
+                    </div>
+                    <a href="#password-generator" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 4. Word/Char Counter Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="word counter عداد الحروف والكلمات">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">📝</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool4_title">عداد الحروف والكلمات</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool4_desc">تحليل النصوص وحساب عدد الكلمات والحروف والفقرات فورياً.</p>
+                    </div>
+                    <a href="#word-counter" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 5. Color Picker Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="color picker منتقي الألوان">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">🎨</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool5_title">منتقي الألوان</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool5_desc">اختر الألوان واحصل على أكواد HEX و RGB و HSL مباشرة.</p>
+                    </div>
+                    <a href="#color-picker" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 6. BMI Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="bmi calculator حساب كتلة الجسم">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">⚖️</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool6_title">حساب كتلة الجسم</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool6_desc">معرفة مؤشر كتلة جسمك وحالتك الصحية بناءً على وزنك وطولك.</p>
+                    </div>
+                    <a href="#bmi-calculator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 7. To-Do List Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="daily" data-tool-name="todo list قائمة المهام">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                            <span class="text-2xl">✅</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool7_title">قائمة المهام</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool7_desc">سجل مهامك اليومية وتابع إنجازها بكل سهولة.</p>
+                    </div>
+                    <a href="#todo-list" class="neo-btn bg-violet-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 8. Stopwatch Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="daily" data-tool-name="stopwatch ساعة إيقاف">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                            <span class="text-2xl">⏱️</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool8_title">ساعة إيقاف</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool8_desc">ساعة إيقاف دقيقة لحساب الفترات الزمنية بدقة متناهية.</p>
+                    </div>
+                    <a href="#stopwatch" class="neo-btn bg-violet-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 9. Unit Converter Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="converters" data-tool-name="unit converter تحويل الطول والوزن">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-rose-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_converters">المحولات</span>
+                            <span class="text-2xl">📏</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool9_title">تحويل الطول</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool9_desc">التحويل بين وحدات الطول والمسافات المختلفة فورياً.</p>
+                    </div>
+                    <a href="#unit-converter" class="neo-btn bg-rose-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 10. Tip Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="tip calculator حساب البقشيش">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">💵</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool10_title">حساب البقشيش</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool10_desc">حساب قيمة البقشيش وتوزيع الفاتورة بالتساوي على الأصدقاء.</p>
+                    </div>
+                    <a href="#tip-calculator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 11. Random Number Generator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="random number generator رقم عشوائي">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">🎲</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool11_title">رقم عشوائي</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool11_desc">توليد رقم عشوائي ضمن نطاق محدد بسهولة تامة.</p>
+                    </div>
+                    <a href="#random-generator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 12. Text Case Converter Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="text case converter تحويل حالة النص">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">🔠</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool12_title">تحويل حالة النص</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool12_desc">تحويل حالة الحروف الإنجليزية (كبير، صغير، عنوان، إلخ).</p>
+                    </div>
+                    <a href="#text-case" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 13. Gradient Generator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="gradient generator خلفية متدرجة">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">🌈</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool13_title">خلفية متدرجة</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool13_desc">صمم تدرجات ألوان رائعة وانسخ كود CSS مباشرة.</p>
+                    </div>
+                    <a href="#gradient-generator" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 14. Password Strength Checker Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="password strength checker فحص قوة كلمة المرور">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">🛡️</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool14_title">فحص كلمة المرور</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool14_desc">تحليل دقيق لمدى قوة وأمان كلمة المرور الخاصة بك.</p>
+                    </div>
+                    <a href="#password-strength" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 15. Simple Notepad Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="daily" data-tool-name="notepad مفكرة سريعة">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                            <span class="text-2xl">📓</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool15_title">مفكرة سريعة</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool15_desc">مفكرة تحفظ نصوصك تلقائياً في المتصفح دون ضياع.</p>
+                    </div>
+                    <a href="#notepad" class="neo-btn bg-violet-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 16. QR Code Generator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="text" data-tool-name="qr code generator كود QR">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                            <span class="text-2xl">📱</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool16_title">كود QR</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool16_desc">توليد رمز استجابة سريعة (QR Code) مخصص لروابطك ونصوصك.</p>
+                    </div>
+                    <a href="#qr-generator" class="neo-btn bg-sky-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 17. Temperature Converter Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="converters" data-tool-name="temperature converter تحويل الحرارة">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-rose-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_converters">المحولات</span>
+                            <span class="text-2xl">🌡️</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool17_title">تحويل الحرارة</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool17_desc">التحويل بين الدرجات المئوية، الفهرنهايت والكلفن.</p>
+                    </div>
+                    <a href="#temp-converter" class="neo-btn bg-rose-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 18. Countdown Timer Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="daily" data-tool-name="countdown timer مؤقت تنازلي">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                            <span class="text-2xl">⏳</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool18_title">مؤقت تنازلي</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool18_desc">اضبط منبهًا تنازليًا للتركيز وإنجاز المهام.</p>
+                    </div>
+                    <a href="#countdown-timer" class="neo-btn bg-violet-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 19. Discount Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="discount calculator حساب الخصم">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">🏷️</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool19_title">حساب الخصم</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool19_desc">احسب السعر النهائي بعد الخصم ونسبة التوفير.</p>
+                    </div>
+                    <a href="#discount-calculator" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+                <!-- 20. Aspect Ratio Calculator Card -->
+                <div class="neo-card flex flex-col justify-between" data-category="math" data-tool-name="aspect ratio calculator نسبة الأبعاد">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                            <span class="text-2xl">📐</span>
+                        </div>
+                        <h3 class="text-xl font-black mb-2" data-i18n="tool20_title">نسبة الأبعاد</h3>
+                        <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-4" data-i18n="tool20_desc">حساب وتعديل أبعاد الصور والفيديو مع الحفاظ على النسبة.</p>
+                    </div>
+                    <a href="#aspect-ratio" class="neo-btn bg-emerald-300 text-black text-center font-bold text-sm block w-full mt-2" data-i18n="btn_open_tool">افتح الأداة</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FOCUSED TOOL VIEW -->
+        <div id="focused-tool-view" class="hidden">
+            <!-- Breadcrumbs & Back Button -->
+            <div class="max-w-[600px] mx-auto mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <a href="#" class="neo-btn bg-neutral-200 dark:bg-zinc-800 text-black dark:text-white text-xs font-bold flex items-center gap-2">
+                    <span class="inline-block transform rtl:rotate-180">←</span>
+                    <span data-i18n="back_to_tools">العودة للأدوات</span>
+                </a>
+                <div class="text-xs font-bold text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
+                    <a href="#" data-i18n="breadcrumb_home" class="hover:underline">الرئيسية</a>
+                    <span>&gt;</span>
+                    <span id="active-tool-breadcrumb" class="text-black dark:text-white font-black">--</span>
+                </div>
+            </div>
+
+            <!-- Tool Container (Max 600px) -->
+            <div class="max-w-[600px] mx-auto">
+                
+                <!-- 1. Calculator -->
+                <div id="tool-calculator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">🧮</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool1_title">الآلة الحاسبة</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool1_desc">إجراء العمليات الحسابية الأساسية بسرعة وسهولة.</p>
+                    
+                    <div class="space-y-2">
+                        <input type="text" id="calc-display" readonly class="w-full neo-input text-right text-lg font-mono font-bold" value="">
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="ToolsApp.calc.clear()" class="neo-btn bg-rose-200 text-black py-2 font-bold">C</button>
+                            <button onclick="ToolsApp.calc.append('/')" class="neo-btn bg-amber-200 text-black py-2 font-bold">÷</button>
+                            <button onclick="ToolsApp.calc.append('*')" class="neo-btn bg-amber-200 text-black py-2 font-bold">×</button>
+                            <button onclick="ToolsApp.calc.backspace()" class="neo-btn bg-neutral-300 text-black py-2 font-bold">⌫</button>
+                            
+                            <button onclick="ToolsApp.calc.append('7')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">7</button>
+                            <button onclick="ToolsApp.calc.append('8')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">8</button>
+                            <button onclick="ToolsApp.calc.append('9')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">9</button>
+                            <button onclick="ToolsApp.calc.append('-')" class="neo-btn bg-amber-200 text-black py-2 font-bold">-</button>
+                            
+                            <button onclick="ToolsApp.calc.append('4')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">4</button>
+                            <button onclick="ToolsApp.calc.append('5')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">5</button>
+                            <button onclick="ToolsApp.calc.append('6')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">6</button>
+                            <button onclick="ToolsApp.calc.append('+')" class="neo-btn bg-amber-200 text-black py-2 font-bold">+</button>
+                            
+                            <button onclick="ToolsApp.calc.append('1')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">1</button>
+                            <button onclick="ToolsApp.calc.append('2')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">2</button>
+                            <button onclick="ToolsApp.calc.append('3')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">3</button>
+                            <button onclick="ToolsApp.calc.calculate()" class="neo-btn bg-emerald-300 text-black py-2 font-bold row-span-2">=</button>
+                            
+                            <button onclick="ToolsApp.calc.append('0')" class="neo-btn bg-neutral-100 text-black py-2 font-bold col-span-2">0</button>
+                            <button onclick="ToolsApp.calc.append('.')" class="neo-btn bg-neutral-100 text-black py-2 font-bold">.</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Age Calculator -->
+                <div id="tool-age-calculator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">📅</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool2_title">حساب العمر</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool2_desc">احسب عمرك بالتفصيل بالسنوات، الشهور، والأيام.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex flex-col gap-1">
+                            <label class="text-xs font-bold" data-i18n="age_label">تاريخ الميلاد</label>
+                            <input type="date" id="age-dob" class="neo-input w-full">
+                        </div>
+                        <button onclick="ToolsApp.age.calc()" class="neo-btn bg-emerald-300 text-black w-full" data-i18n="btn_calculate">احسب</button>
+                        <div id="age-result" class="border-2 border-black dark:border-white p-3 bg-neutral-100 dark:bg-zinc-800 font-bold text-center min-h-[48px] flex items-center justify-center">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Password Generator -->
+                <div id="tool-password-generator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">🔐</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool3_title">مولد كلمات مرور</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool3_desc">إنشاء كلمات مرور قوية وعشوائية لحماية حساباتك.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-xs font-bold">
+                            <span data-i18n="pw_len_label">الطول:</span>
+                            <span id="pw-len-val">12</span>
+                        </div>
+                        <input type="range" id="pw-length" min="6" max="32" value="12" oninput="document.getElementById('pw-len-val').innerText = this.value" class="w-full accent-black dark:accent-white">
+                        
+                        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                            <label class="flex items-center gap-1.5"><input type="checkbox" id="pw-upper" checked class="accent-black"> A-Z</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" id="pw-lower" checked class="accent-black"> a-z</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" id="pw-numbers" checked class="accent-black"> 0-9</label>
+                            <label class="flex items-center gap-1.5"><input type="checkbox" id="pw-symbols" checked class="accent-black"> !@#$</label>
+                        </div>
+
+                        <button onclick="ToolsApp.pwGen.generate()" class="neo-btn bg-sky-300 text-black w-full" data-i18n="btn_generate">توليد</button>
+                        
+                        <div class="flex gap-2">
+                            <div id="pw-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-mono text-xs font-bold text-center flex-grow overflow-hidden text-ellipsis whitespace-nowrap flex items-center justify-center">...</div>
+                            <button onclick="ToolsApp.pwGen.copy()" class="neo-btn bg-neutral-200 dark:bg-zinc-700 text-black dark:text-white px-3 py-1 text-xs" data-i18n="btn_copy">نسخ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Word/Char Counter -->
+                <div id="tool-word-counter" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">📝</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool4_title">عداد الحروف والكلمات</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool4_desc">تحليل النصوص وحساب عدد الكلمات والحروف والفقرات فورياً.</p>
+                    
+                    <div class="space-y-3">
+                        <textarea id="counter-text" oninput="ToolsApp.counter.count()" rows="5" class="w-full neo-input text-xs" placeholder="اكتب أو الصق النص هنا..." data-i18n-placeholder="counter_placeholder"></textarea>
+                        <div class="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+                            <div class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800">
+                                <div data-i18n="counter_chars">الحروف</div>
+                                <div id="counter-chars-val" class="text-lg font-black">0</div>
+                            </div>
+                            <div class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800">
+                                <div data-i18n="counter_words">الكلمات</div>
+                                <div id="counter-words-val" class="text-lg font-black">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Color Picker -->
+                <div id="tool-color-picker" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">🎨</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool5_title">منتقي الألوان</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool5_desc">اختر الألوان واحصل على أكواد HEX و RGB و HSL مباشرة.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-center">
+                            <input type="color" id="color-picker-input" oninput="ToolsApp.color.update()" class="w-16 h-12 border-2 border-black dark:border-white cursor-pointer bg-transparent">
+                            <div class="flex-grow">
+                                <div id="color-hex" class="text-sm font-black font-mono">#000000</div>
+                                <div id="color-rgb" class="text-xs text-neutral-500 font-mono">rgb(0,0,0)</div>
+                            </div>
+                        </div>
+                        <button onclick="ToolsApp.color.copy()" class="neo-btn bg-sky-300 text-black w-full text-xs" data-i18n="btn_copy_hex">نسخ كود HEX</button>
+                    </div>
+                </div>
+
+                <!-- 6. BMI Calculator -->
+                <div id="tool-bmi-calculator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">⚖️</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool6_title">حساب كتلة الجسم</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool6_desc">معرفة مؤشر كتلة جسمك وحالتك الصحية بناءً على وزنك وطولك.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="bmi-weight" placeholder="الوزن (كجم)" data-i18n-placeholder="bmi_w_placeholder" class="neo-input text-xs">
+                            <input type="number" id="bmi-height" placeholder="الطول (سم)" data-i18n-placeholder="bmi_h_placeholder" class="neo-input text-xs">
+                        </div>
+                        <button onclick="ToolsApp.bmi.calc()" class="neo-btn bg-emerald-300 text-black w-full text-xs" data-i18n="btn_calculate">احسب</button>
+                        <div id="bmi-result" class="border-2 border-black dark:border-white p-2.5 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-xs">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. To-Do List -->
+                <div id="tool-todo-list" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                        <span class="text-2xl">✅</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool7_title">قائمة المهام</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool7_desc">سجل مهامك اليومية وتابع إنجازها بكل سهولة.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex gap-2">
+                            <input type="text" id="todo-input" placeholder="مهمة جديدة..." data-i18n-placeholder="todo_placeholder" class="neo-input text-xs flex-grow">
+                            <button onclick="ToolsApp.todo.add()" class="neo-btn bg-violet-300 text-black font-black text-sm">+</button>
+                        </div>
+                        <div id="todo-list" class="max-h-[250px] overflow-y-auto space-y-1.5 pr-1">
+                            <!-- Todo Items will append here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. Stopwatch -->
+                <div id="tool-stopwatch" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                        <span class="text-2xl">⏱️</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool8_title">ساعة إيقاف</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool8_desc">ساعة إيقاف دقيقة لحساب الفترات الزمنية بدقة متناهية.</p>
+                    
+                    <div class="space-y-3">
+                        <div id="stopwatch-display" class="border-2 border-black dark:border-white p-4 bg-neutral-100 dark:bg-zinc-800 font-mono text-3xl font-black text-center">
+                            00:00:00.00
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="ToolsApp.stopwatch.start()" class="neo-btn bg-emerald-200 text-black text-xs font-bold" data-i18n="sw_start">ابدأ</button>
+                            <button onclick="ToolsApp.stopwatch.stop()" class="neo-btn bg-rose-200 text-black text-xs font-bold" data-i18n="sw_stop">توقف</button>
+                            <button onclick="ToolsApp.stopwatch.reset()" class="neo-btn bg-neutral-200 text-black text-xs font-bold" data-i18n="sw_reset">تصفير</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Unit Converter -->
+                <div id="tool-unit-converter" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-rose-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_converters">المحولات</span>
+                        <span class="text-2xl">📏</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool9_title">تحويل الطول</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool9_desc">التحويل بين وحدات الطول والمسافات المختلفة فورياً.</p>
+                    
+                    <div class="space-y-3">
+                        <input type="number" id="unit-val" value="1" oninput="ToolsApp.converter.calc()" class="neo-input text-xs w-full">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="unit-from" onchange="ToolsApp.converter.calc()" class="neo-input text-xs">
+                                <option value="m">متر (M)</option>
+                                <option value="cm">سم (CM)</option>
+                                <option value="inch">بوصة (Inch)</option>
+                                <option value="ft">قدم (Feet)</option>
+                            </select>
+                            <select id="unit-to" onchange="ToolsApp.converter.calc()" class="neo-input text-xs">
+                                <option value="cm">سم (CM)</option>
+                                <option value="m">متر (M)</option>
+                                <option value="inch">بوصة (Inch)</option>
+                                <option value="ft">قدم (Feet)</option>
+                            </select>
+                        </div>
+                        <div id="unit-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-sm">
+                            100 سم
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Tip Calculator -->
+                <div id="tool-tip-calculator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">💵</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool10_title">حساب البقشيش</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool10_desc">حساب قيمة البقشيش وتوزيع الفاتورة بالتساوي على الأصدقاء.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="tip-bill" placeholder="الفاتورة" data-i18n-placeholder="tip_bill_placeholder" class="neo-input text-xs">
+                            <input type="number" id="tip-pct" placeholder="النسبة %" data-i18n-placeholder="tip_pct_placeholder" class="neo-input text-xs" value="15">
+                            <input type="number" id="tip-people" placeholder="الأشخاص" data-i18n-placeholder="tip_people_placeholder" class="neo-input text-xs" value="1">
+                        </div>
+                        <button onclick="ToolsApp.tip.calc()" class="neo-btn bg-emerald-300 text-black w-full text-xs" data-i18n="btn_calculate">احسب</button>
+                        <div id="tip-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-xs">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11. Random Number Generator -->
+                <div id="tool-random-generator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">🎲</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool11_title">رقم عشوائي</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool11_desc">توليد رقم عشوائي ضمن نطاق محدد بسهولة تامة.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="rand-min" placeholder="من" data-i18n-placeholder="rand_min" class="neo-input text-xs" value="1">
+                            <input type="number" id="rand-max" placeholder="إلى" data-i18n-placeholder="rand_max" class="neo-input text-xs" value="100">
+                        </div>
+                        <button onclick="ToolsApp.random.gen()" class="neo-btn bg-emerald-300 text-black w-full text-xs" data-i18n="btn_generate">توليد</button>
+                        <div id="rand-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-lg">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12. Text Case Converter -->
+                <div id="tool-text-case" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">🔠</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool12_title">تحويل حالة النص</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool12_desc">تحويل حالة الحروف الإنجليزية (كبير، صغير، عنوان، إلخ).</p>
+                    
+                    <div class="space-y-3">
+                        <input type="text" id="case-input" placeholder="Text here (English)" class="neo-input text-xs w-full">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="ToolsApp.case.convert('upper')" class="neo-btn bg-sky-200 text-black text-xs">UPPER</button>
+                            <button onclick="ToolsApp.case.convert('lower')" class="neo-btn bg-sky-200 text-black text-xs">lower</button>
+                        </div>
+                        <div id="case-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-xs break-all min-h-[38px] flex items-center justify-center">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13. Gradient Generator -->
+                <div id="tool-gradient-generator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">🌈</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool13_title">خلفية متدرجة</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool13_desc">صمم تدرجات ألوان رائعة وانسخ كود CSS مباشرة.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="color" id="grad-color1" value="#ff007f" oninput="ToolsApp.grad.update()" class="w-full h-10 border-2 border-black dark:border-white bg-transparent cursor-pointer">
+                            <input type="color" id="grad-color2" value="#7f00ff" oninput="ToolsApp.grad.update()" class="w-full h-10 border-2 border-black dark:border-white bg-transparent cursor-pointer">
+                        </div>
+                        <div id="grad-preview" class="h-12 border-2 border-black dark:border-white" style="background: linear-gradient(to right, #ff007f, #7f00ff);"></div>
+                        <div class="flex gap-2">
+                            <input type="text" id="grad-css" readonly class="neo-input text-xs flex-grow font-mono" value="linear-gradient(to right, #ff007f, #7f00ff)">
+                            <button onclick="ToolsApp.grad.copy()" class="neo-btn bg-sky-200 text-black text-xs" data-i18n="btn_copy">نسخ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14. Password Strength Checker -->
+                <div id="tool-password-strength" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">🛡️</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool14_title">فحص كلمة المرور</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool14_desc">تحليل دقيق لمدى قوة وأمان كلمة المرور الخاصة بك.</p>
+                    
+                    <div class="space-y-3">
+                        <input type="password" id="strength-input" oninput="ToolsApp.strength.check()" placeholder="اكتب كلمة المرور..." data-i18n-placeholder="strength_placeholder" class="neo-input text-xs w-full">
+                        <div class="w-full bg-neutral-200 dark:bg-zinc-800 h-3 border-2 border-black dark:border-white">
+                            <div id="strength-bar" class="bg-rose-400 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <div id="strength-result" class="text-xs font-bold text-center" data-i18n="strength_empty">أدخل كلمة مرور للبدء</div>
+                    </div>
+                </div>
+
+                <!-- 15. Simple Notepad -->
+                <div id="tool-notepad" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                        <span class="text-2xl">📓</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool15_title">مفكرة سريعة</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool15_desc">مفكرة تحفظ نصوصك تلقائياً في المتصفح دون ضياع.</p>
+                    
+                    <div class="space-y-3">
+                        <textarea id="notepad-text" oninput="ToolsApp.notepad.save()" rows="6" class="w-full neo-input text-xs" placeholder="اكتب ملاحظاتك هنا..." data-i18n-placeholder="notepad_placeholder"></textarea>
+                        <div class="flex gap-2">
+                            <button onclick="ToolsApp.notepad.clear()" class="neo-btn bg-rose-200 text-black text-xs w-full font-bold" data-i18n="notepad_clear">مسح</button>
+                            <button onclick="ToolsApp.notepad.download()" class="neo-btn bg-violet-200 text-black text-xs w-full font-bold" data-i18n="notepad_download">تحميل</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16. QR Code Generator -->
+                <div id="tool-qr-generator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-sky-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_text">النصوص والمطورين</span>
+                        <span class="text-2xl">📱</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool16_title">كود QR</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool16_desc">توليد رمز استجابة سريعة (QR Code) مخصص لروابطك ونصوصك.</p>
+                    
+                    <div class="space-y-3">
+                        <input type="text" id="qr-input" placeholder="الرابط أو النص..." data-i18n-placeholder="qr_placeholder" class="neo-input text-xs w-full">
+                        <button onclick="ToolsApp.qr.generate()" class="neo-btn bg-sky-300 text-black w-full text-xs" data-i18n="btn_generate">إنشاء</button>
+                        <div class="flex justify-center">
+                            <div id="qr-output" class="border-2 border-black p-2 bg-white inline-block"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17. Temperature Converter -->
+                <div id="tool-temp-converter" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-rose-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_converters">المحولات</span>
+                        <span class="text-2xl">🌡️</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool17_title">تحويل الحرارة</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool17_desc">التحويل بين الدرجات المئوية، الفهرنهايت والكلفن.</p>
+                    
+                    <div class="space-y-3">
+                        <input type="number" id="temp-val" value="0" oninput="ToolsApp.temp.calc()" class="neo-input text-xs w-full">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="temp-from" onchange="ToolsApp.temp.calc()" class="neo-input text-xs">
+                                <option value="C">سيلسيوس (C)</option>
+                                <option value="F">فهرنهايت (F)</option>
+                                <option value="K">كلفن (K)</option>
+                            </select>
+                            <select id="temp-to" onchange="ToolsApp.temp.calc()" class="neo-input text-xs">
+                                <option value="F">فهرنهايت (F)</option>
+                                <option value="C">سيلسيوس (C)</option>
+                                <option value="K">كلفن (K)</option>
+                            </select>
+                        </div>
+                        <div id="temp-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-sm">
+                            32 فهرنهايت
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 18. Countdown Timer -->
+                <div id="tool-countdown-timer" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-violet-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_daily">الحياة اليومية</span>
+                        <span class="text-2xl">⏳</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool18_title">مؤقت تنازلي</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool18_desc">اضبط منبهًا تنازليًا للتركيز وإنجاز المهام.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="timer-mins" placeholder="دقائق" data-i18n-placeholder="timer_mins" class="neo-input text-xs" value="5">
+                            <input type="number" id="timer-secs" placeholder="ثواني" data-i18n-placeholder="timer_secs" class="neo-input text-xs" value="0">
+                        </div>
+                        <div id="timer-display" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-mono text-2xl font-black text-center">
+                            05:00
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="ToolsApp.timer.start()" class="neo-btn bg-emerald-200 text-black text-xs font-bold" data-i18n="sw_start">ابدأ</button>
+                            <button onclick="ToolsApp.timer.stop()" class="neo-btn bg-rose-200 text-black text-xs font-bold" data-i18n="sw_stop">توقف</button>
+                            <button onclick="ToolsApp.timer.reset()" class="neo-btn bg-neutral-200 text-black text-xs font-bold" data-i18n="sw_reset">تصفير</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19. Discount Calculator -->
+                <div id="tool-discount-calculator" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">🏷️</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool19_title">حساب الخصم</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool19_desc">احسب السعر النهائي بعد الخصم ونسبة التوفير.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="disc-price" placeholder="السعر" data-i18n-placeholder="disc_price" class="neo-input text-xs">
+                            <input type="number" id="disc-pct" placeholder="الخصم %" data-i18n-placeholder="disc_pct" class="neo-input text-xs">
+                        </div>
+                        <button onclick="ToolsApp.discount.calc()" class="neo-btn bg-emerald-300 text-black w-full text-xs" data-i18n="btn_calculate">احسب</button>
+                        <div id="disc-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-xs">
+                            --
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 20. Aspect Ratio Calculator -->
+                <div id="tool-aspect-ratio" class="neo-card hidden">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="bg-emerald-200 text-black border border-black text-xs font-black px-2 py-0.5" data-i18n="cat_math">الرياضيات والحساب</span>
+                        <span class="text-2xl">📐</span>
+                    </div>
+                    <h3 class="text-2xl font-black mb-2" data-i18n="tool20_title">نسبة الأبعاد</h3>
+                    <p class="text-xs text-neutral-600 dark:text-neutral-400 mb-6" data-i18n="tool20_desc">حساب وتعديل أبعاد الصور والفيديو مع الحفاظ على النسبة.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="ar-w1" placeholder="العرض 1" data-i18n-placeholder="ar_w1" class="neo-input text-xs" value="1920">
+                            <input type="number" id="ar-h1" placeholder="الارتفاع 1" data-i18n-placeholder="ar_h1" class="neo-input text-xs" value="1080">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="ar-w2" placeholder="العرض 2" data-i18n-placeholder="ar_w2" oninput="ToolsApp.aspect.calc('w')" class="neo-input text-xs">
+                            <input type="number" id="ar-h2" placeholder="الارتفاع 2" data-i18n-placeholder="ar_h2" oninput="ToolsApp.aspect.calc('h')" class="neo-input text-xs">
+                        </div>
+                        <div id="ar-result" class="border-2 border-black dark:border-white p-2 bg-neutral-100 dark:bg-zinc-800 font-bold text-center text-xs">
+                            النسبة الحالية: 16:9
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AD SLOT 2 -->
+        <div class="border-2 border-dashed border-black dark:border-white bg-neutral-100 dark:bg-zinc-900 p-4 text-center text-xs font-bold text-neutral-500 dark:text-neutral-400 mt-10 transition-colors duration-300">
+            <span data-i18n="ad_placeholder">مساحة إعلانية (Footer Ad)</span>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t-4 border-black dark:border-white bg-white dark:bg-zinc-900 py-10 mt-12 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <div class="bg-yellow-300 p-1.5 border-2 border-black">
+                    <svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+                    </svg>
+                </div>
+                <span class="text-xl font-black tracking-tight" data-i18n="logo_title">a.plc.ly</span>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-6 text-sm font-bold">
+                <a href="#" class="hover:underline" data-i18n="privacy">سياسة الخصوصية</a>
+                <a href="#" class="hover:underline" data-i18n="contact">اتصل بنا</a>
+                <a href="#" class="hover:underline" data-i18n="about">من نحن</a>
+            </div>
+
+            <p class="text-xs font-bold text-neutral-500 dark:text-neutral-400" data-i18n="copyright">&copy; 2026 جميع الحقوق محفوظة لـ a.plc.ly.</p>
+        </div>
+    </footer>
+
+    <!-- JS ENGINE -->
+    <script>
+        const ToolsApp = {
+            lang: 'ar',
+            theme: 'light',
+            activeCategory: 'all',
+            searchQuery: '',
+
+            dict: {
+                en: {
+                    logo_title: "a.plc.ly",
+                    logo_subtitle: "Professional Utilities Portal",
+                    hero_tag: "100% Free & Fast",
+                    hero_title: "All the Tools You Need, in One Place",
+                    hero_subtitle: "Browse and use 20 premium utilities instantly, absolutely free of charge.",
+                    search_placeholder: "Search for a specific tool...",
+                    cat_all: "All",
+                    cat_math: "Math & Calcs",
+                    cat_text: "Text & Dev",
+                    cat_daily: "Daily Life",
+                    cat_converters: "Converters",
+                    ad_placeholder: "Advertisement Area",
+                    privacy: "Privacy Policy",
+                    contact: "Contact Us",
+                    about: "About Us",
+                    copyright: "© 2024 All Rights Reserved to a.plc.ly.",
+                    
+                    // Navigation
+                    back_to_tools: "Back to Tools",
+                    breadcrumb_home: "Home",
+                    btn_open_tool: "Open Tool",
+
+                    // Button labels
+                    btn_calculate: "Calculate",
+                    btn_generate: "Generate",
+                    btn_copy: "Copy",
+                    btn_copy_hex: "Copy HEX Code",
+                    
+                    // Tool 1: Calculator
+                    tool1_title: "Calculator",
+                    tool1_desc: "Perform quick and easy basic mathematical operations.",
+                    
+                    // Tool 2: Age
+                    tool2_title: "Age Calculator",
+                    tool2_desc: "Calculate your age precisely in years, months, and days.",
+                    age_label: "Date of Birth",
+                    
+                    // Tool 3: Password Gen
+                    tool3_title: "Password Generator",
+                    tool3_desc: "Create highly secure and random passwords to protect your accounts.",
+                    pw_len_label: "Length:",
+                    
+                    // Tool 4: Counter
+                    tool4_title: "Word & Char Counter",
+                    tool4_desc: "Analyze texts and count words, characters, and paragraphs instantly.",
+                    counter_placeholder: "Type or paste your text here...",
+                    counter_chars: "Characters",
+                    counter_words: "Words",
+                    
+                    // Tool 5: Color Picker
+                    tool5_title: "Color Picker",
+                    tool5_desc: "Select colors and copy HEX, RGB, and HSL codes directly.",
+                    
+                    // Tool 6: BMI
+                    tool6_title: "BMI Calculator",
+                    tool6_desc: "Find your body mass index and health status based on weight and height.",
+                    bmi_w_placeholder: "Weight (kg)",
+                    bmi_h_placeholder: "Height (cm)",
+                    
+                    // Tool 7: Todo
+                    tool7_title: "To-Do List",
+                    tool7_desc: "Write down your daily tasks and easily track their completion.",
+                    todo_placeholder: "New task...",
+                    
+                    // Tool 8: Stopwatch
+                    tool8_title: "Stopwatch",
+                    tool8_desc: "A highly accurate stopwatch for measuring time intervals.",
+                    sw_start: "Start",
+                    sw_stop: "Stop",
+                    sw_reset: "Reset",
+                    
+                    // Tool 9: Unit Converter
+                    tool9_title: "Length Converter",
+                    tool9_desc: "Instantly convert between various length and distance units.",
+                    
+                    // Tool 10: Tip
+                    tool10_title: "Tip Calculator",
+                    tool10_desc: "Calculate tip value and easily split the bill among friends.",
+                    tip_bill_placeholder: "Bill total",
+                    tip_pct_placeholder: "Tip %",
+                    tip_people_placeholder: "People",
+                    
+                    // Tool 11: Random
+                    tool11_title: "Random Number",
+                    tool11_desc: "Generate random numbers within a custom range effortlessly.",
+                    rand_min: "Min",
+                    rand_max: "Max",
+                    
+                    // Tool 12: Text Case
+                    tool12_title: "Text Case Converter",
+                    tool12_desc: "Convert text cases to UPPERCASE, lowercase, Title Case, etc.",
+                    
+                    // Tool 13: Gradient
+                    tool13_title: "Gradient Generator",
+                    tool13_desc: "Design beautiful gradients and copy CSS code directly.",
+                    
+                    // Tool 14: Strength
+                    tool14_title: "Password Strength",
+                    tool14_desc: "Analyze the strength and security of your passwords.",
+                    strength_placeholder: "Type password...",
+                    strength_empty: "Enter a password to start",
+                    strength_weak: "Weak Password",
+                    strength_medium: "Medium Strength",
+                    strength_strong: "Strong Password",
+                    
+                    // Tool 15: Notepad
+                    tool15_title: "Simple Notepad",
+                    tool15_desc: "A notepad that automatically saves notes directly to your browser.",
+                    notepad_placeholder: "Type your notes here...",
+                    notepad_clear: "Clear",
+                    notepad_download: "Download",
+                    
+                    // Tool 16: QR Code
+                    tool16_title: "QR Code Generator",
+                    tool16_desc: "Generate custom QR codes for your links and texts.",
+                    qr_placeholder: "URL or Text...",
+                    
+                    // Tool 17: Temp
+                    tool17_title: "Temp Converter",
+                    tool17_desc: "Convert between Celsius, Fahrenheit, and Kelvin scales.",
+                    
+                    // Tool 18: Timer
+                    tool18_title: "Countdown Timer",
+                    tool18_desc: "Set a countdown alarm to focus and get things done.",
+                    timer_mins: "Minutes",
+                    timer_secs: "Seconds",
+                    timer_ended: "Time is up!",
+                    
+                    // Tool 19: Discount
+                    tool19_title: "Discount Calculator",
+                    tool19_desc: "Calculate final prices after discounts and total savings.",
+                    disc_price: "Original Price",
+                    disc_pct: "Discount %",
+                    
+                    // Tool 20: Aspect Ratio
+                    tool20_title: "Aspect Ratio",
+                    tool20_desc: "Calculate image and video dimensions while maintaining aspect ratio.",
+                    ar_w1: "Width 1",
+                    ar_h1: "Height 1",
+                    ar_w2: "Width 2",
+                    ar_h2: "Height 2",
+                },
+                ar: {
+                    logo_title: "a.plc.ly",
+                    logo_subtitle: "بوابة الأدوات الاحترافية",
+                    hero_tag: "100% مجاني وسريع",
+                    hero_title: "كل الأدوات التي تحتاجها في مكان واحد",
+                    hero_subtitle: "تصفح واستخدم 20 أداة احترافية متميزة بضغطة زر واحدة دون أي رسوم أو تسجيل.",
+                    search_placeholder: "ابحث عن أداة معينة...",
+                    cat_all: "الكل",
+                    cat_math: "الرياضيات والحساب",
+                    cat_text: "النصوص والمطورين",
+                    cat_daily: "الحياة اليومية",
+                    cat_converters: "المحولات",
+                    ad_placeholder: "مساحة إعلانية",
+                    privacy: "سياسة الخصوصية",
+                    contact: "اتصل بنا",
+                    about: "من نحن",
+                    copyright: "© 2024 جميع الحقوق محفوظة لـ a.plc.ly.",
+                    
+                    // Navigation
+                    back_to_tools: "العودة للأدوات",
+                    breadcrumb_home: "الرئيسية",
+                    btn_open_tool: "افتح الأداة",
+
+                    btn_calculate: "احسب",
+                    btn_generate: "توليد",
+                    btn_copy: "نسخ",
+                    btn_copy_hex: "نسخ كود HEX",
+                    
+                    tool1_title: "الآلة الحاسبة",
+                    tool1_desc: "إجراء العمليات الحسابية الأساسية بسرعة وسهولة.",
+                    
+                    tool2_title: "حساب العمر",
+                    tool2_desc: "احسب عمرك بالتفصيل بالسنوات، الشهور، والأيام.",
+                    age_label: "تاريخ الميلاد",
+                    
+                    tool3_title: "مولد كلمات مرور",
+                    tool3_desc: "إنشاء كلمات مرور قوية وعشوائية لحماية حساباتك.",
+                    pw_len_label: "الطول:",
+                    
+                    tool4_title: "عداد الحروف والكلمات",
+                    tool4_desc: "تحليل النصوص وحساب عدد الكلمات والحروف والفقرات فورياً.",
+                    counter_placeholder: "اكتب أو الصق النص هنا...",
+                    counter_chars: "الحروف",
+                    counter_words: "الكلمات",
+                    
+                    tool5_title: "منتقي الألوان",
+                    tool5_desc: "اختر الألوان واحصل على أكواد HEX و RGB و HSL مباشرة.",
+                    
+                    tool6_title: "حساب كتلة الجسم",
+                    tool6_desc: "معرفة مؤشر كتلة جسمك وحالتك الصحية بناءً على وزنك وطولك.",
+                    bmi_w_placeholder: "الوزن (كجم)",
+                    bmi_h_placeholder: "الطول (سم)",
+                    
+                    tool7_title: "قائمة المهام",
+                    tool7_desc: "سجل مهامك اليومية وتابع إنجازها بكل سهولة.",
+                    todo_placeholder: "مهمة جديدة...",
+                    
+                    tool8_title: "ساعة إيقاف",
+                    tool8_desc: "ساعة إيقاف دقيقة لحساب الفترات الزمنية بدقة متناهية.",
+                    sw_start: "ابدأ",
+                    sw_stop: "توقف",
+                    sw_reset: "تصفير",
+                    
+                    tool9_title: "تحويل الطول",
+                    tool9_desc: "التحويل بين وحدات الطول والمسافات المختلفة فورياً.",
+                    
+                    tool10_title: "حساب البقشيش",
+                    tool10_desc: "حساب قيمة البقشيش وتوزيع الفاتورة بالتساوي على الأصدقاء.",
+                    tip_bill_placeholder: "الفاتورة",
+                    tip_pct_placeholder: "النسبة %",
+                    tip_people_placeholder: "الأشخاص",
+                    
+                    tool11_title: "رقم عشوائي",
+                    tool11_desc: "توليد رقم عشوائي ضمن نطاق محدد بسهولة تامة.",
+                    rand_min: "من",
+                    rand_max: "إلى",
+                    
+                    tool12_title: "تحويل حالة النص",
+                    tool12_desc: "تحويل حالة الحروف الإنجليزية (كبير، صغير، عنوان، إلخ).",
+                    
+                    tool13_title: "خلفية متدرجة",
+                    tool13_desc: "صمم تدرجات ألوان رائعة وانسخ كود CSS مباشرة.",
+                    
+                    tool14_title: "فحص كلمة المرور",
+                    tool14_desc: "تحليل دقيق لمدى قوة وأمان كلمة المرور الخاصة بك.",
+                    strength_placeholder: "اكتب كلمة المرور...",
+                    strength_empty: "أدخل كلمة مرور للبدء",
+                    strength_weak: "كلمة مرور ضعيفة",
+                    strength_medium: "قوة متوسطة",
+                    strength_strong: "كلمة مرور قوية",
+                    
+                    tool15_title: "مفكرة سريعة",
+                    tool15_desc: "مفكرة تحفظ نصوصك تلقائياً في المتصفح دون ضياع.",
+                    notepad_placeholder: "اكتب ملاحظاتك هنا...",
+                    notepad_clear: "مسح",
+                    notepad_download: "تحميل",
+                    
+                    tool16_title: "كود QR",
+                    tool16_desc: "توليد رمز استجابة سريعة (QR Code) مخصص لروابطك ونصوصك.",
+                    qr_placeholder: "الرابط أو النص...",
+                    
+                    tool17_title: "تحويل الحرارة",
+                    tool17_desc: "التحويل بين الدرجات المئوية، الفهرنهايت والكلفن.",
+                    
+                    tool18_title: "مؤقت تنازلي",
+                    tool18_desc: "اضبط منبهًا تنازليًا للتركيز وإنجاز المهام.",
+                    timer_mins: "دقائق",
+                    timer_secs: "ثواني",
+                    timer_ended: "انتهى الوقت!",
+                    
+                    tool19_title: "حساب الخصم",
+                    tool19_desc: "احسب السعر النهائي بعد الخصم ونسبة التوفير.",
+                    disc_price: "السعر الأصلي",
+                    disc_pct: "الخصم %",
+                    
+                    tool20_title: "نسبة الأبعاد",
+                    tool20_desc: "حساب وتعديل أبعاد الصور والفيديو مع الحفاظ على النسبة.",
+                    ar_w1: "العرض 1",
+                    ar_h1: "الارتفاع 1",
+                    ar_w2: "العرض 2",
+                    ar_h2: "الارتفاع 2",
+                }
+            },
+
+            init() {
+                // Load saved preferences
+                this.lang = localStorage.getItem('pre_lang') || 'ar';
+                this.theme = localStorage.getItem('pre_theme') || 'light';
+                
+                this.setLang(this.lang);
+                this.setTheme(this.theme);
+
+                // Notepad Restore
+                const savedNote = localStorage.getItem('notepad_data');
+                if (savedNote) {
+                    document.getElementById('notepad-text').value = savedNote;
+                }
+
+                // Todo Restore
+                const savedTodos = JSON.parse(localStorage.getItem('todo_data')) || [];
+                this.todo.list = savedTodos;
+                this.todo.render();
+
+                // Handle initial route
+                this.handleRoute();
+            },
+
+            switchLang() {
+                this.lang = this.lang === 'ar' ? 'en' : 'ar';
+                localStorage.setItem('pre_lang', this.lang);
+                this.setLang(this.lang);
+            },
+
+            setLang(lang) {
+                const isAr = lang === 'ar';
+                document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+                document.documentElement.lang = lang;
+                
+                if (isAr) {
+                    document.documentElement.classList.add('font-arabic');
+                    document.getElementById('lang-flag').innerText = '🇺🇸';
+                    document.getElementById('lang-label').innerText = 'English';
+                } else {
+                    document.documentElement.classList.remove('font-arabic');
+                    document.getElementById('lang-flag').innerText = '🇸🇦';
+                    document.getElementById('lang-label').innerText = 'العربية';
+                }
+
+                // Translate all HTML attributes
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (this.dict[lang][key]) {
+                        el.innerText = this.dict[lang][key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (this.dict[lang][key]) {
+                        el.setAttribute('placeholder', this.dict[lang][key]);
+                    }
+                });
+            },
+
+            toggleTheme() {
+                this.theme = this.theme === 'light' ? 'dark' : 'light';
+                localStorage.setItem('pre_theme', this.theme);
+                this.setTheme(this.theme);
+            },
+
+            setTheme(theme) {
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            },
+
+            // Deep Link Navigation Architecture
+            handleRoute() {
+                const hash = window.location.hash || '';
+                const dashboardView = document.getElementById('dashboard-view');
+                const focusedToolView = document.getElementById('focused-tool-view');
+                
+                if (!hash || hash === '#' || hash === '#home') {
+                    // Show Dashboard
+                    dashboardView.classList.remove('hidden');
+                    dashboardView.classList.add('block');
+                    focusedToolView.classList.remove('block');
+                    focusedToolView.classList.add('hidden');
+                    
+                    // Hide all tools
+                    document.querySelectorAll('#focused-tool-view [id^="tool-"]').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                } else {
+                    // Show Focused Tool View
+                    dashboardView.classList.remove('block');
+                    dashboardView.classList.add('hidden');
+                    focusedToolView.classList.remove('hidden');
+                    focusedToolView.classList.add('block');
+                    
+                    const toolId = hash.substring(1); // e.g. "calculator"
+                    const targetTool = document.getElementById(`tool-${toolId}`);
+                    
+                    // Hide all tools first
+                    document.querySelectorAll('#focused-tool-view [id^="tool-"]').forEach(el => {
+                        el.classList.add('hidden');
+                    });
+                    
+                    if (targetTool) {
+                        targetTool.classList.remove('hidden');
+                        
+                        // Update breadcrumb
+                        const toolTitleKey = this.getToolTitleKey(toolId);
+                        const breadcrumbEl = document.getElementById('active-tool-breadcrumb');
+                        if (breadcrumbEl && toolTitleKey) {
+                            breadcrumbEl.setAttribute('data-i18n', toolTitleKey);
+                            breadcrumbEl.innerText = this.dict[this.lang][toolTitleKey] || toolId;
+                        }
+                    } else {
+                        // Fallback to home if tool not found
+                        window.location.hash = '';
+                    }
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            getToolTitleKey(toolId) {
+                const mapping = {
+                    'calculator': 'tool1_title',
+                    'age-calculator': 'tool2_title',
+                    'password-generator': 'tool3_title',
+                    'word-counter': 'tool4_title',
+                    'color-picker': 'tool5_title',
+                    'bmi-calculator': 'tool6_title',
+                    'todo-list': 'tool7_title',
+                    'stopwatch': 'tool8_title',
+                    'unit-converter': 'tool9_title',
+                    'tip-calculator': 'tool10_title',
+                    'random-generator': 'tool11_title',
+                    'text-case': 'tool12_title',
+                    'gradient-generator': 'tool13_title',
+                    'password-strength': 'tool14_title',
+                    'notepad': 'tool15_title',
+                    'qr-generator': 'tool16_title',
+                    'temp-converter': 'tool17_title',
+                    'countdown-timer': 'tool18_title',
+                    'discount-calculator': 'tool19_title',
+                    'aspect-ratio': 'tool20_title'
+                };
+                return mapping[toolId];
+            },
+
+            // Filtering & Search Engine
+            handleSearch(val) {
+                this.searchQuery = val.toLowerCase().trim();
+                this.filterToolsGrid();
+            },
+
+            filterCategory(cat) {
+                this.activeCategory = cat;
+                
+                // Toggle active styles on buttons
+                const categories = ['all', 'math', 'text', 'daily', 'converters'];
+                categories.forEach(c => {
+                    const btn = document.getElementById(`cat-${c}`);
+                    if (c === cat) {
+                        btn.className = "neo-btn bg-black text-white dark:bg-white dark:text-black font-black text-sm px-4 py-2";
+                    } else {
+                        const colors = {
+                            math: 'bg-emerald-200',
+                            text: 'bg-sky-200',
+                            daily: 'bg-violet-200',
+                            converters: 'bg-rose-200',
+                            all: 'bg-neutral-200'
+                        };
+                        btn.className = `neo-btn ${colors[c]} text-black font-black text-sm px-4 py-2`;
+                    }
+                });
+
+                this.filterToolsGrid();
+            },
+
+            filterToolsGrid() {
+                const cards = document.querySelectorAll('#tools-grid > div');
+                cards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    const searchAttr = card.getAttribute('data-tool-name').toLowerCase();
+                    
+                    const matchesCategory = (this.activeCategory === 'all' || cat === this.activeCategory);
+                    const matchesSearch = searchAttr.includes(this.searchQuery);
+
+                    if (matchesCategory && matchesSearch) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            },
+
+            // --- 1. CALCULATOR ---
+            calc: {
+                append(val) {
+                    document.getElementById('calc-display').value += val;
+                },
+                clear() {
+                    document.getElementById('calc-display').value = '';
+                },
+                backspace() {
+                    const val = document.getElementById('calc-display').value;
+                    document.getElementById('calc-display').value = val.substring(0, val.length - 1);
+                },
+                calculate() {
+                    try {
+                        const res = eval(document.getElementById('calc-display').value);
+                        document.getElementById('calc-display').value = res !== undefined ? res : '';
+                    } catch {
+                        document.getElementById('calc-display').value = 'Error';
+                    }
+                }
+            },
+
+            // --- 2. AGE CALCULATOR ---
+            age: {
+                calc() {
+                    const dobVal = document.getElementById('age-dob').value;
+                    if (!dobVal) return;
+                    const dob = new Date(dobVal);
+                    const today = new Date();
+                    let years = today.getFullYear() - dob.getFullYear();
+                    let months = today.getMonth() - dob.getMonth();
+                    let days = today.getDate() - dob.getDate();
+
+                    if (days < 0) {
+                        months--;
+                        days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+                    }
+                    if (months < 0) {
+                        years--;
+                        months += 12;
+                    }
+
+                    const out = ToolsApp.lang === 'ar' 
+                        ? `${years} سنة، ${months} شهر، ${days} يوم`
+                        : `${years} Years, ${months} Months, ${days} Days`;
+                    document.getElementById('age-result').innerText = out;
+                }
+            },
+
+            // --- 3. PASSWORD GENERATOR ---
+            pwGen: {
+                generate() {
+                    const len = parseInt(document.getElementById('pw-length').value);
+                    const upper = document.getElementById('pw-upper').checked;
+                    const lower = document.getElementById('pw-lower').checked;
+                    const nums = document.getElementById('pw-numbers').checked;
+                    const syms = document.getElementById('pw-symbols').checked;
+
+                    let charPool = '';
+                    if (upper) charPool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                    if (lower) charPool += 'abcdefghijklmnopqrstuvwxyz';
+                    if (nums) charPool += '0123456789';
+                    if (syms) charPool += '!@#$%^&*()_+=-{}[]|:;<>?,./';
+
+                    if (!charPool) {
+                        document.getElementById('pw-result').innerText = '...';
+                        return;
+                    }
+
+                    let pw = '';
+                    for (let i = 0; i < len; i++) {
+                        pw += charPool.charAt(Math.floor(Math.random() * charPool.length));
+                    }
+                    document.getElementById('pw-result').innerText = pw;
+                },
+                copy() {
+                    const text = document.getElementById('pw-result').innerText;
+                    if (text === '...') return;
+                    navigator.clipboard.writeText(text);
+                }
+            },
+
+            // --- 4. COUNTER ---
+            counter: {
+                count() {
+                    const val = document.getElementById('counter-text').value;
+                    document.getElementById('counter-chars-val').innerText = val.length;
+                    document.getElementById('counter-words-val').innerText = val.trim() === '' ? 0 : val.trim().split(/\s+/).length;
+                }
+            },
+
+            // --- 5. COLOR PICKER ---
+            color: {
+                update() {
+                    const val = document.getElementById('color-picker-input').value;
+                    document.getElementById('color-hex').innerText = val.toUpperCase();
+                    
+                    const r = parseInt(val.substr(1,2), 16);
+                    const g = parseInt(val.substr(3,2), 16);
+                    const b = parseInt(val.substr(5,2), 16);
+                    document.getElementById('color-rgb').innerText = `rgb(${r}, ${g}, ${b})`;
+                },
+                copy() {
+                    const val = document.getElementById('color-hex').innerText;
+                    navigator.clipboard.writeText(val);
+                }
+            },
+
+            // --- 6. BMI CALCULATOR ---
+            bmi: {
+                calc() {
+                    const w = parseFloat(document.getElementById('bmi-weight').value);
+                    const h = parseFloat(document.getElementById('bmi-height').value) / 100;
+                    if (!w || !h) return;
+                    const score = (w / (h * h)).toFixed(1);
+                    
+                    let status = '';
+                    if (score < 18.5) status = ToolsApp.lang === 'ar' ? 'نحافة' : 'Underweight';
+                    else if (score < 25) status = ToolsApp.lang === 'ar' ? 'وزن طبيعي' : 'Normal weight';
+                    else if (score < 30) status = ToolsApp.lang === 'ar' ? 'وزن زائد' : 'Overweight';
+                    else status = ToolsApp.lang === 'ar' ? 'سمنة مفرطة' : 'Obese';
+
+                    document.getElementById('bmi-result').innerText = `${score} (${status})`;
+                }
+            },
+
+            // --- 7. TODO LIST ---
+            todo: {
+                list: [],
+                add() {
+                    const val = document.getElementById('todo-input').value.trim();
+                    if (!val) return;
+                    this.list.push({ id: Date.now(), text: val, done: false });
+                    document.getElementById('todo-input').value = '';
+                    this.save();
+                    this.render();
+                },
+                toggle(id) {
+                    this.list = this.list.map(item => item.id === id ? { ...item, done: !item.done } : item);
+                    this.save();
+                    this.render();
+                },
+                delete(id) {
+                    this.list = this.list.filter(item => item.id !== id);
+                    this.save();
+                    this.render();
+                },
+                save() {
+                    localStorage.setItem('todo_data', JSON.stringify(this.list));
+                },
+                render() {
+                    const container = document.getElementById('todo-list');
+                    container.innerHTML = '';
+                    this.list.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = "flex justify-between items-center bg-neutral-100 dark:bg-zinc-800 border border-black dark:border-white p-1 px-2 text-xs font-bold";
+                        div.innerHTML = `
+                            <span onclick="ToolsApp.todo.toggle(${item.id})" class="cursor-pointer flex-grow ${item.done ? 'line-through opacity-50' : ''}">
+                                ${item.text}
+                            </span>
+                            <button onclick="ToolsApp.todo.delete(${item.id})" class="text-rose-500 font-bold ml-2">×</button>
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            },
+
+            // --- 8. STOPWATCH ---
+            stopwatch: {
+                time: 0,
+                timerId: null,
+                start() {
+                    if (this.timerId) return;
+                    this.timerId = setInterval(() => {
+                        this.time += 10;
+                        this.update();
+                    }, 10);
+                },
+                stop() {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                },
+                reset() {
+                    this.stop();
+                    this.time = 0;
+                    this.update();
+                },
+                update() {
+                    const ms = Math.floor((this.time % 1000) / 10);
+                    const sec = Math.floor((this.time / 1000) % 60);
+                    const min = Math.floor((this.time / 60000) % 60);
+                    
+                    const fMs = ms.toString().padStart(2, '0');
+                    const fSec = sec.toString().padStart(2, '0');
+                    const fMin = min.toString().padStart(2, '0');
+
+                    document.getElementById('stopwatch-display').innerText = `${fMin}:${fSec}.${fMs}`;
+                }
+            },
+
+            // --- 9. UNIT CONVERTER ---
+            converter: {
+                calc() {
+                    const val = parseFloat(document.getElementById('unit-val').value) || 0;
+                    const from = document.getElementById('unit-from').value;
+                    const to = document.getElementById('unit-to').value;
+
+                    // Convert to base (meters)
+                    let base = 0;
+                    if (from === 'm') base = val;
+                    else if (from === 'cm') base = val / 100;
+                    else if (from === 'inch') base = val * 0.0254;
+                    else if (from === 'ft') base = val * 0.3048;
+
+                    // Convert from base to target
+                    let res = 0;
+                    if (to === 'm') res = base;
+                    else if (to === 'cm') res = base * 100;
+                    else if (to === 'inch') res = base / 0.0254;
+                    else if (to === 'ft') res = base / 0.3048;
+
+                    document.getElementById('unit-result').innerText = `${res.toFixed(2)} ${to}`;
+                }
+            },
+
+            // --- 10. TIP CALCULATOR ---
+            tip: {
+                calc() {
+                    const bill = parseFloat(document.getElementById('tip-bill').value) || 0;
+                    const pct = parseFloat(document.getElementById('tip-pct').value) || 0;
+                    const people = parseInt(document.getElementById('tip-people').value) || 1;
+
+                    const tipTotal = bill * (pct / 100);
+                    const grandTotal = bill + tipTotal;
+                    const perPerson = grandTotal / people;
+
+                    const out = ToolsApp.lang === 'ar'
+                        ? `إجمالي البقشيش: ${tipTotal.toFixed(2)} | لكل شخص: ${perPerson.toFixed(2)}`
+                        : `Total Tip: ${tipTotal.toFixed(2)} | Per Person: ${perPerson.toFixed(2)}`;
+
+                    document.getElementById('tip-result').innerText = out;
+                }
+            },
+
+            // --- 11. RANDOM NUMBER GENERATOR ---
+            random: {
+                gen() {
+                    const min = parseInt(document.getElementById('rand-min').value) || 1;
+                    const max = parseInt(document.getElementById('rand-max').value) || 100;
+                    if (min >= max) return;
+                    const num = Math.floor(Math.random() * (max - min + 1)) + min;
+                    document.getElementById('rand-result').innerText = num;
+                }
+            },
+
+            // --- 12. TEXT CASE CONVERTER ---
+            case: {
+                convert(type) {
+                    const val = document.getElementById('case-input').value;
+                    let out = '';
+                    if (type === 'upper') out = val.toUpperCase();
+                    if (type === 'lower') out = val.toLowerCase();
+                    document.getElementById('case-result').innerText = out;
+                }
+            },
+
+            // --- 13. GRADIENT GENERATOR ---
+            grad: {
+                update() {
+                    const c1 = document.getElementById('grad-color1').value;
+                    const c2 = document.getElementById('grad-color2').value;
+                    const css = `linear-gradient(to right, ${c1}, ${c2})`;
+                    
+                    document.getElementById('grad-preview').style.background = css;
+                    document.getElementById('grad-css').value = css;
+                },
+                copy() {
+                    const val = document.getElementById('grad-css').value;
+                    navigator.clipboard.writeText(val);
+                }
+            },
+
+            // --- 14. PASSWORD STRENGTH CHECKER ---
+            strength: {
+                check() {
+                    const val = document.getElementById('strength-input').value;
+                    const bar = document.getElementById('strength-bar');
+                    const label = document.getElementById('strength-result');
+
+                    if (!val) {
+                        bar.style.width = '0%';
+                        label.innerText = ToolsApp.dict[ToolsApp.lang].strength_empty;
+                        return;
+                    }
+
+                    let score = 0;
+                    if (val.length >= 8) score++;
+                    if (/[A-Z]/.test(val)) score++;
+                    if (/[0-9]/.test(val)) score++;
+                    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+                    if (score <= 1) {
+                        bar.style.width = '25%';
+                        bar.className = 'bg-rose-400 h-full transition-all duration-300';
+                        label.innerText = ToolsApp.dict[ToolsApp.lang].strength_weak;
+                    } else if (score <= 3) {
+                        bar.style.width = '60%';
+                        bar.className = 'bg-amber-400 h-full transition-all duration-300';
+                        label.innerText = ToolsApp.dict[ToolsApp.lang].strength_medium;
+                    } else {
+                        bar.style.width = '100%';
+                        bar.className = 'bg-emerald-400 h-full transition-all duration-300';
+                        label.innerText = ToolsApp.dict[ToolsApp.lang].strength_strong;
+                    }
+                }
+            },
+
+            // --- 15. SIMPLE NOTEPAD ---
+            notepad: {
+                save() {
+                    const val = document.getElementById('notepad-text').value;
+                    localStorage.setItem('notepad_data', val);
+                },
+                clear() {
+                    document.getElementById('notepad-text').value = '';
+                    localStorage.removeItem('notepad_data');
+                },
+                download() {
+                    const val = document.getElementById('notepad-text').value;
+                    const blob = new Blob([val], { type: 'text/plain' });
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = 'notepad.txt';
+                    a.click();
+                }
+            },
+
+            // --- 16. QR CODE GENERATOR ---
+            qr: {
+                instance: null,
+                generate() {
+                    const val = document.getElementById('qr-input').value.trim();
+                    const container = document.getElementById('qr-output');
+                    container.innerHTML = '';
+                    if (!val) return;
+                    
+                    this.instance = new QRCode(container, {
+                        text: val,
+                        width: 120,
+                        height: 120,
+                        colorDark: "#000000",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                }
+            },
+
+            // --- 17. TEMPERATURE CONVERTER ---
+            temp: {
+                calc() {
+                    const val = parseFloat(document.getElementById('temp-val').value) || 0;
+                    const from = document.getElementById('temp-from').value;
+                    const to = document.getElementById('temp-to').value;
+
+                    // Convert to Celsius base
+                    let celsius = 0;
+                    if (from === 'C') celsius = val;
+                    else if (from === 'F') celsius = (val - 32) * 5/9;
+                    else if (from === 'K') celsius = val - 273.15;
+
+                    // Convert from base to target
+                    let res = 0;
+                    if (to === 'C') res = celsius;
+                    else if (to === 'F') res = (celsius * 9/5) + 32;
+                    else if (to === 'K') res = celsius + 273.15;
+
+                    document.getElementById('temp-result').innerText = `${res.toFixed(1)} ${to}`;
+                }
+            },
+
+            // --- 18. COUNTDOWN TIMER ---
+            timer: {
+                timerId: null,
+                totalSecs: 0,
+                start() {
+                    if (this.timerId) return;
+                    const mins = parseInt(document.getElementById('timer-mins').value) || 0;
+                    const secs = parseInt(document.getElementById('timer-secs').value) || 0;
+                    this.totalSecs = (mins * 60) + secs;
+
+                    if (this.totalSecs <= 0) return;
+
+                    this.timerId = setInterval(() => {
+                        this.totalSecs--;
+                        this.update();
+                        if (this.totalSecs <= 0) {
+                            this.stop();
+                            this.alarm();
+                        }
+                    }, 1000);
+                },
+                stop() {
+                    clearInterval(this.timerId);
+                    this.timerId = null;
+                },
+                reset() {
+                    this.stop();
+                    document.getElementById('timer-mins').value = 5;
+                    document.getElementById('timer-secs').value = 0;
+                    document.getElementById('timer-display').innerText = '05:00';
+                },
+                update() {
+                    const m = Math.floor(this.totalSecs / 60).toString().padStart(2, '0');
+                    const s = (this.totalSecs % 60).toString().padStart(2, '0');
+                    document.getElementById('timer-display').innerText = `${m}:${s}`;
+                },
+                alarm() {
+                    // Synthesize a clean brutalist beep sound via Web Audio API
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    gain.gain.setValueAtTime(1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + 1.5);
+
+                    alert(ToolsApp.dict[ToolsApp.lang].timer_ended);
+                }
+            },
+
+            // --- 19. DISCOUNT CALCULATOR ---
+            discount: {
+                calc() {
+                    const price = parseFloat(document.getElementById('disc-price').value) || 0;
+                    const pct = parseFloat(document.getElementById('disc-pct').value) || 0;
+                    
+                    const saved = price * (pct / 100);
+                    const finalPrice = price - saved;
+
+                    const out = ToolsApp.lang === 'ar'
+                        ? `السعر النهائي: ${finalPrice.toFixed(2)} | التوفير: ${saved.toFixed(2)}`
+                        : `Final Price: ${finalPrice.toFixed(2)} | Saved: ${saved.toFixed(2)}`;
+
+                    document.getElementById('disc-result').innerText = out;
+                }
+            },
+
+            // --- 20. ASPECT RATIO CALCULATOR ---
+            aspect: {
+                calc(changedSide) {
+                    const w1 = parseFloat(document.getElementById('ar-w1').value) || 16;
+                    const h1 = parseFloat(document.getElementById('ar-h1').value) || 9;
+                    const ratio = w1 / h1;
+
+                    if (changedSide === 'w') {
+                        const w2 = parseFloat(document.getElementById('ar-w2').value) || 0;
+                        document.getElementById('ar-h2').value = (w2 / ratio).toFixed(0);
+                    } else {
+                        const h2 = parseFloat(document.getElementById('ar-h2').value) || 0;
+                        document.getElementById('ar-w2').value = (h2 * ratio).toFixed(0);
+                    }
+
+                    // Calculate greatest common divisor for ratio display
+                    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+                    const divisor = gcd(w1, h1);
+                    document.getElementById('ar-result').innerText = 
+                        (ToolsApp.lang === 'ar' ? 'النسبة الحالية: ' : 'Current Ratio: ') + `${w1/divisor}:${h1/divisor}`;
+                }
+            }
+        };
+
+        // Bind hashchange event for SPA Routing
+        window.addEventListener('hashchange', () => {
+            ToolsApp.handleRoute();
+        });
+
+        // Initialize App on DOM Content Loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            ToolsApp.init();
+        });
+    </script>
+
+
+<!-- '\u200fتقع على عاتقك مسؤولية إشعار زوارك بملفات تعريف الارتباط المُستخدمة والبيانات التي يتم جمعها في مدونتك. يوفر لك تطبيق Blogger إشعارًا عاديًا لاستخدمه في مدونتك، ويمكنك تخصيصه أو استبداله بالإشعار الخاص بك. لمزيد من المعلومات، راجع http://www.blogger.com/go/cookiechoices.' -->
+<script src="/js/cookienotice.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(event) {
+    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
+        (window.cookieOptions && cookieOptions.msg) || '\u200fيستخدم الموقع الإلكتروني هذا ملفات تعريف الارتباط من Google لتقديم خدماته وتحليل عدد الزيارات. لهذا السبب، تتم مشاركة عنوان IP ووكيل المستخدم التابعَين لك مع Google، بالإضافة إلى مقاييس الأداء والأمان، لضمان جودة الخدمة وإنشاء إحصاءات الاستخدام واكتشاف إساءة الاستخدام ومعالجتها.',
+        (window.cookieOptions && cookieOptions.close) || 'أعي ذلك',
+        (window.cookieOptions && cookieOptions.learn) || 'معرفة المزيد',
+        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
+  });
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"50c8dce067f145a9b5d244d4d1b0598c","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
