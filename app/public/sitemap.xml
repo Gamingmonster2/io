@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://to.com.ly/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/?page=about</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/?page=contact</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/?app=f</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/p/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/g/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/h/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/a/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/n/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/i/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/r/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/t/</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/legacy/v/</loc><changefreq>weekly</changefreq></url>
+</urlset>

@@ -50,3 +50,4 @@
 | 2026-12-17 | r.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights |
 | 2026-12-17 | t.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights؛ الوصف حدّثتُه لـ«معالجة PDF والصور» |
 | 2026-12-17 | v.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cookienotice + cloudflareinsights؛ نُقلت كل ملفات سطح المكتب `.txt` إلى `raw-desktop/` |
+| 2026-12-17 | المرحلة 1 | SEO: robots.txt + sitemap.xml + meta/OG/canonical + صفحتا «عن المنصة» و«تواصل/دعم» + تنقّل وتذييل مشترك | نُشر على io-to (3084da06) |
