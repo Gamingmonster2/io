@@ -1,5 +1,35 @@
 # توجيه النطاقات إلى منصة `to.com.ly`
 
+## الوضع الحالي بعد التنفيذ (Workers هو الموجّه للمشاريع الجديدة)
+قررنا **الاعتماد على Workers Routes** لا على تعديل DNS، لأنه يوجد أصلاً route عام:
+```
+*.to.com.ly/*  →  to-main-hub
+```
+هذا يستقبل كل النطاقات الفرعية قبل أي origin. لذلك أضفنا Worker جديداً اسمه `to-pages-router` ومسارات أكثر تحديداً تتقدم على الـ wildcard:
+
+```
+to.com.ly/*      → to-pages-router
+www.to.com.ly/*  → to-pages-router
+f.to.com.ly/*    → to-pages-router
+p.to.com.ly/*    → to-pages-router
+g.to.com.ly/*    → to-pages-router
+*.to.com.ly/*    → to-main-hub   (كما كان — المشاريع القديمة)
+```
+
+سلوك `to-pages-router`:
+- `to.com.ly` و`www.to.com.ly` → `https://io-to.pages.dev/`
+- `f.to.com.ly` → `https://io-to.pages.dev/?app=f`
+- `p.to.com.ly` → `https://io-to.pages.dev/legacy/p/`
+- `g.to.com.ly` → `https://io-to.pages.dev/legacy/g/`
+- أي ملف `/assets/...` يُمرَّر بنفس المسار إلى Pages حتى تعمل الواجهة.
+
+ملفات الـ Worker في `workers/to-pages-router/` (`wrangler.toml` + `src/index.js`). نُشر بـ:
+```
+npx wrangler@4 deploy --config wrangler.toml
+```
+
+**لم يتغير DNS:** الأربع A records و`*.to.com.ly → gamingmonster2.github.io` و`www → ghs.google.com` وكل سجلات NS تركت كما هي. هذا يحفظ الروابط القديمة.
+
 ## ما تم تنفيذه برمجياً حتى الآن
 - النشر على Cloudflare Pages: مشروع `io-to` على `https://io-to.pages.dev`.
 - ملف `_redirects` داخل `app/public/` للسماح بفتح مسارات SPA مباشرة.
@@ -8,6 +38,9 @@
   - `p.to.com.ly` / `g.to.com.ly` يحوّلان تلقائياً إلى `/legacy/p/` و`/legacy/g/`.
   - أي نطاق فرعي غير منقول بعد يعرض بطاقة المشروع بدل صفحة فارغة.
 - **لم أغيّر أي DNS ولم أضف Custom Domain بعد.** هذا يتم من لوحة Cloudflare أو عندك في مسجّل النطاق.
+
+## طريقة بديلة (غير مطبقة الآن): DNS + Custom domains
+الأقسام التالية توضح كيف كان يمكن الوصول للنتيجة عبر DNS وCustom domains لو اخترنا ذلك. هي للعلم فقط؛ لا تنفذها الآن لأن Workers يتولى التوجيه بالفعل.
 
 ## القاعدة الأساسية: استخدم الاثنين معاً
 `Custom domain` هو الربط داخل مشروع Pages، و`DNS` هو إخبار المتصفح أين يذهب.

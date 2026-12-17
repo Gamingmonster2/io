@@ -1,0 +1,25 @@
+name = "to-pages-router"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+account_id = "a9509f6a5546f386be2fd780ba517efb"
+workers_dev = true
+
+[[routes]]
+pattern = "to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "www.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "f.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "p.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "g.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
