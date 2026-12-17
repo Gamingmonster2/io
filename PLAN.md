@@ -23,6 +23,8 @@
 | 9 | i.com.ly | i.to.com.ly | المصروفات | **تم النقل (legacy)** |
 | 10 | k.com.ly | k.to.com.ly | الموسوعة | لم يبدأ (مُجدَّد) |
 | 11 | a.plc.ly | a.to.com.ly | أدوات A (مجموعة أدوات) | **تم النقل (legacy)** |
+| 12 | r.com.ly | r.to.com.ly | حرب الدرونز 3D | **تم النقل (legacy)** |
+| 13 | t.com.ly | t.to.com.ly | معالجة PDF والصور | **تم النقل (legacy)** |
 
 > الترتيب بعد العاشر يُحدد عند وصولنا إليه.
 
@@ -44,3 +46,5 @@
 | 2026-12-17 | a.plc.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cookienotice + cloudflareinsights؛ النطاق القديم يُترك |
 | 2026-12-17 | n.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | لا أقسام تتبع مضافة |
 | 2026-12-17 | i.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights |
+| 2026-12-17 | r.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights |
+| 2026-12-17 | t.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cloudflareinsights؛ الوصف حدّثتُه لـ«معالجة PDF والصور» |

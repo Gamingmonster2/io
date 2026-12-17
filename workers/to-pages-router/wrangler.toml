@@ -39,3 +39,11 @@ zone_id = "070245461754db8bc7b088ebde92f860"
 [[routes]]
 pattern = "i.to.com.ly/*"
 zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "r.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "t.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"

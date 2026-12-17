@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.com.ly - The Sovereign Engine</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzEwYjk4MSIvPjx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjYwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+VDwvdGV4dD48L3N2Zz4=" type="image/svg+xml">
+
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // Emerald 500
+                        primary_hover: '#059669', // Emerald 600
+                        darkbg: '#0f172a', // Slate 900
+                        darksurface: '#1e293b', // Slate 800
+                        darkborder: '#334155' // Slate 700
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- PDF.js Library & CSS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Page Wrapper & Smart Dark Mode */
+        #page-wrapper {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            margin: 20px auto;
+            background-color: white;
+            transition: transform 0.2s ease-out, filter 0.3s ease;
+            position: relative;
+        }
+
+        /* Smart Dark Mode Filter: Inverts colors but keeps hues */
+        .dark #page-wrapper {
+            filter: invert(0.92) hue-rotate(180deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Text Layer Adjustments */
+        .textLayer {
+            position: absolute;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            opacity: 1;
+            line-height: 1.0;
+        }
+        .textLayer ::selection { background: rgba(16, 185, 129, 0.3); }
+        .textLayer mark.highlight {
+            background-color: rgba(255, 223, 0, 0.5);
+            color: transparent;
+            border-radius: 2px;
+            padding: 0; margin: 0;
+        }
+        .dark .textLayer mark.highlight { background-color: rgba(0, 32, 255, 0.5); }
+
+        .sidebar-transition { transition: width 0.3s ease, transform 0.3s ease; }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #10b981;
+            border-radius: 50%;
+            width: 48px; height: 48px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Image Viewer Styles */
+        #image-wrapper {
+            overflow: auto;
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+        #the-image {
+            margin: auto;
+            transition: width 0.2s ease-out;
+            object-fit: contain;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+<link rel="me" href="https://www.blogger.com/profile/00959128596146427718" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body class="overflow-hidden bg-gray-50 dark:bg-darkbg text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- Support Ribbon -->
+    <div class="bg-gradient-to-r from-[#FFD700] to-[#000000] text-white text-center py-1.5 px-4 fixed top-0 w-full z-50 text-sm font-bold shadow-md flex justify-center items-center">
+        <a href="https://donatr.ee/sayfe" target="_blank" class="hover:opacity-80 transition-opacity flex items-center gap-2 tracking-wide">
+            <span>💻</span> Support Developer — Support the Website!
+        </a>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="pt-8 h-screen flex flex-col w-screen">
+        
+        <!-- Top Toolbar -->
+        <header class="h-16 bg-white dark:bg-darksurface border-b border-gray-200 dark:border-darkborder flex items-center justify-between px-4 shrink-0 z-20 shadow-sm relative">
+            
+            <!-- Left Controls -->
+            <div class="flex items-center">
+                <button id="toggle-sidebar" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition mr-2 hidden" title="Toggle Sidebar">
+                    <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+                </button>
+                
+                <!-- Logo -->
+                <div id="logo-btn" class="flex items-center space-x-2 mr-4 border-r border-gray-200 dark:border-gray-700 pr-4 cursor-pointer hover:opacity-80 transition">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="text-white font-bold text-xl">T</span>
+                    </div>
+                    <span class="font-extrabold text-xl hidden md:block text-gray-900 dark:text-white tracking-tight">T.com.ly</span>
+                </div>
+                
+                <!-- File Upload & URL Load -->
+                <div class="flex items-center space-x-1 bg-gray-100 dark:bg-gray-800/50 rounded-lg p-1 border border-gray-200 dark:border-gray-700">
+                    <label for="header-file-upload" class="p-1.5 px-3 rounded-md hover:bg-white dark:hover:bg-gray-700 transition cursor-pointer flex items-center space-x-2 text-sm font-semibold text-gray-700 dark:text-gray-200" title="Upload Local File">
+                        <i class="fas fa-upload text-primary"></i>
+                        <span class="hidden lg:inline">Upload</span>
+                    </label>
+                    <input id="header-file-upload" type="file" class="hidden" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif" />
+                    
+                    <div class="w-px h-4 bg-gray-300 dark:bg-gray-600"></div>
+
+                    <button id="header-btn-load-url" class="p-1.5 px-3 rounded-md hover:bg-white dark:hover:bg-gray-700 transition flex items-center space-x-2 text-sm font-semibold text-gray-700 dark:text-gray-200" title="Load from URL (via Sovereign Engine)">
+                        <i class="fas fa-link text-blue-500"></i>
+                        <span class="hidden lg:inline">URL</span>
+                    </button>
+                </div>
+                
+                <span id="file-name" class="text-xs font-semibold truncate max-w-[100px] xl:max-w-[200px] hidden xl:block ml-4 text-gray-500 dark:text-gray-400">Engine Ready</span>
+            </div>
+
+            <!-- Center Controls (Pagination) -->
+            <div id="pagination-controls" class="hidden flex items-center space-x-1 sm:space-x-3 absolute left-1/2 transform -translate-x-1/2">
+                <button id="prev-page" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-30 transition text-gray-600 dark:text-gray-300" title="Previous Page">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="flex items-center space-x-1 text-sm bg-gray-100 dark:bg-gray-800/50 rounded-lg px-3 py-1.5 border border-gray-200 dark:border-gray-700 font-semibold">
+                    <input type="number" id="page-num-input" class="w-10 text-center bg-transparent border-none focus:outline-none focus:ring-0 text-gray-900 dark:text-white" value="0" min="1">
+                    <span class="text-gray-400">/</span>
+                    <span id="page-count" class="text-gray-600 dark:text-gray-300">0</span>
+                </div>
+
+                <button id="next-page" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-30 transition text-gray-600 dark:text-gray-300" title="Next Page">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center space-x-2">
+                
+                <!-- Internal Search Engine -->
+                <div id="search-container" class="hidden md:flex items-center bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-primary/50 transition-shadow">
+                    <i class="fas fa-search text-gray-400 text-sm mr-2"></i>
+                    <input type="text" id="search-input" placeholder="Search..." class="bg-transparent border-none focus:outline-none text-sm w-24 lg:w-32 text-gray-900 dark:text-white placeholder-gray-400 font-medium">
+                    <span id="search-count" class="text-[10px] text-primary font-bold ml-2 w-12 text-right"></span>
+                </div>
+
+                <div class="h-6 w-px bg-gray-300 dark:bg-gray-600 mx-2 hidden sm:block"></div>
+
+                <!-- Zoom -->
+                <div class="hidden lg:flex items-center space-x-1 bg-gray-100 dark:bg-gray-800/50 rounded-lg p-1 border border-gray-200 dark:border-gray-700">
+                    <button id="zoom-out" class="p-1.5 rounded hover:bg-white dark:hover:bg-gray-700 transition text-gray-600 dark:text-gray-300" title="Zoom Out"><i class="fas fa-minus text-xs"></i></button>
+                    <span id="zoom-val" class="text-xs font-bold w-12 text-center text-gray-700 dark:text-gray-200">100%</span>
+                    <button id="zoom-in" class="p-1.5 rounded hover:bg-white dark:hover:bg-gray-700 transition text-gray-600 dark:text-gray-300" title="Zoom In"><i class="fas fa-plus text-xs"></i></button>
+                </div>
+
+                <button id="btn-download" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition hidden sm:block text-gray-600 dark:text-gray-300" title="Download Document">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button id="btn-theme" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition text-gray-600 dark:text-gray-300" title="Toggle Theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Landing Page View -->
+        <div id="landing-view" class="flex-1 overflow-y-auto flex flex-col items-center p-6 sm:p-12 relative">
+            
+            <!-- Hero Section -->
+            <div class="max-w-3xl w-full text-center mb-16 mt-8">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold tracking-wider mb-6 border border-emerald-200 dark:border-emerald-800">
+                    VERSION 2.0 LIVE
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-gray-900 dark:text-white">
+                    The Sovereign <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-blue-500">Engine</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto font-medium">
+                    Securely process, view, and share PDFs and Images with zero compromises. Powered by edge computing.
+                </p>
+                
+                <!-- Drag & Drop Box -->
+                <div id="drop-zone" class="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-3xl p-12 bg-white dark:bg-darksurface hover:border-primary dark:hover:border-primary transition-all duration-300 cursor-pointer flex flex-col items-center justify-center shadow-sm group">
+                    <div class="w-20 h-20 bg-gray-50 dark:bg-gray-800 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-inner">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800 dark:text-white">Drag & Drop files here</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 font-medium">Supports PDF, JPG, PNG, WebP, GIF</p>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                        <label class="bg-primary hover:bg-primary_hover text-white px-8 py-3 rounded-xl font-bold transition cursor-pointer shadow-lg shadow-primary/30 flex items-center justify-center">
+                            <i class="fas fa-folder-open mr-2"></i> Browse Files
+                            <input type="file" id="hero-file-upload" class="hidden" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif">
+                        </label>
+                        <button id="hero-url-btn" class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-white px-8 py-3 rounded-xl font-bold transition shadow-sm border border-gray-200 dark:border-gray-700 flex items-center justify-center">
+                            <i class="fas fa-link mr-2 text-blue-500"></i> Load URL
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl w-full mb-20">
+                <div class="bg-white dark:bg-darksurface p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-darkborder hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-bolt text-emerald-600 dark:text-emerald-400 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">High Speed</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed">Open massive files instantly using advanced streaming and chunking technology.</p>
+                </div>
+                <div class="bg-white dark:bg-darksurface p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-darkborder hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-shield-alt text-blue-600 dark:text-blue-400 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Sovereign Privacy</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed">Fully encrypted processing directly within your browser. We see nothing.</p>
+                </div>
+                <div class="bg-white dark:bg-darksurface p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-darkborder hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-eye text-purple-600 dark:text-purple-400 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Universal Viewer</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed">Flawless rendering of complex PDFs and high-resolution images.</p>
+                </div>
+                <div class="bg-white dark:bg-darksurface p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-darkborder hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center mb-5">
+                        <i class="fas fa-share-nodes text-amber-600 dark:text-amber-400 text-xl"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-2 text-gray-900 dark:text-white">Instant Links</h4>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed">Transform your documents into instantly shareable links without heavy uploads.</p>
+                </div>
+            </div>
+
+            <!-- SEO / Explanation -->
+            <div class="max-w-3xl text-center pb-12">
+                <h2 class="text-2xl font-extrabold mb-4 text-gray-900 dark:text-white">How the Sovereign Engine Works</h2>
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-sm md:text-base font-medium">
+                    T.com.ly utilizes a decentralized edge network powered by Cloudflare Workers to act as a secure proxy. When you load a file via URL, our engine fetches it using rotating User-Agents and streams it directly to your browser using HTTP Range Requests. This means you can start reading a 100MB PDF instantly without waiting for the entire file to download. For local files, everything is processed client-side, ensuring absolute privacy.
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Workspace (Hidden initially) -->
+        <div id="workspace" class="hidden flex-1 overflow-hidden relative flex bg-gray-200/50 dark:bg-[#0a0a0a]">
+            
+            <!-- Sidebar (Only for PDFs) -->
+            <aside id="sidebar" class="sidebar-transition w-0 sm:w-64 bg-white dark:bg-darksurface border-r border-gray-200 dark:border-darkborder absolute sm:relative h-full z-10 transform -translate-x-full sm:translate-x-0 flex flex-col shadow-xl sm:shadow-none hidden">
+                <div class="flex border-b border-gray-200 dark:border-darkborder bg-gray-50 dark:bg-gray-800/50">
+                    <button class="flex-1 py-3 text-sm font-bold border-b-2 border-primary text-primary transition-colors" id="tab-thumbs">Thumbnails</button>
+                    <button class="flex-1 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors" id="tab-marks">Bookmarks</button>
+                </div>
+                <div class="flex-1 overflow-y-auto p-3" id="sidebar-content">
+                    <div id="thumbnails-view" class="grid grid-cols-2 gap-3"></div>
+                    <div id="bookmarks-view" class="hidden">
+                        <div class="text-center text-xs text-gray-500 mt-10 font-medium">
+                            <i class="fas fa-bookmark text-3xl mb-3 opacity-30"></i><br>No bookmarks found.
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 text-xs border-t border-gray-200 dark:border-darkborder text-gray-500 flex justify-between items-center bg-gray-50 dark:bg-gray-800/50 font-bold">
+                    <span class="flex items-center"><i class="fas fa-bolt text-amber-500 mr-1.5"></i> Engine Active</span>
+                    <button id="clear-cache" class="hover:text-red-500 transition-colors" title="Clear Cache">Reset</button>
+                </div>
+            </aside>
+
+            <!-- Viewer Container -->
+            <main id="viewer-container" class="flex-1 overflow-auto relative flex flex-col items-center justify-center">
+                
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="absolute inset-0 bg-white/90 dark:bg-darkbg/90 z-10 flex flex-col items-center justify-center hidden backdrop-blur-sm">
+                    <div class="loader mb-6"></div>
+                    <p class="text-sm font-bold animate-pulse text-primary tracking-wide" id="loading-text">PROCESSING ASSET...</p>
+                </div>
+
+                <!-- The PDF Wrapper -->
+                <div id="page-wrapper" class="hidden">
+                    <canvas id="the-canvas" class="block"></canvas>
+                    <div id="text-layer" class="textLayer"></div>
+                </div>
+
+                <!-- The Image Wrapper -->
+                <div id="image-wrapper" class="hidden">
+                    <img id="the-image" src="" alt="Document Image" />
+                </div>
+                
+            </main>
+        </div>
+    </div>
+
+    <script>
+        /*
+        ===========================================================================
+        [تحديث الخادم الوكيل - Proxy Server Update for Cloudflare Worker]
+        ===========================================================================
+        قم بنسخ هذا الكود ووضعه في Cloudflare Worker الخاص بك (tapi.safealigoog.workers.dev)
+
+        export default {
+          async fetch(request, env, ctx) {
+            if (request.method === 'OPTIONS') {
+              return new Response(null, {
+                headers: {
+                  'Access-Control-Allow-Origin': '*',
+                  'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+                  'Access-Control-Allow-Headers': 'Content-Type, Range, Authorization',
+                  'Access-Control-Max-Age': '86400',
+                }
+              });
+            }
+
+            const url = new URL(request.url);
+            const targetUrl = url.searchParams.get('url');
+
+            if (!targetUrl) {
+              return new Response('Missing "url" parameter', { status: 400 });
+            }
+
+            // 1. تدوير الهوية (UA Rotation)
+            const userAgents = [
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Safari/605.1.15",
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/121.0",
+              "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+              "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+              "Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1",
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Edg/120.0.0.0",
+              "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+              "Mozilla/5.0 (Android 13; Mobile; rv:109.0) Gecko/119.0 Firefox/119.0",
+              "Mozilla/5.0 (Linux; Android 13; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+            ];
+            const randomUA = userAgents[Math.floor(Math.random() * userAgents.length)];
+
+            const headers = new Headers(request.headers);
+            headers.delete('Host');
+            headers.delete('Origin');
+            headers.delete('Referer');
+            headers.set('User-Agent', randomUA);
+
+            const proxyRequest = new Request(targetUrl, {
+              method: request.method,
+              headers: headers,
+              redirect: 'follow'
+            });
+
+            // 2. التخزين المؤقت (Caching)
+            const cache = caches.default;
+            const cacheKey = new Request(url.toString(), request);
+            let response = await cache.match(cacheKey);
+
+            if (!response) {
+              try {
+                response = await fetch(proxyRequest);
+                
+                // Cache successful GET requests for images/pdfs
+                if (request.method === 'GET' && response.status === 200) {
+                    const contentType = response.headers.get('content-type') || '';
+                    if (contentType.includes('image/') || contentType.includes('application/pdf')) {
+                        const responseToCache = new Response(response.clone().body, response);
+                        responseToCache.headers.set('Cache-Control', 'public, max-age=3600');
+                        ctx.waitUntil(cache.put(cacheKey, responseToCache));
+                    }
+                }
+              } catch (error) {
+                return new Response('Proxy Error: ' + error.message, { status: 500 });
+              }
+            }
+
+            // 3. تقنية البث (Streaming) و Range Headers
+            const proxyResponse = new Response(response.body, response);
+            proxyResponse.headers.set('Access-Control-Allow-Origin', '*');
+            proxyResponse.headers.set('Access-Control-Expose-Headers', 'Accept-Ranges, Content-Encoding, Content-Length, Content-Range, Content-Type');
+            
+            return proxyResponse;
+          }
+        };
+        ===========================================================================
+        */
+
+        // --- Configuration & State ---
+        const pdfjsLib = window['pdfjs-dist/build/pdf'];
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        const T_PROXY_GATE = "https://tapi.safealigoog.workers.dev/?url=";
+
+        let pdfDoc = null,
+            pageNum = 1,
+            pageRendering = false,
+            pageNumPending = null,
+            scale = 1.2,
+            canvas = document.getElementById('the-canvas'),
+            ctx = canvas.getContext('2d', { alpha: false }),
+            currentFileData = null,
+            currentFileUrl = null,
+            fileNameStr = "Engine Ready",
+            currentMode = 'none'; // 'pdf' or 'image'
+
+        // --- DOM Elements ---
+        const els = {
+            landingView: document.getElementById('landing-view'),
+            workspace: document.getElementById('workspace'),
+            pageCount: document.getElementById('page-count'),
+            pageNumInput: document.getElementById('page-num-input'),
+            prevBtn: document.getElementById('prev-page'),
+            nextBtn: document.getElementById('next-page'),
+            zoomInBtn: document.getElementById('zoom-in'),
+            zoomOutBtn: document.getElementById('zoom-out'),
+            zoomVal: document.getElementById('zoom-val'),
+            headerFileUpload: document.getElementById('header-file-upload'),
+            heroFileUpload: document.getElementById('hero-file-upload'),
+            headerBtnLoadUrl: document.getElementById('header-btn-load-url'),
+            heroUrlBtn: document.getElementById('hero-url-btn'),
+            fileName: document.getElementById('file-name'),
+            loadingOverlay: document.getElementById('loading-overlay'),
+            pageWrapper: document.getElementById('page-wrapper'),
+            imageWrapper: document.getElementById('image-wrapper'),
+            theImage: document.getElementById('the-image'),
+            textLayer: document.getElementById('text-layer'),
+            searchInput: document.getElementById('search-input'),
+            searchCount: document.getElementById('search-count'),
+            sidebar: document.getElementById('sidebar'),
+            toggleSidebarBtn: document.getElementById('toggle-sidebar'),
+            themeBtn: document.getElementById('btn-theme'),
+            themeIcon: document.getElementById('theme-icon'),
+            downloadBtn: document.getElementById('btn-download'),
+            viewerContainer: document.getElementById('viewer-container'),
+            dropZone: document.getElementById('drop-zone'),
+            logoBtn: document.getElementById('logo-btn'),
+            paginationControls: document.getElementById('pagination-controls'),
+            searchContainer: document.getElementById('search-container')
+        };
+
+        // --- Initialization ---
+        function init() {
+            // Theme setup
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                els.themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            // Event Listeners
+            els.headerFileUpload.addEventListener('change', (e) => handleFile(e.target.files[0]));
+            els.heroFileUpload.addEventListener('change', (e) => handleFile(e.target.files[0]));
+            els.headerBtnLoadUrl.addEventListener('click', handleUrlLoadAction);
+            els.heroUrlBtn.addEventListener('click', handleUrlLoadAction);
+            
+            els.prevBtn.addEventListener('click', onPrevPage);
+            els.nextBtn.addEventListener('click', onNextPage);
+            els.pageNumInput.addEventListener('change', onPageNumChange);
+            els.zoomInBtn.addEventListener('click', () => changeZoom(0.25));
+            els.zoomOutBtn.addEventListener('click', () => changeZoom(-0.25));
+            els.toggleSidebarBtn.addEventListener('click', toggleSidebar);
+            els.themeBtn.addEventListener('click', toggleTheme);
+            els.downloadBtn.addEventListener('click', downloadCurrentAsset);
+            els.searchInput.addEventListener('input', applySearchHighlight);
+            
+            els.logoBtn.addEventListener('click', resetToHome);
+
+            // Drag & Drop
+            els.dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                els.dropZone.classList.add('border-primary', 'bg-emerald-50', 'dark:bg-emerald-900/20');
+            });
+            els.dropZone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                els.dropZone.classList.remove('border-primary', 'bg-emerald-50', 'dark:bg-emerald-900/20');
+            });
+            els.dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                els.dropZone.classList.remove('border-primary', 'bg-emerald-50', 'dark:bg-emerald-900/20');
+                if (e.dataTransfer.files.length) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            // Keyboard Nav
+            document.addEventListener('keydown', (e) => {
+                if(currentMode === 'pdf' && document.activeElement !== els.pageNumInput && document.activeElement !== els.searchInput) {
+                    if(e.key === 'ArrowRight') onNextPage();
+                    if(e.key === 'ArrowLeft') onPrevPage();
+                }
+            });
+        }
+
+        function resetToHome() {
+            els.workspace.classList.add('hidden');
+            els.landingView.classList.remove('hidden');
+            pdfDoc = null;
+            els.theImage.src = '';
+            els.fileName.textContent = 'Engine Ready';
+            currentMode = 'none';
+        }
+
+        // --- Asset Handling ---
+        function handleFile(file) {
+            if (!file) return;
+            fileNameStr = file.name;
+            els.fileName.textContent = fileNameStr;
+            currentFileUrl = null;
+            
+            if (file.type.startsWith('image/')) {
+                showLoading();
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    currentFileData = e.target.result; // Data URL
+                    showImage(currentFileData);
+                };
+                reader.readAsDataURL(file);
+            } else if (file.type === 'application/pdf') {
+                showLoading();
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    currentFileData = new Uint8Array(ev.target.result);
+                    loadPDF({ data: currentFileData });
+                };
+                reader.readAsArrayBuffer(file);
+            } else {
+                alert("Unsupported file type. Please upload a PDF or Image.");
+            }
+        }
+
+        function handleUrlLoadAction() {
+            const url = prompt("Enter File URL (PDF or Image):", "");
+            if (!url) return;
+            
+            fileNameStr = url.split('/').pop() || "Remote Asset";
+            els.fileName.textContent = fileNameStr;
+            currentFileData = null;
+            currentFileUrl = url;
+            
+            showLoading();
+            const secureUrl = T_PROXY_GATE + encodeURIComponent(url.trim());
+
+            const lowerUrl = url.toLowerCase();
+            if (lowerUrl.match(/\.(jpeg|jpg|gif|png|webp)$/) != null) {
+                // Assume Image based on extension
+                showImage(secureUrl);
+            } else {
+                // Assume PDF, PDF.js will handle fetch
+                loadPDF(secureUrl);
+            }
+        }
+
+        function showLoading() {
+            els.landingView.classList.add('hidden');
+            els.workspace.classList.remove('hidden');
+            els.pageWrapper.classList.add('hidden');
+            els.imageWrapper.classList.add('hidden');
+            els.loadingOverlay.classList.remove('hidden');
+        }
+
+        // --- Image Viewer Logic ---
+        function showImage(src) {
+            currentMode = 'image';
+            els.loadingOverlay.classList.add('hidden');
+            els.pageWrapper.classList.add('hidden');
+            els.imageWrapper.classList.remove('hidden');
+            
+            els.theImage.src = src;
+            scale = 1.0;
+            els.theImage.style.width = 'auto';
+            els.theImage.style.maxWidth = '100%';
+            els.theImage.style.maxHeight = '100%';
+            updateZoomUI();
+
+            // Hide PDF specific UI
+            els.paginationControls.classList.add('hidden');
+            els.sidebarToggle.classList.add('hidden');
+            els.searchContainer.classList.add('hidden');
+            els.sidebar.classList.add('hidden');
+        }
+
+        // --- PDF Viewer Logic ---
+        function showPDFWorkspace() {
+            currentMode = 'pdf';
+            els.loadingOverlay.classList.add('hidden');
+            els.imageWrapper.classList.add('hidden');
+            els.pageWrapper.classList.remove('hidden');
+            
+            // Restore PDF UI
+            els.paginationControls.classList.remove('hidden');
+            els.sidebarToggle.classList.remove('hidden');
+            els.searchContainer.classList.remove('hidden');
+            
+            if (window.innerWidth >= 640) {
+                els.sidebar.classList.remove('hidden');
+                els.sidebar.style.width = '16rem';
+            }
+        }
+
+        function loadPDF(source) {
+            let docInitParams = source;
+            if (typeof source === 'string') {
+                docInitParams = {
+                    url: source,
+                    disableRange: false,
+                    disableStream: false,
+                    disableAutoFetch: false
+                };
+            }
+
+            const loadingTask = pdfjsLib.getDocument(docInitParams);
+            
+            loadingTask.promise.then(function(pdf) {
+                pdfDoc = pdf;
+                els.pageCount.textContent = pdfDoc.numPages;
+                pageNum = 1;
+                scale = 1.2;
+                
+                showPDFWorkspace();
+                renderPage(pageNum);
+                generateThumbnails();
+            }, function (reason) {
+                console.error(reason);
+                alert("Error loading PDF. It might be an image without an extension, or the file is protected.");
+                resetToHome();
+            });
+        }
+
+        function renderPage(num) {
+            pageRendering = true;
+            
+            pdfDoc.getPage(num).then(function(page) {
+                const containerWidth = els.viewerContainer.clientWidth - 40;
+                let unscaledViewport = page.getViewport({scale: 1.0});
+                
+                let renderScale = scale;
+                if(unscaledViewport.width * scale > containerWidth) {
+                    renderScale = containerWidth / unscaledViewport.width;
+                }
+
+                const viewport = page.getViewport({scale: renderScale});
+                const outputScale = window.devicePixelRatio || 1;
+                
+                canvas.width = Math.floor(viewport.width * outputScale);
+                canvas.height = Math.floor(viewport.height * outputScale);
+                canvas.style.width = Math.floor(viewport.width) + "px";
+                canvas.style.height = Math.floor(viewport.height) + "px";
+
+                els.pageWrapper.style.width = canvas.style.width;
+                els.pageWrapper.style.height = canvas.style.height;
+
+                const transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
+
+                const renderContext = {
+                    canvasContext: ctx,
+                    transform: transform,
+                    viewport: viewport
+                };
+                
+                const renderTask = page.render(renderContext);
+
+                renderTask.promise.then(function() {
+                    return page.getTextContent();
+                }).then((textContent) => {
+                    els.textLayer.innerHTML = '';
+                    els.textLayer.style.setProperty('--scale-factor', viewport.scale);
+
+                    pdfjsLib.renderTextLayer({
+                        textContentSource: textContent,
+                        container: els.textLayer,
+                        viewport: viewport,
+                        textDivs: []
+                    }).promise.then(() => {
+                        pageRendering = false;
+                        applySearchHighlight();
+                        if (pageNumPending !== null) {
+                            renderPage(pageNumPending);
+                            pageNumPending = null;
+                        }
+                    });
+                });
+            });
+
+            els.pageNumInput.value = num;
+            els.prevBtn.disabled = num <= 1;
+            els.nextBtn.disabled = num >= pdfDoc.numPages;
+            updateZoomUI();
+        }
+
+        function queueRenderPage(num) {
+            if (pageRendering) {
+                pageNumPending = num;
+            } else {
+                renderPage(num);
+            }
+        }
+
+        function onPrevPage() {
+            if (pageNum <= 1) return;
+            pageNum--;
+            queueRenderPage(pageNum);
+        }
+
+        function onNextPage() {
+            if (pageNum >= pdfDoc.numPages) return;
+            pageNum++;
+            queueRenderPage(pageNum);
+        }
+
+        function onPageNumChange(e) {
+            let num = parseInt(e.target.value);
+            if(num >= 1 && num <= pdfDoc.numPages) {
+                pageNum = num;
+                queueRenderPage(pageNum);
+            } else {
+                e.target.value = pageNum;
+            }
+        }
+
+        // --- Zoom Logic ---
+        function changeZoom(delta) {
+            let newScale = scale + delta;
+            if (newScale >= 0.5 && newScale <= 3.0) {
+                scale = newScale;
+                if (currentMode === 'image') {
+                    els.theImage.style.width = `${scale * 100}%`;
+                    els.theImage.style.maxWidth = 'none';
+                    els.theImage.style.maxHeight = 'none';
+                    updateZoomUI();
+                } else if (currentMode === 'pdf') {
+                    queueRenderPage(pageNum);
+                }
+            }
+        }
+
+        function updateZoomUI() {
+            els.zoomVal.textContent = Math.round(scale * 100) + '%';
+        }
+
+        // --- Internal Search Engine ---
+        function applySearchHighlight() {
+            if (currentMode !== 'pdf') return;
+            const query = els.searchInput.value.trim().toLowerCase();
+            const textLayer = els.textLayer;
+            
+            const marks = textLayer.querySelectorAll('mark.highlight');
+            marks.forEach(mark => {
+                const parent = mark.parentNode;
+                if(parent) {
+                    parent.replaceChild(document.createTextNode(mark.textContent), mark);
+                    parent.normalize();
+                }
+            });
+
+            els.searchCount.textContent = '';
+            if (!query) return;
+
+            const walker = document.createTreeWalker(textLayer, NodeFilter.SHOW_TEXT, null, false);
+            const nodesToProcess = [];
+            let node;
+            while (node = walker.nextNode()) nodesToProcess.push(node);
+
+            let matchCount = 0;
+
+            nodesToProcess.forEach(textNode => {
+                const text = textNode.nodeValue.toLowerCase();
+                const index = text.indexOf(query);
+                
+                if (index !== -1) {
+                    matchCount++;
+                    const mark = document.createElement('mark');
+                    mark.className = 'highlight';
+                    
+                    const matchedText = textNode.nodeValue.substring(index, index + query.length);
+                    mark.textContent = matchedText;
+                    
+                    const afterText = textNode.splitText(index);
+                    afterText.nodeValue = afterText.nodeValue.substring(query.length);
+                    textNode.parentNode.insertBefore(mark, afterText);
+                }
+            });
+
+            if(matchCount > 0) {
+                els.searchCount.textContent = `${matchCount} found`;
+            }
+        }
+
+        // --- UI Interactions ---
+        function toggleSidebar() {
+            if (window.innerWidth < 640) {
+                els.sidebar.classList.toggle('-translate-x-full');
+                els.sidebar.classList.toggle('hidden');
+            } else {
+                if (els.sidebar.style.width === '0px' || els.sidebar.classList.contains('hidden')) {
+                    els.sidebar.style.width = '16rem';
+                    els.sidebar.classList.remove('hidden');
+                } else {
+                    els.sidebar.style.width = '0px';
+                    setTimeout(() => els.sidebar.classList.add('hidden'), 300);
+                }
+            }
+            setTimeout(() => { if(currentMode === 'pdf') queueRenderPage(pageNum); }, 310);
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+                els.themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.theme = 'light';
+                els.themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        function downloadCurrentAsset() {
+            if (currentFileUrl) {
+                window.open(currentFileUrl, '_blank');
+                return;
+            }
+            if (!currentFileData) return alert("No asset loaded to download.");
+            
+            let blob;
+            if (currentMode === 'pdf') {
+                blob = new Blob([currentFileData], { type: 'application/pdf' });
+            } else if (currentMode === 'image') {
+                // currentFileData is a Data URL for local images
+                const a = document.createElement('a');
+                a.href = currentFileData;
+                a.download = fileNameStr || "image.png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileNameStr || "document.pdf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // --- Thumbnails ---
+        function generateThumbnails() {
+            const container = document.getElementById('thumbnails-view');
+            container.innerHTML = ''; 
+            
+            const maxThumbs = Math.min(20, pdfDoc.numPages);
+            
+            for(let i=1; i<=maxThumbs; i++) {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'cursor-pointer border-2 border-transparent hover:border-primary rounded-lg p-1 transition flex flex-col items-center bg-white dark:bg-gray-800 shadow-sm';
+                wrapper.onclick = () => { pageNum = i; queueRenderPage(pageNum); };
+                
+                const thumbCanvas = document.createElement('canvas');
+                thumbCanvas.className = 'w-full border border-gray-200 dark:border-gray-700 rounded';
+                
+                const label = document.createElement('span');
+                label.className = 'text-xs mt-1 font-bold text-gray-500 dark:text-gray-400';
+                label.textContent = `Page ${i}`;
+
+                wrapper.appendChild(thumbCanvas);
+                wrapper.appendChild(label);
+                container.appendChild(wrapper);
+
+                pdfDoc.getPage(i).then(function(page) {
+                    const viewport = page.getViewport({scale: 0.3});
+                    thumbCanvas.height = viewport.height;
+                    thumbCanvas.width = viewport.width;
+                    page.render({
+                        canvasContext: thumbCanvas.getContext('2d'),
+                        viewport: viewport
+                    });
+                });
+            }
+        }
+
+        // --- Sidebar Tabs ---
+        document.getElementById('tab-thumbs').addEventListener('click', (e) => {
+            e.target.classList.add('border-primary', 'text-primary');
+            e.target.classList.remove('border-transparent', 'text-gray-500');
+            document.getElementById('tab-marks').classList.remove('border-primary', 'text-primary');
+            document.getElementById('tab-marks').classList.add('border-transparent', 'text-gray-500');
+            document.getElementById('thumbnails-view').classList.remove('hidden');
+            document.getElementById('bookmarks-view').classList.add('hidden');
+        });
+
+        document.getElementById('tab-marks').addEventListener('click', (e) => {
+            e.target.classList.add('border-primary', 'text-primary');
+            e.target.classList.remove('border-transparent', 'text-gray-500');
+            document.getElementById('tab-thumbs').classList.remove('border-primary', 'text-primary');
+            document.getElementById('tab-thumbs').classList.add('border-transparent', 'text-gray-500');
+            document.getElementById('bookmarks-view').classList.remove('hidden');
+            document.getElementById('thumbnails-view').classList.add('hidden');
+        });
+
+        document.getElementById('clear-cache').addEventListener('click', () => {
+            localStorage.clear();
+            location.reload();
+        });
+
+        // Start Engine
+        init();
+
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e2b2bbfefebe4a9292215fe2781d751e","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
