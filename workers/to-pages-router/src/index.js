@@ -8,26 +8,13 @@ export default {
 
     let targetPath = incoming.pathname;
 
-    if (host === "f.to.com.ly" && incoming.pathname === "/") {
-      params.set("app", "f");
-    } else if (host === "p.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/p/";
-    } else if (host === "g.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/g/";
-    } else if (host === "h.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/h/";
-    } else if (host === "a.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/a/";
-    } else if (host === "n.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/n/";
-    } else if (host === "i.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/i/";
-    } else if (host === "r.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/r/";
-    } else if (host === "t.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/t/";
-    } else if (host === "v.to.com.ly" && incoming.pathname === "/") {
-      targetPath = "/legacy/v/";
+    const LEGACY_HOSTS = new Set(["a", "g", "h", "i", "n", "p", "r", "t", "v"]);
+    const sub = host.match(/^([a-z0-9-]+)\.to\.com\.ly$/)?.[1];
+
+    if (sub === "f") {
+      if (incoming.pathname === "/") params.set("app", "f");
+    } else if (sub && LEGACY_HOSTS.has(sub) && !incoming.pathname.startsWith("/legacy/")) {
+      targetPath = `/legacy/${sub}${incoming.pathname === "/" ? "/" : incoming.pathname}`;
     }
 
     const upstream = new URL(PAGES_ORIGIN + targetPath);

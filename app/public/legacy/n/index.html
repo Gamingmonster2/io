@@ -103,7 +103,7 @@
       if ('serviceWorker' in navigator) {
         var swCode = "self.addEventListener('install', e => e.waitUntil(self.skipWaiting())); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', e => {});";
         var swBlob = new Blob([swCode], {type: 'text/javascript'});
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob));
+        navigator.serviceWorker.register('sw.js').catch(function(){});
       }
   });
 
@@ -255,6 +255,13 @@
 <link rel="me" href="https://www.blogger.com/profile/00959128596146427718" />
 <meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
 <meta name='google-adsense-platform-domain' content='blogspot.com'/>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://n.to.com.ly/">
+  <meta property="og:title" content="N | صانع PWA">
+  <meta property="og:description" content="حوّل موقعك إلى تطبيق ويب تقدمي قابل للتثبيت.">
+  <meta property="og:url" content="https://n.to.com.ly/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col">
 
@@ -705,7 +712,7 @@
       if ('serviceWorker' in navigator) {
         var swCode = "self.addEventListener('install', e => e.waitUntil(self.skipWaiting())); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', e => {});";
         var swBlob = new Blob([swCode], {type: 'text/javascript'});
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob));
+        navigator.serviceWorker.register('sw.js').catch(function(){});
       }
   });
 

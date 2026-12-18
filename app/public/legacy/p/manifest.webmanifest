@@ -1,0 +1,27 @@
+{
+    "name":  "P | تشخيص السيارات",
+    "short_name":  "P",
+    "description":  "شرح أكواد أعطال السيارات OBD بشكل مبسط.",
+    "id":  "./",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#0f172a",
+    "theme_color":  "#dc2626",
+    "lang":  "ar",
+    "dir":  "rtl",
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "icon-192.png"
+                  },
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "icon-512.png"
+                  }
+              ]
+}

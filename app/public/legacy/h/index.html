@@ -103,7 +103,7 @@
       if ('serviceWorker' in navigator) {
         var swCode = "self.addEventListener('install', e => e.waitUntil(self.skipWaiting())); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', e => {});";
         var swBlob = new Blob([swCode], {type: 'text/javascript'});
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob));
+        navigator.serviceWorker.register('sw.js').catch(function(){});
       }
   });
 
@@ -211,6 +211,13 @@
             input, select, textarea { font-size: 16px !important; }
         }
     </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://h.to.com.ly/">
+  <meta property="og:title" content="H | الكتابة الصوتية">
+  <meta property="og:description" content="حوّل الكلام إلى نص عربي بسهولة داخل المتصفح.">
+  <meta property="og:url" content="https://h.to.com.ly/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="bg-gray-50 text-gray-800 dark:bg-dark-bg dark:text-dark-text min-h-screen flex flex-col transition-colors duration-300 font-sans overflow-x-hidden">
 

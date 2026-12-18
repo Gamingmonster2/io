@@ -128,7 +128,7 @@
       if ('serviceWorker' in navigator) {
         var swCode = "self.addEventListener('install', e => e.waitUntil(self.skipWaiting())); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', e => {});";
         var swBlob = new Blob([swCode], {type: 'text/javascript'});
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob));
+        navigator.serviceWorker.register('sw.js').catch(function(){});
       }
   });
 
@@ -823,6 +823,14 @@
 <link rel="me" href="https://www.blogger.com/profile/06081357957231928269" />
 <meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
 <meta name='google-adsense-platform-domain' content='blogspot.com'/>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="description" content="أدوات وخدمات جغرافية ونقاط مكانية على الخريطة.">
+  <link rel="canonical" href="https://g.to.com.ly/">
+  <meta property="og:title" content="GeoPoint | جيو بوينت">
+  <meta property="og:description" content="أدوات وخدمات جغرافية ونقاط مكانية على الخريطة.">
+  <meta property="og:url" content="https://g.to.com.ly/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
 

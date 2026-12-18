@@ -35,7 +35,7 @@
   if ('serviceWorker' in navigator) {
     var swCode = "self.addEventListener('install', e => e.waitUntil(self.skipWaiting())); self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); self.addEventListener('fetch', e => {});";
     var swBlob = new Blob([swCode], {type: 'text/javascript'});
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob))
+    navigator.serviceWorker.register('sw.js').catch(function(){})
       .then(r => console.log('PWA Active'))
       .catch(e => console.log('PWA Error', e));
   }
@@ -329,7 +329,7 @@
             `;
             const swBlob = new Blob([swCode], {type: 'text/javascript'});
             const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl)
+            navigator.serviceWorker.register('sw.js').catch(function(){})
                 .then(reg => console.log('PWA: Engine Active'))
                 .catch(err => console.log('PWA: Manual Mode'));
         });
@@ -434,6 +434,13 @@
   }
 </script>
 
+  <meta name="description" content="خزنة محلية آمنة لحفظ رموزك ومعلوماتك الحساسة.">
+  <link rel="canonical" href="https://v.to.com.ly/">
+  <meta property="og:title" content="V | الموثق الآمن">
+  <meta property="og:description" content="خزنة محلية آمنة لحفظ رموزك ومعلوماتك الحساسة.">
+  <meta property="og:url" content="https://v.to.com.ly/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="min-h-screen antialiased flex flex-col">
 
