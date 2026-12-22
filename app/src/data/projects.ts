@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
   { slug: "brand", letter: "B", oldDomain: "brand.to.com.ly", name: "Brand Tester", nameAr: "اختبار الهوية", desc: "تجربة ومعاينة الهوية البصرية.", category: "design", kind: "external", status: "live", href: "https://brand.to.com.ly" },
 
   { slug: "code", letter: "C", oldDomain: "code.com.ly", name: "Code", nameAr: "أدوات الكود", desc: "أدوات نص وكود للمطورين.", category: "dev", kind: "legacy", status: "soon" },
-  { slug: "coin", letter: "C", oldDomain: "coin.com.ly", name: "Coin", nameAr: "الذهب والعملات", desc: "متابعة أسعار الذهب والفضة والعملات.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "coin", letter: "C", oldDomain: "coin.com.ly", name: "Coin", nameAr: "الذهب والعملات", desc: "متابعة أسعار الذهب والفضة والعملات.", category: "business", kind: "legacy", status: "live", note: "كان سابقاً: coin.com.ly" },
   { slug: "compass", letter: "C", oldDomain: "compass.org.ly", name: "Compass", nameAr: "بوصلة القبلة", desc: "تحديد اتجاه القبلة بدقة حسب موقعك.", category: "islamic", kind: "legacy", status: "soon" },
   { slug: "com", letter: "C", oldDomain: "com.net.ly", name: "Solutions Code", nameAr: "مساحة حلول", desc: "مساحة عمل ذكية لتوليد وبناء الأكواد.", category: "dev", kind: "legacy", status: "soon" },
   { slug: "ck", letter: "C", oldDomain: "ck.to.com.ly", name: "CKeyboard", nameAr: "لوحة CKeyboard", desc: "لوحة مفاتيح ذكية تدعم الإدخال الصوتي.", category: "tools", kind: "external", status: "live", href: "https://ck.to.com.ly" },

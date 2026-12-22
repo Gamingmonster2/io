@@ -8,7 +8,7 @@ export default {
 
     let targetPath = incoming.pathname;
 
-    const LEGACY_HOSTS = new Set(["a", "g", "h", "i", "n", "p", "r", "t", "v"]);
+    const LEGACY_HOSTS = new Set(["a", "g", "h", "i", "n", "p", "r", "t", "v", "coin"]);
     const sub = host.match(/^([a-z0-9-]+)\.to\.com\.ly$/)?.[1];
 
     if (sub === "f") {
