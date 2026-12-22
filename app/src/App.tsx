@@ -6,6 +6,7 @@ import {
 } from "./data/projects";
 import { SITE } from "./data/site";
 import AffiliateSection from "./components/AffiliateCard";
+import { ArticlePage, ArticlesIndex } from "./components/Articles";
 
 const FApp = lazy(() => import("./apps/f"));
 
@@ -101,6 +102,7 @@ function Nav({ theme, setTheme, page }: { theme: Theme; setTheme: (t: Theme) => 
         {link("home", "المشاريع")}
         {link("about", "عن المنصة")}
         {link("contact", "تواصل / دعم")}
+        <a href="/articles" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/5">مقالات</a>
       </div>
       <div className="flex gap-2">
         <button onClick={() => setTheme("blue")} className={`rounded-xl px-3 py-2 text-sm font-bold ${theme === "blue" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`} aria-label="الوضع الأزرق"><Sun className="h-4 w-4" /></button>
@@ -452,6 +454,10 @@ export default function App() {
   const requested = params.get("app");
   const preview = params.get("preview");
   const page = pageFromUrl();
+  const pathname = window.location.pathname.replace(/\/+$/, "");
+  const articleMatch = pathname.match(/^\/articles\/([a-z0-9-]+)$/);
+  const articleSlug = articleMatch ? articleMatch[1] : null;
+  const articlesIndex = pathname === "/articles";
   const hostSlug = slugForHost(host);
   const hostProject = hostSlug ? PROJECTS.find((p) => p.slug === hostSlug) : undefined;
   const redirectTo =
@@ -463,8 +469,8 @@ export default function App() {
     if (redirectTo) window.location.replace(redirectTo);
     // SEO titles per page
     const titles: Record<Page, string> = { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}` };
-    if (!requested && !preview && !redirectTo) document.title = titles[page];
-  }, [redirectTo, page, requested, preview]);
+    if (!requested && !preview && !redirectTo && !articleSlug && !articlesIndex) document.title = titles[page];
+  }, [redirectTo, page, requested, preview, articleSlug, articlesIndex]);
 
   // Cloudflare Web Analytics: يعمل فقط عند وضع التوكن في src/data/site.ts
   useEffect(() => {
@@ -487,11 +493,24 @@ export default function App() {
   if (hostSlug && hostProject?.kind !== "external") return <LegacyFrame slug={hostSlug} />;
 
   const rootCls = theme === "dark" ? "bg-black text-white" : "bg-[#0f172a] text-slate-100";
+  const pageContent = articleSlug ? (
+    <ArticlePage slug={articleSlug} theme={theme} />
+  ) : articlesIndex ? (
+    <ArticlesIndex theme={theme} />
+  ) : page === "about" ? (
+    <AboutPage theme={theme} />
+  ) : page === "contact" ? (
+    <ContactPage theme={theme} />
+  ) : page === "privacy" ? (
+    <PrivacyPage theme={theme} />
+  ) : (
+    <><Home theme={theme} /><AffiliateSection theme={theme} /></>
+  );
   return (
     <main className={`min-h-screen ${rootCls}`} dir="rtl">
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <Nav theme={theme} setTheme={setTheme} page={page} />
-        {page === "about" ? <AboutPage theme={theme} /> : page === "contact" ? <ContactPage theme={theme} /> : page === "privacy" ? <PrivacyPage theme={theme} /> : <><Home theme={theme} /><AffiliateSection theme={theme} /></>}
+        {pageContent}
         <Footer />
       </div>
     </main>

@@ -4,6 +4,17 @@
   <url><loc>https://to.com.ly/?page=about</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/?page=contact</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/?page=privacy</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/e120-additive-guide</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/obd-codes-before-workshop</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/arabic-speech-to-text-tips</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/simple-expense-tracking</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/what-is-pwa</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/secure-pdf-sharing</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/password-storage-basics</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/browser-tools-no-install</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/geo-tools-guide</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://to.com.ly/articles/drone-combat-3d</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://to.com.ly/?app=f</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/legacy/p/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/legacy/g/</loc><changefreq>weekly</changefreq></url>

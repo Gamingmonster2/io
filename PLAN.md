@@ -52,3 +52,4 @@
 | 2026-12-17 | v.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker | شُطب cookienotice + cloudflareinsights؛ نُقلت كل ملفات سطح المكتب `.txt` إلى `raw-desktop/` |
 | 2026-12-17 | المرحلة 1 | SEO: robots.txt + sitemap.xml + meta/OG/canonical + صفحتا «عن المنصة» و«تواصل/دعم» + تنقّل وتذييل مشترك | نُشر على io-to (3084da06) |
 | 2026-12-18 | تحسين SEO+PWA للصفحات المنقولة (a g h i n p r t v) | manifest وأيقونات 192/512 وsw.js وcanonical وOG لكل صفحة + إصلاح توجيه Worker لكل المسارات + إصلاح تسجيل SW المعطوب | فُحصت في Chrome عبر chrome-devtools: صفر أخطاء console |
+| 2026-12-22 | نظام المقالات | /articles و /articles/<slug> + 10 مقالات أولى لكل موقع منقول + SEO (عنوان/canonical/description) + إضافتها للـsitemap | فُحص في Chrome: صفر أخطاء، والمحتوى يظهر |
