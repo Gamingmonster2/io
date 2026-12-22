@@ -56,3 +56,4 @@
 | 2026-12-22 | coin.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة gold-price-basics | شُطب cookienotice + beacon + challenge-platform؛ فُحص في Chrome |
 | 2026-12-22 | word.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة dictionary-lookup-tips | شُطب cookienotice + beacon؛ فُحص في Chrome |
 | 2026-12-22 | inbox.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة inbox-zero-basics | شُطب cookienotice + beacon؛ فُحص في Chrome |
+| 2026-12-22 | whisper.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة speaking-fluency-tips | شُطب cookienotice + beacon؛ فُحص في Chrome |
