@@ -1,3 +1,5 @@
+import { EXTRA_ARTICLES } from "./articles-extra";
+
 export interface Article {
   slug: string;
   project: string; // slug المشروع في projects.ts
@@ -5,10 +7,12 @@ export interface Article {
   desc: string;
   date: string; // YYYY-MM-DD
   minutes: number;
+  lang?: "ar" | "en"; // افتراضي: عربي
+  image?: string; // مسار صورة الغلاف
   body: string; // نص مبسط: فقرات، "## عنوان"، "- عنصر قائمة"، **عريض**، [رابط](url)
 }
 
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   {
     slug: "e120-additive-guide",
     project: "f",
@@ -277,6 +281,8 @@ export const ARTICLES: Article[] = [
 [همس](https://whisper.to.com.ly/) أداة تساعدك على تمرين الطلاقة والكلام.`,
   },
 ];
+
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...EXTRA_ARTICLES];
 
 export function articleBySlug(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);

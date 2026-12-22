@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="abstract dashboard gauge and diagnostic cable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070d1a"/>
+      <stop offset="1" stop-color="#0d1b33"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.6" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#f472b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g transform="translate(470 400)">
+    <path d="M -230 0 A 230 230 0 0 1 230 0" fill="none" stroke="#16233d" stroke-width="34" stroke-linecap="round"/>
+    <path d="M -230 0 A 230 230 0 0 1 100 -207" fill="none" stroke="url(#arc)" stroke-width="34" stroke-linecap="round"/>
+    <g stroke="#334866" stroke-width="6" stroke-linecap="round">
+      <line x1="-178" y1="-146" x2="-160" y2="-131"/>
+      <line x1="-104" y1="-189" x2="-94" y2="-170"/>
+      <line x1="0" y1="-207" x2="0" y2="-187"/>
+      <line x1="104" y1="-189" x2="94" y2="-170"/>
+      <line x1="178" y1="-146" x2="160" y2="-131"/>
+    </g>
+    <line x1="0" y1="0" x2="-90" y2="-150" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="22" fill="#e2e8f0"/>
+    <circle cx="0" cy="0" r="10" fill="#f87171"/>
+  </g>
+  <g transform="translate(880 420)">
+    <rect x="0" y="0" width="180" height="110" rx="20" fill="#111d33" stroke="#2b3f63" stroke-width="3"/>
+    <rect x="24" y="26" width="132" height="58" rx="10" fill="#0a1222" stroke="#35507d" stroke-width="2"/>
+    <circle cx="46" cy="55" r="5" fill="#38bdf8"/>
+    <circle cx="66" cy="55" r="5" fill="#38bdf8" opacity="0.7"/>
+    <circle cx="86" cy="55" r="5" fill="#38bdf8" opacity="0.4"/>
+    <path d="M 180 55 C 230 55 230 130 280 130" fill="none" stroke="#35507d" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g fill="#38bdf8" opacity="0.35">
+    <circle cx="180" cy="160" r="5"/>
+    <circle cx="1030" cy="180" r="6"/>
+    <circle cx="200" cy="540" r="4"/>
+  </g>
+</svg>

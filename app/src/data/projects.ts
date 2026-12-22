@@ -15,16 +15,16 @@ export interface Project {
   note?: string;
 }
 
-export const CATEGORIES: { id: Category; name: string; hint: string }[] = [
-  { id: "islamic", name: "إسلامي", hint: "قرآن، حديث، فتاوى" },
-  { id: "ai", name: "ذكاء اصطناعي", hint: "وكلاء وأدوات ذكية" },
-  { id: "tools", name: "أدوات", hint: "خدمات يومية سريعة" },
-  { id: "maps", name: "خرائط وملاحة", hint: "جغرافيا وطقس وطيران" },
-  { id: "design", name: "تصميم وهوية", hint: "شعارات وقوالب" },
-  { id: "dev", name: "تطوير", hint: "برمجة وبناء مواقع" },
-  { id: "games", name: "تجارب وألعاب", hint: "مختبرات وتجارب" },
-  { id: "business", name: "أعمال ونطاقات", hint: "خدمات وأصول رقمية" },
-  { id: "archive", name: "أرشيف", hint: "مشاريع محفوظة" },
+export const CATEGORIES: { id: Category; name: string; hint: string; nameEn: string; hintEn: string }[] = [
+  { id: "islamic", name: "إسلامي", hint: "قرآن، حديث، فتاوى", nameEn: "Islamic", hintEn: "Quran, hadith, fatwas" },
+  { id: "ai", name: "ذكاء اصطناعي", hint: "وكلاء وأدوات ذكية", nameEn: "AI", hintEn: "Agents and smart tools" },
+  { id: "tools", name: "أدوات", hint: "خدمات يومية سريعة", nameEn: "Tools", hintEn: "Quick everyday services" },
+  { id: "maps", name: "خرائط وملاحة", hint: "جغرافيا وطقس وطيران", nameEn: "Maps", hintEn: "Geography, weather, aviation" },
+  { id: "design", name: "تصميم وهوية", hint: "شعارات وقوالب", nameEn: "Design", hintEn: "Logos and templates" },
+  { id: "dev", name: "تطوير", hint: "برمجة وبناء مواقع", nameEn: "Development", hintEn: "Code and site building" },
+  { id: "games", name: "تجارب وألعاب", hint: "مختبرات وتجارب", nameEn: "Games", hintEn: "Labs and experiments" },
+  { id: "business", name: "أعمال ونطاقات", hint: "خدمات وأصول رقمية", nameEn: "Business", hintEn: "Services and digital assets" },
+  { id: "archive", name: "أرشيف", hint: "مشاريع محفوظة", nameEn: "Archive", hintEn: "Preserved projects" },
 ];
 
 export const PROJECTS: Project[] = [
@@ -107,6 +107,63 @@ export const PROJECTS: Project[] = [
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export const AR_LETTERS = ["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","هـ","و","ي"];
 
+// English one-line descriptions (used when the hub language is English).
+export const DESC_EN: Record<string, string> = {
+  a: "A fast collection of everyday web tools in one place.",
+  ai: "A smart knowledge index that gathers useful topics.",
+  at: "NeuroStrike — an interactive boxing training game.",
+  agent: "AI agent for data analysis and task execution.",
+  b: "Create social posts and images quickly.",
+  browser: "AI-assisted browsing and search workspace.",
+  bukhari: "Browse hadith from Sahih al-Bukhari.",
+  brand: "Visual identity testing and preview.",
+  ck: "A smart keyboard with voice input support.",
+  code: "Text and code utilities for developers.",
+  coin: "Track gold, silver and currency prices.",
+  compass: "Accurate qibla direction from your location.",
+  com: "A smart workspace for generating and building code.",
+  dict: "Fast dictionary and translation with examples.",
+  do: "A lightweight Arabic notes app in your browser.",
+  easy: "Arabic calligraphy and cover design studio.",
+  explorer: "Search and explore Blogger blogs.",
+  f: "Scan a barcode or E-number to see additives and alerts.",
+  fatwa: "Searchable archive of fatwas.",
+  g: "Geographic tools and place points.",
+  gaza: "A digital memory and documentation page.",
+  glob: "Architecture and design services.",
+  h: "Convert Arabic speech to text easily.",
+  hold: "Domain names browsing and management.",
+  huge: "A domain name kept in the portfolio.",
+  i: "Simple daily expense tracking.",
+  inbox: "Consulting, digital assets and software.",
+  j: "Generate icons and favicons for websites.",
+  k: "A light knowledge encyclopedia.",
+  l: "Digital services and web design.",
+  labs: "Experiments and small projects.",
+  logo: "Create quick high-quality logos.",
+  mean: "A simple interactive calculator.",
+  n: "Turn your website into a PWA.",
+  order: "Real-estate listings and order portal.",
+  p: "Car trouble codes explained in a simple way.",
+  r: "A drone combat game.",
+  rain: "Rain and weather tracking.",
+  race: "Naboo Hydro-GP space racing experience.",
+  s: "QR scanning and text extraction from images.",
+  sky: "Flight tracking radar on a map.",
+  t: "View, process and share PDFs and images securely.",
+  tank: "A steel tank manufacturing company.",
+  templates: "Ready-made Blogger themes.",
+  tools: "Web tools for developers and productivity.",
+  u: "3D model generator for commercial use.",
+  unit: "A domain name kept in the portfolio.",
+  v: "Keep passwords and secrets locally.",
+  vs: "An advanced PDF viewer.",
+  way: "Parametric building design generator.",
+  well: "A domain name kept in the portfolio.",
+  whisper: "Speaking fluency practice.",
+  word: "Fast dictionary and word meanings.",
+};
+
 export function projectsByLetter(letter: string) { return PROJECTS.filter((p) => p.letter === letter); }
 export function projectsByCategory(cat: Category) { return PROJECTS.filter((p) => p.category === cat); }
 
@@ -121,8 +178,8 @@ export function searchProjects(q: string) {
   const s = q.trim().toLowerCase();
   if (!s) return [];
   return PROJECTS.filter((p) => {
-    const cat = CATEGORIES.find((c) => c.id === p.category)?.name ?? "";
-    return [p.slug, p.letter, p.oldDomain, p.name, p.nameAr, p.desc, cat, p.note ?? "", p.category]
+    const cat = CATEGORIES.find((c) => c.id === p.category);
+    return [p.slug, p.letter, p.oldDomain, p.name, p.nameAr, p.desc, DESC_EN[p.slug] ?? "", cat?.name ?? "", cat?.nameEn ?? "", p.note ?? "", p.category]
       .join(" ")
       .toLowerCase()
       .includes(s);

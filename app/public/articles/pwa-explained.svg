@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="abstract phone with app tiles and cloud">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1026"/>
+      <stop offset="1" stop-color="#2a1a5e"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c7d2fe"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g transform="translate(350 100)">
+    <rect x="0" y="0" width="240" height="480" rx="40" fill="#0a0f1f" stroke="#3b4a7a" stroke-width="4"/>
+    <rect x="20" y="40" width="200" height="390" rx="20" fill="#111a33"/>
+    <g fill="url(#tile)">
+      <rect x="48" y="80" width="52" height="52" rx="14"/>
+      <rect x="118" y="80" width="52" height="52" rx="14" opacity="0.85"/>
+      <rect x="48" y="150" width="52" height="52" rx="14" opacity="0.7"/>
+      <rect x="118" y="150" width="52" height="52" rx="14" opacity="0.55"/>
+      <rect x="48" y="220" width="52" height="52" rx="14" opacity="0.4"/>
+    </g>
+    <rect x="90" y="458" width="60" height="8" rx="4" fill="#334155"/>
+  </g>
+  <g transform="translate(700 250)">
+    <path d="M 40 130 a 60 60 0 0 1 0 -120 a 80 80 0 0 1 150 -20 a 55 55 0 0 1 20 140 z" fill="url(#cloud)" opacity="0.95"/>
+    <path d="M 40 130 a 60 60 0 0 1 0 -120 a 80 80 0 0 1 150 -20 a 55 55 0 0 1 20 140 z" fill="none" stroke="#e0e7ff" stroke-width="3" opacity="0.6"/>
+    <g stroke="#67e8f9" stroke-width="4" stroke-dasharray="10 10" opacity="0.7">
+      <line x1="-40" y1="70" x2="-170" y2="180"/>
+      <line x1="-40" y1="30" x2="-170" y2="-40"/>
+    </g>
+    <circle cx="-210" cy="200" r="12" fill="#818cf8"/>
+    <circle cx="-210" cy="-70" r="12" fill="#22d3ee"/>
+  </g>
+  <g fill="#4f46e5" opacity="0.4">
+    <circle cx="180" cy="150" r="5"/>
+    <circle cx="1040" cy="560" r="6"/>
+    <circle cx="950" cy="140" r="4"/>
+  </g>
+</svg>

@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Search, ExternalLink, ArrowUpRight, Moon, Sun, LayoutGrid, Languages, FolderKanban, Mail, MessageCircle, Instagram, Send, ShieldCheck, Wrench } from "lucide-react";
 import {
-  PROJECTS, CATEGORIES, LETTERS, AR_LETTERS,
+  PROJECTS, CATEGORIES, LETTERS, AR_LETTERS, DESC_EN,
   projectHref, projectsByCategory, projectsByLetter, searchProjects, type Project, type Category
 } from "./data/projects";
 import { SITE } from "./data/site";
+import { isEn, t, switchLang } from "./data/i18n";
 import AffiliateSection from "./components/AffiliateCard";
 import { ArticlePage, ArticlesIndex } from "./components/Articles";
 
@@ -21,10 +22,10 @@ function pageFromUrl(): Page {
 }
 
 function statusLabel(p: Project) {
-  if (p.kind === "external") return "رابط";
-  if (p.status === "live" && p.kind === "legacy") return "منقول";
-  if (p.status === "live") return "متاح";
-  return "قريباً";
+  if (p.kind === "external") return t("رابط", "Link");
+  if (p.status === "live" && p.kind === "legacy") return t("منقول", "Migrated");
+  if (p.status === "live") return t("متاح", "Live");
+  return t("قريباً", "Soon");
 }
 
 function Preview({ p }: { p: Project }) {
@@ -67,7 +68,7 @@ function ProjectCard({ project }: { project: Project }) {
             <h3 className="text-lg font-black text-white">{project.nameAr}</h3>
             <span className="text-sm text-slate-400">{project.name}</span>
           </div>
-          <p className="mt-2 text-sm leading-7 text-slate-300">{project.desc}</p>
+          <p className="mt-2 text-sm leading-7 text-slate-300">{isEn ? (DESC_EN[project.slug] ?? project.desc) : project.desc}</p>
           <p className="mt-2 font-mono text-[11px] text-slate-500" dir="ltr">
             {external ? project.oldDomain : `${project.oldDomain} → ${project.slug}.to.com.ly`}
           </p>
@@ -81,7 +82,7 @@ function ProjectCard({ project }: { project: Project }) {
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${project.status === "live" ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30" : "bg-white/5 text-slate-400 ring-1 ring-white/10"}`}>
           {badge}
         </span>
-        <span className="text-xs text-slate-500">{CATEGORIES.find((c) => c.id === project.category)?.name}</span>
+        <span className="text-xs text-slate-500">{(() => { const c = CATEGORIES.find((x) => x.id === project.category); return isEn ? c?.nameEn : c?.name; })()}</span>
       </div>
     </>
   );
@@ -99,12 +100,13 @@ function Nav({ theme, setTheme, page }: { theme: Theme; setTheme: (t: Theme) => 
     <nav className="mb-8 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <a href="/" className="ml-2 text-lg font-black tracking-wide text-white">TO<span className="text-blue-400">.COM.LY</span></a>
-        {link("home", "المشاريع")}
-        {link("about", "عن المنصة")}
-        {link("contact", "تواصل / دعم")}
-        <a href="/articles" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/5">مقالات</a>
+        {link("home", t("المشاريع", "Projects"))}
+        {link("about", t("عن المنصة", "About"))}
+        {link("contact", t("تواصل / دعم", "Contact / Support"))}
+        <a href="/articles" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/5">{t("مقالات", "Articles")}</a>
       </div>
       <div className="flex gap-2">
+        <button onClick={() => switchLang(isEn ? "ar" : "en")} className="rounded-xl bg-white/5 px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/10" aria-label="تبديل اللغة">{isEn ? "عربي" : "EN"}</button>
         <button onClick={() => setTheme("blue")} className={`rounded-xl px-3 py-2 text-sm font-bold ${theme === "blue" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`} aria-label="الوضع الأزرق"><Sun className="h-4 w-4" /></button>
         <button onClick={() => setTheme("dark")} className={`rounded-xl px-3 py-2 text-sm font-bold ${theme === "dark" ? "bg-white text-black" : "bg-white/5 text-slate-300"}`} aria-label="الوضع الداكن"><Moon className="h-4 w-4" /></button>
       </div>
@@ -272,13 +274,16 @@ function Home({ theme }: { theme: Theme }) {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className={`mb-3 text-xs font-bold tracking-[0.35em] ${muted}`}>TO.COM.LY PLATFORM</p>
-            <h1 className="text-5xl font-black tracking-tight text-white md:text-7xl">منصة TO</h1>
+            <h1 className="text-5xl font-black tracking-tight text-white md:text-7xl">{t("منصة TO", "TO Platform")}</h1>
             <p className="mt-4 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-              منصة تجمع مشاريعك وأدواتك في مكان واحد. ابحث بالاسم، النطاق، الحرف، أو التصنيف — وافتح المشروع مباشرة.
+              {t(
+                "منصة تجمع مشاريعك وأدواتك في مكان واحد. ابحث بالاسم، النطاق، الحرف، أو التصنيف — وافتح المشروع مباشرة.",
+                "Your projects and tools in one place. Search by name, domain, letter or category, then open the project directly.",
+              )}
             </p>
             <div className="mt-5 flex flex-wrap gap-3 text-sm">
-              <span className="rounded-full bg-blue-500/15 px-4 py-2 font-bold text-blue-200 ring-1 ring-blue-400/20">{liveCount} مباشر</span>
-              <span className="rounded-full bg-white/5 px-4 py-2 font-bold text-slate-300 ring-1 ring-white/10">{PROJECTS.length} مشروع</span>
+              <span className="rounded-full bg-blue-500/15 px-4 py-2 font-bold text-blue-200 ring-1 ring-blue-400/20">{liveCount} {t("مباشر", "live")}</span>
+              <span className="rounded-full bg-white/5 px-4 py-2 font-bold text-slate-300 ring-1 ring-white/10">{PROJECTS.length} {t("مشروع", "projects")}</span>
             </div>
           </div>
         </div>
@@ -289,13 +294,13 @@ function Home({ theme }: { theme: Theme }) {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="ابحث: اسم المشروع، النطاق، الحرف، أو التصنيف..."
+              placeholder={t("ابحث: اسم المشروع، النطاق، الحرف، أو التصنيف...", "Search: project, domain, letter or category...")}
               className={`h-14 w-full rounded-2xl border pr-12 pl-4 text-base text-white outline-none placeholder:text-slate-500 focus:border-blue-400 ${panel}`}
             />
           </label>
           <div className="flex flex-wrap gap-2">
-            <button onClick={() => setView("categories")} className={`rounded-2xl px-4 py-3 text-sm font-bold ${view === "categories" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}><FolderKanban className="ml-1 inline h-4 w-4" />تصنيفات</button>
-            <button onClick={() => setView("ar")} className={`rounded-2xl px-4 py-3 text-sm font-bold ${view === "ar" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}><Languages className="ml-1 inline h-4 w-4" />أ-ي</button>
+            <button onClick={() => setView("categories")} className={`rounded-2xl px-4 py-3 text-sm font-bold ${view === "categories" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}><FolderKanban className="ml-1 inline h-4 w-4" />{t("تصنيفات", "Categories")}</button>
+            <button onClick={() => setView("ar")} className={`rounded-2xl px-4 py-3 text-sm font-bold ${view === "ar" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}><Languages className="ml-1 inline h-4 w-4" />{t("أ-ي", "AR")}</button>
             <button onClick={() => setView("en")} className={`rounded-2xl px-4 py-3 text-sm font-bold ${view === "en" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}><LayoutGrid className="ml-1 inline h-4 w-4" />A-Z</button>
           </div>
         </div>
@@ -304,21 +309,21 @@ function Home({ theme }: { theme: Theme }) {
       {q.trim() ? (
         <section>
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-2xl font-black text-white">نتائج البحث</h2>
-            <span className={muted}>{results.length} نتيجة</span>
+            <h2 className="text-2xl font-black text-white">{t("نتائج البحث", "Search results")}</h2>
+            <span className={muted}>{results.length} {t("نتيجة", "results")}</span>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {results.map((p) => <ProjectCard key={p.slug} project={p} />)}
           </div>
-          {!results.length && <div className={`rounded-2xl border p-8 text-center text-lg ${panel} ${muted}`}>لا توجد نتيجة مطابقة.</div>}
+          {!results.length && <div className={`rounded-2xl border p-8 text-center text-lg ${panel} ${muted}`}>{t("لا توجد نتيجة مطابقة.", "No matching results.")}</div>}
         </section>
       ) : view === "categories" ? (
         <>
           <div className="mb-8 flex flex-wrap gap-2">
-            <button onClick={() => setCat("all")} className={`rounded-full px-4 py-2 text-sm font-bold ${cat === "all" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}>الكل</button>
+            <button onClick={() => setCat("all")} className={`rounded-full px-4 py-2 text-sm font-bold ${cat === "all" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}>{t("الكل", "All")}</button>
             {CATEGORIES.map((c) => (
               <button key={c.id} onClick={() => setCat(c.id)} className={`rounded-full px-4 py-2 text-sm font-bold ${cat === c.id ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`}>
-                {c.name} <span className="opacity-60">{projectsByCategory(c.id).length}</span>
+                {isEn ? c.nameEn : c.name} <span className="opacity-60">{projectsByCategory(c.id).length}</span>
               </button>
             ))}
           </div>
@@ -330,10 +335,10 @@ function Home({ theme }: { theme: Theme }) {
                 <section key={c.id} id={`cat-${c.id}`}>
                   <div className="mb-5 flex items-end justify-between border-r-4 border-blue-500 pr-4">
                     <div>
-                      <h2 className="text-3xl font-black text-white">{c.name}</h2>
-                      <p className={`mt-1 text-sm ${muted}`}>{c.hint}</p>
+                      <h2 className="text-3xl font-black text-white">{isEn ? c.nameEn : c.name}</h2>
+                      <p className={`mt-1 text-sm ${muted}`}>{isEn ? c.hintEn : c.hint}</p>
                     </div>
-                    <span className={`text-sm ${muted}`}>{items.length} مشروع</span>
+                    <span className={`text-sm ${muted}`}>{items.length} {t("مشروع", "projects")}</span>
                   </div>
                   <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {items.map((p) => <ProjectCard key={p.slug} project={p} />)}
@@ -350,7 +355,7 @@ function Home({ theme }: { theme: Theme }) {
               <a key={l} href={`#ar-${l}`} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-sm font-bold text-slate-200 hover:bg-blue-600">{l}</a>
             ))}
           </div>
-          <p className={`text-sm ${muted}`}>ترتيب أبجدي عربي حسب التصنيف. للمشاريع ذات الأسماء اللاتينية استخدم تبويب A-Z.</p>
+          <p className={`text-sm ${muted}`}>{t("ترتيب أبجدي عربي حسب التصنيف. للمشاريع ذات الأسماء اللاتينية استخدم تبويب A-Z.", "Arabic alphabetical order by category. For Latin names use the A-Z tab.")}</p>
           {CATEGORIES.map((c) => {
             const items = projectsByCategory(c.id);
             return (
@@ -376,7 +381,7 @@ function Home({ theme }: { theme: Theme }) {
                 <section key={letter} id={`letter-${letter.toLowerCase()}`} className={`rounded-3xl border p-5 ${items.length ? "border-white/10 bg-white/[0.03]" : "border-dashed border-white/5 bg-transparent"}`}>
                   <div className="mb-4 flex items-center gap-3">
                     <div className={`flex h-12 w-12 items-center justify-center rounded-2xl text-2xl font-black ${items.length ? "bg-blue-600 text-white" : "bg-white/5 text-slate-600"}`}>{letter}</div>
-                    <div><div className="font-bold text-white">حرف {letter}</div><div className={`text-xs ${muted}`}>{items.length || 0} مشروع</div></div>
+                    <div><div className="font-bold text-white">{t(`حرف ${letter}`, `Letter ${letter}`)}</div><div className={`text-xs ${muted}`}>{items.length || 0} {t("مشروع", "projects")}</div></div>
                   </div>
                   <div className="space-y-3">
                     {items.map((p) => (
@@ -389,7 +394,7 @@ function Home({ theme }: { theme: Theme }) {
                         <p className="mt-1 text-sm text-slate-400">{p.desc}</p>
                       </a>
                     ))}
-                    {!items.length && <div className={`text-sm ${muted}`}>لا توجد مشاريع.</div>}
+                    {!items.length && <div className={`text-sm ${muted}`}>{t("لا توجد مشاريع.", "No projects.")}</div>}
                   </div>
                 </section>
               );
@@ -407,14 +412,14 @@ function Footer() {
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
         <div className="text-center md:text-right">
           <p className="font-bold tracking-wide text-slate-400">TO.COM.LY © 2026</p>
-          <p className="mt-1">منصة مشاريع عربية — أدوات، معرفة، ومشاريع مفتوحة الوصول.</p>
+          <p className="mt-1">{t("منصة مشاريع عربية — أدوات، معرفة، ومشاريع مفتوحة الوصول.", "An Arabic projects platform — tools, knowledge, and openly accessible projects.")}</p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <a href="/?page=about" className="hover:text-white">عن المنصة</a>
-          <a href="/?page=contact" className="hover:text-white">تواصل / دعم</a>
-          <a href="/?page=privacy" className="hover:text-white">الخصوصية</a>
-          <a href={SITE.telegram} target="_blank" rel="noreferrer" className="hover:text-white">تيليجرام</a>
-          <a href={SITE.instagram} target="_blank" rel="noreferrer" className="hover:text-white">إنستقرام</a>
+          <a href="/?page=about" className="hover:text-white">{t("عن المنصة", "About")}</a>
+          <a href="/?page=contact" className="hover:text-white">{t("تواصل / دعم", "Contact / Support")}</a>
+          <a href="/?page=privacy" className="hover:text-white">{t("الخصوصية", "Privacy")}</a>
+          <a href={SITE.telegram} target="_blank" rel="noreferrer" className="hover:text-white">{t("تيليجرام", "Telegram")}</a>
+          <a href={SITE.instagram} target="_blank" rel="noreferrer" className="hover:text-white">{t("إنستقرام", "Instagram")}</a>
           <a href="/sitemap.xml" className="hover:text-white" dir="ltr">Sitemap</a>
         </div>
       </div>
@@ -468,7 +473,9 @@ export default function App() {
   useEffect(() => {
     if (redirectTo) window.location.replace(redirectTo);
     // SEO titles per page
-    const titles: Record<Page, string> = { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}` };
+    const titles: Record<Page, string> = isEn
+      ? { home: `${SITE.domain} — Arabic projects and tools`, about: `About — ${SITE.domain}`, contact: `Contact & Support — ${SITE.domain}`, privacy: `Privacy Policy — ${SITE.domain}` }
+      : { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}` };
     if (!requested && !preview && !redirectTo && !articleSlug && !articlesIndex) document.title = titles[page];
   }, [redirectTo, page, requested, preview, articleSlug, articlesIndex]);
 
@@ -481,6 +488,11 @@ export default function App() {
     s.setAttribute("data-cf-beacon", JSON.stringify({ token: SITE.cfAnalyticsToken }));
     document.head.appendChild(s);
   }, [requested, preview, redirectTo]);
+
+  useEffect(() => {
+    document.documentElement.lang = isEn ? "en" : "ar";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+  }, []);
 
   const [theme, setTheme] = useState<Theme>("blue");
   const app = requested || (hostSlug === "f" ? "f" : null);
@@ -507,9 +519,14 @@ export default function App() {
     <><Home theme={theme} /><AffiliateSection theme={theme} /></>
   );
   return (
-    <main className={`min-h-screen ${rootCls}`} dir="rtl">
+    <main className={`min-h-screen ${rootCls}`} dir={isEn ? "ltr" : "rtl"}>
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <Nav theme={theme} setTheme={setTheme} page={page} />
+        {isEn && !articleSlug && !articlesIndex && page !== "home" && (
+          <div className="mb-6 rounded-2xl border border-amber-400/20 bg-amber-500/10 px-5 py-4 text-sm font-bold text-amber-200">
+            This page is available in Arabic for now.
+          </div>
+        )}
         {pageContent}
         <Footer />
       </div>

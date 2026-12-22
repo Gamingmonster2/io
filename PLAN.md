@@ -57,3 +57,4 @@
 | 2026-12-22 | word.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة dictionary-lookup-tips | شُطب cookienotice + beacon؛ فُحص في Chrome |
 | 2026-12-22 | inbox.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة inbox-zero-basics | شُطب cookienotice + beacon؛ فُحص في Chrome |
 | 2026-12-22 | whisper.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة speaking-fluency-tips | شُطب cookienotice + beacon؛ فُحص في Chrome |
+| 2026-12-22 | ثنائي اللغة + 5 مقالات | تبديل عربي/EN للـhub والمقالات + 2 مقالات عربية و3 إنجليزية (700+ كلمة) + صور SVG تجريدية (بديل مؤقت؛ توليد الصور بالذكاء الاصطناعي متوقف لعدم وجود رصيد) + غلاف زجاجي MagicCard على صور المقالات | build ناجح؛ فُحص في Chrome بالوضعين: صفر أخطاء |

@@ -1,8 +1,10 @@
 import { useEffect, type ReactNode } from "react";
-import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
-import { ARTICLES, articleBySlug } from "../data/articles";
+import { ArrowRight, BookOpen, Calendar, Clock, Image as ImageIcon } from "lucide-react";
+import { ARTICLES, articleBySlug, type Article } from "../data/articles";
 import { PROJECTS, projectHref } from "../data/projects";
 import { SITE } from "../data/site";
+import { isEn, t } from "../data/i18n";
+import { MagicCard } from "./magicui/magic-card";
 import AffiliateSection from "./AffiliateCard";
 
 type Theme = "blue" | "dark";
@@ -76,29 +78,64 @@ function panelFor(theme: Theme) {
   return theme === "dark" ? "bg-white/[0.04] border-white/10" : "bg-slate-800/60 border-slate-700/60";
 }
 
+function articleLang(a: Article) {
+  return a.lang ?? "ar";
+}
+
+function readingTime(a: Article) {
+  return a.lang === "en" ? `${a.minutes} min read` : `${a.minutes} دقائق قراءة`;
+}
+
 function ProjectChip({ slug }: { slug: string }) {
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return null;
   return (
     <a href={projectHref(p)} className="inline-flex items-center gap-2 rounded-full bg-blue-500/15 px-4 py-1.5 text-xs font-bold text-blue-200 ring-1 ring-blue-400/20 hover:bg-blue-500/25">
-      {p.nameAr} <span className="font-mono opacity-60" dir="ltr">{p.slug}.to.com.ly</span>
+      {isEn ? p.name : p.nameAr} <span className="font-mono opacity-60" dir="ltr">{p.slug}.to.com.ly</span>
     </a>
   );
 }
 
+function ArticleCover({ article }: { article: Article }) {
+  if (!article.image) return null;
+  return (
+    <MagicCard
+      className="mt-6 rounded-3xl"
+      gradientFrom="#60a5fa"
+      gradientTo="#a78bfa"
+      gradientColor="#1d4ed8"
+      gradientOpacity={0.2}
+    >
+      <div className="relative overflow-hidden rounded-3xl">
+        <img src={article.image} alt={article.title} loading="lazy" className="h-52 w-full object-cover md:h-72" />
+        <div className="absolute inset-x-0 bottom-0 border-t border-white/20 bg-white/10 px-4 py-3 backdrop-blur-xl">
+          <div className="flex items-center gap-2 text-xs font-bold text-white/90">
+            <ImageIcon className="h-4 w-4" />
+            <span className="line-clamp-1">{article.title}</span>
+          </div>
+        </div>
+      </div>
+    </MagicCard>
+  );
+}
+
 export function ArticlesIndex({ theme }: { theme: Theme }) {
-  useMeta(`المقالات — ${SITE.domain}`, "مقالات عربية تشرح الأدوات والمشاريع: فحص الغذاء، أعطال السيارات، ملفات PDF، الخصوصية، والتطبيقات.", `https://${SITE.domain}/articles`);
+  useMeta(
+    t(`المقالات — ${SITE.domain}`, `Articles — ${SITE.domain}`),
+    t("مقالات عربية تشرح الأدوات والمشاريع: فحص الغذاء، أعطال السيارات، ملفات PDF، الخصوصية، والتطبيقات.", "Articles about the tools and projects: food checks, car diagnostics, PDFs, privacy and apps."),
+    `https://${SITE.domain}/articles`,
+  );
   const sorted = [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1));
   return (
     <div>
       <header className="mb-8 rounded-[2rem] border border-white/10 bg-gradient-to-b from-blue-900/30 to-transparent p-6 md:p-10">
         <p className="mb-2 text-xs font-bold tracking-[0.35em] text-slate-400">ARTICLES</p>
-        <h1 className="text-4xl font-black text-white md:text-5xl">مقالات TO</h1>
+        <h1 className="text-4xl font-black text-white md:text-5xl">{t("مقالات TO", "TO Articles")}</h1>
         <p className="mt-3 max-w-2xl text-base leading-8 text-slate-300">
-          شروحات عربية قصيرة ومفيدة حول مشاريع المنصة وموضوعاتها: غذاء، سيارات، خصوصية، أدوات، وتقنية.
+          {t("مقالات عربية وإنجليزية قصيرة ومفيدة حول مشاريع المنصة وموضوعاتها: غذاء، سيارات، خصوصية، أدوات، وتقنية.", "Short, useful articles in Arabic and English about the projects: food, cars, privacy, tools and technology.")}
         </p>
         <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm font-bold text-slate-300 ring-1 ring-white/10">
-          <BookOpen className="h-4 w-4" /> {ARTICLES.length} مقالة
+          <BookOpen className="h-4 w-4" /> {t(`${ARTICLES.length} مقالة`, `${ARTICLES.length} articles`)}
         </div>
       </header>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -106,9 +143,10 @@ export function ArticlesIndex({ theme }: { theme: Theme }) {
           <a key={a.slug} href={`/articles/${a.slug}`} className={`group rounded-3xl border p-5 transition hover:-translate-y-1 hover:border-blue-400/40 ${panelFor(theme)}`}>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{a.date}</span>
-              <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{a.minutes} د</span>
+              <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{readingTime(a)}</span>
+              {articleLang(a) === "en" && <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 font-bold text-indigo-200 ring-1 ring-indigo-400/30">English</span>}
             </div>
-            <h2 className="mt-3 text-lg font-black leading-8 text-white group-hover:text-blue-200">{a.title}</h2>
+            <h2 className="mt-3 text-lg font-black leading-8 text-white group-hover:text-blue-200" dir={articleLang(a) === "en" ? "ltr" : "rtl"}>{a.title}</h2>
             <p className="mt-2 text-sm leading-7 text-slate-300">{a.desc}</p>
             <div className="mt-4 flex items-center justify-between">
               <ProjectChip slug={a.project} />
@@ -126,42 +164,49 @@ export function ArticlePage({ slug, theme }: { slug: string; theme: Theme }) {
   const article = articleBySlug(slug);
   const project = article ? PROJECTS.find((p) => p.slug === article.project) : undefined;
   useMeta(
-    article ? `${article.title} — ${SITE.domain}` : `مقالات — ${SITE.domain}`,
-    article?.desc ?? "مقالات TO",
+    article ? `${article.title} — ${SITE.domain}` : t(`مقالات — ${SITE.domain}`, `Articles — ${SITE.domain}`),
+    article?.desc ?? t("مقالات TO", "TO Articles"),
     article ? `https://${SITE.domain}/articles/${article.slug}` : `https://${SITE.domain}/articles`,
   );
 
   if (!article) {
     return (
       <div className={`rounded-3xl border p-10 text-center ${panelFor(theme)}`}>
-        <h1 className="text-2xl font-black text-white">المقال غير موجود</h1>
-        <a href="/articles" className="mt-4 inline-block font-bold text-blue-300 hover:underline">كل المقالات</a>
+        <h1 className="text-2xl font-black text-white">{t("المقال غير موجود", "Article not found")}</h1>
+        <a href="/articles" className="mt-4 inline-block font-bold text-blue-300 hover:underline">{t("كل المقالات", "All articles")}</a>
       </div>
     );
   }
 
+  const rtl = articleLang(article) !== "en";
+
   return (
     <article>
-      <a href="/articles" className="text-sm font-bold text-blue-300 hover:underline">→ كل المقالات</a>
+      <a href="/articles" className="text-sm font-bold text-blue-300 hover:underline">{t("→ كل المقالات", "→ All articles")}</a>
       <header className="mt-4 rounded-[2rem] border border-white/10 bg-gradient-to-b from-blue-900/25 to-transparent p-6 md:p-10">
         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
           <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{article.date}</span>
-          <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{article.minutes} دقائق قراءة</span>
+          <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{readingTime(article)}</span>
+          {articleLang(article) === "en" && <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 font-bold text-indigo-200 ring-1 ring-indigo-400/30">English</span>}
         </div>
-        <h1 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl">{article.title}</h1>
+        <h1 className="mt-3 text-3xl font-black leading-tight text-white md:text-5xl" dir={rtl ? "rtl" : "ltr"}>{article.title}</h1>
         <p className="mt-3 max-w-3xl text-base leading-8 text-slate-300">{article.desc}</p>
         <div className="mt-5"><ProjectChip slug={article.project} /></div>
       </header>
 
-      <div className={`mt-6 rounded-3xl border p-6 md:p-10 ${panelFor(theme)}`}>{renderBody(article.body)}</div>
+      <ArticleCover article={article} />
+
+      <div className={`mt-6 rounded-3xl border p-6 md:p-10 ${panelFor(theme)}`} dir={rtl ? "rtl" : "ltr"}>
+        {renderBody(article.body)}
+      </div>
 
       {project && (
         <div className={`mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border p-6 md:flex-row md:items-center ${panelFor(theme)}`}>
           <div>
-            <div className="text-lg font-black text-white">افتح {project.nameAr}</div>
-            <div className="mt-1 text-sm text-slate-400">{project.desc}</div>
+            <div className="text-lg font-black text-white">{t(`افتح ${project.nameAr}`, `Open ${project.name}`)}</div>
+            <div className="mt-1 text-sm text-slate-400">{isEn ? project.desc : project.desc}</div>
           </div>
-          <a href={projectHref(project)} className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500">زيارة المشروع</a>
+          <a href={projectHref(project)} className="rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500">{t("زيارة المشروع", "Visit project")}</a>
         </div>
       )}
 
