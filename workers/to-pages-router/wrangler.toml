@@ -59,3 +59,7 @@ zone_id = "070245461754db8bc7b088ebde92f860"
 [[routes]]
 pattern = "word.to.com.ly/*"
 zone_id = "070245461754db8bc7b088ebde92f860"
+
+[[routes]]
+pattern = "inbox.to.com.ly/*"
+zone_id = "070245461754db8bc7b088ebde92f860"

@@ -62,7 +62,7 @@ export const PROJECTS: Project[] = [
   { slug: "huge", letter: "H", oldDomain: "huge.ly", name: "Huge", nameAr: "Huge", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
   { slug: "i", letter: "I", oldDomain: "i.com.ly", name: "i", nameAr: "متتبع المصروفات", desc: "تتبع بسيط للمصاريف اليومية.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: i.com.ly" },
-  { slug: "inbox", letter: "I", oldDomain: "inbox.com.ly", name: "Inbox", nameAr: "Inbox استشارات", desc: "استشارات وأصول رقمية وبرمجيات.", category: "business", kind: "legacy", status: "soon" },
+  { slug: "inbox", letter: "I", oldDomain: "inbox.com.ly", name: "Inbox", nameAr: "Inbox استشارات", desc: "استشارات وأصول رقمية وبرمجيات.", category: "business", kind: "legacy", status: "live", note: "كان سابقاً: inbox.com.ly" },
 
   { slug: "j", letter: "J", oldDomain: "j.com.ly", name: "J", nameAr: "صانع الأيقونات", desc: "توليد أيقونات وفافكون للمواقع.", category: "design", kind: "legacy", status: "soon" },
 
