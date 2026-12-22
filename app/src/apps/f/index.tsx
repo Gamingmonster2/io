@@ -156,6 +156,16 @@ export default function FApp() {
       </main>
 
       <footer className="mx-auto mt-16 max-w-4xl px-5 text-center text-xs opacity-60">
+        <div className="mb-6 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-left" dir="rtl">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <strong className="text-sm opacity-100">📚 مقالات فاحص الغذاء</strong>
+            <a href="https://to.com.ly/articles?project=f" className="font-bold text-emerald-400 opacity-100 hover:underline">كل مقالات الموقع ←</a>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            <a href="https://to.com.ly/articles/e120-additive-guide" className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 opacity-100 hover:bg-emerald-500/20">المضاف E120: ماذا يعني هذا الرمز في طعامك؟</a>
+            <a href="https://to.com.ly/articles/food-additives-explained" dir="ltr" className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 opacity-100 hover:bg-emerald-500/20">Food Additives Explained: What E-Numbers Actually Mean</a>
+          </div>
+        </div>
         <p>{t.footer_disclaimer}</p>
         <a href="https://donatr.ee/sayfe" target="_blank" rel="noreferrer" className="mt-2 inline-block underline">
           Support Developer

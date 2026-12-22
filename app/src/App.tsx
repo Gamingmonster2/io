@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { Search, ExternalLink, ArrowUpRight, Moon, Sun, LayoutGrid, Languages, FolderKanban, Mail, MessageCircle, Instagram, Send, ShieldCheck, Wrench } from "lucide-react";
+import { Search, ExternalLink, ArrowUpRight, Moon, Sun, LayoutGrid, Languages, FolderKanban, Mail, MessageCircle, Instagram, Send, ShieldCheck, Wrench, BookOpen } from "lucide-react";
 import {
   PROJECTS, CATEGORIES, LETTERS, AR_LETTERS, DESC_EN,
   projectHref, projectsByCategory, projectsByLetter, searchProjects, type Project, type Category
@@ -14,11 +14,11 @@ const FApp = lazy(() => import("./apps/f"));
 
 type View = "categories" | "en" | "ar";
 type Theme = "blue" | "dark";
-type Page = "home" | "about" | "contact" | "privacy";
+type Page = "home" | "about" | "contact" | "privacy" | "disclaimer";
 
 function pageFromUrl(): Page {
   const p = new URLSearchParams(window.location.search).get("page");
-  if (p === "about" || p === "contact" || p === "privacy") return p;
+  if (p === "about" || p === "contact" || p === "privacy" || p === "disclaimer") return p;
   return "home";
 }
 
@@ -60,6 +60,7 @@ function ProjectCard({ project }: { project: Project }) {
   const disabled = project.status === "soon";
   const external = project.kind === "external";
   const badge = statusLabel(project);
+  const articles = ARTICLES.filter((a) => a.project === project.slug);
   const inner = (
     <>
       <Preview p={project} />
@@ -89,8 +90,25 @@ function ProjectCard({ project }: { project: Project }) {
   );
 
   const cls = "group block rounded-3xl border border-white/10 bg-white/[0.04] p-4 shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-white/[0.07]";
-  if (disabled) return <div className={cls + " opacity-75"}>{inner}</div>;
-  return <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className={cls}>{inner}</a>;
+  const card = disabled ? <div className={cls + " opacity-75"}>{inner}</div> : <a href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className={cls}>{inner}</a>;
+  if (!articles.length) return card;
+  return (
+    <div>
+      {card}
+      <div className="mt-3 flex flex-wrap gap-2">
+        <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-3 py-1 text-[11px] font-bold text-blue-300 ring-1 ring-blue-400/20">
+          <BookOpen className="h-3 w-3" /> {t("مقالات", "Articles")}
+        </span>
+        {articles.map((a) => (
+          <a key={a.slug} href={`/articles/${a.slug}`} dir={(a.lang ?? "ar") === "en" ? "ltr" : "rtl"}
+            className="max-w-full truncate rounded-full bg-white/5 px-3 py-1 text-[11px] font-bold text-slate-300 ring-1 ring-white/10 hover:bg-blue-500/20 hover:text-blue-200"
+            title={a.title}>
+            {(a.lang ?? "ar") === "en" ? "EN" : "AR"} · {a.title}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function Nav({ theme, setTheme, page }: { theme: Theme; setTheme: (t: Theme) => void; page: Page }) {
@@ -104,8 +122,7 @@ function Nav({ theme, setTheme, page }: { theme: Theme; setTheme: (t: Theme) => 
         {link("home", t("المشاريع", "Projects"))}
         {link("about", t("عن المنصة", "About"))}
         {link("contact", t("تواصل / دعم", "Contact / Support"))}
-        <a href="/articles" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/5">{t("مقالات", "Articles")}</a>
-      </div>
+        <a href="/articles" className="rounded-xl px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/5">{t("مقالات", "Articles")}</a>      </div>
       <div className="flex gap-2">
         <button onClick={() => switchLang(isEn ? "ar" : "en")} className="rounded-xl bg-white/5 px-3 py-2 text-sm font-bold text-slate-300 hover:bg-white/10" aria-label="تبديل اللغة">{isEn ? "عربي" : "EN"}</button>
         <button onClick={() => setTheme("blue")} className={`rounded-xl px-3 py-2 text-sm font-bold ${theme === "blue" ? "bg-blue-600 text-white" : "bg-white/5 text-slate-300"}`} aria-label="الوضع الأزرق"><Sun className="h-4 w-4" /></button>
@@ -250,7 +267,53 @@ function PrivacyPage({ theme }: { theme: Theme }) {
 
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="/?page=contact" className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500"><Mail className="h-4 w-4" />تواصل معنا</a>
+          <a href="/?page=disclaimer" className="inline-flex items-center gap-2 rounded-2xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 ring-1 ring-white/10 hover:bg-white/10">إخلاء مسؤولية</a>
           <a href="/" className="inline-flex items-center gap-2 rounded-2xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 ring-1 ring-white/10 hover:bg-white/10">العودة للمشاريع</a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function DisclaimerPage({ theme }: { theme: Theme }) {
+  const panel = theme === "dark" ? "bg-white/[0.04] border-white/10" : "bg-slate-800/60 border-slate-700/60";
+  const h2 = "mt-8 text-2xl font-black text-white first:mt-0";
+  const p = "mt-3 text-sm leading-8 text-slate-300";
+  return (
+    <div className="space-y-6">
+      <section className={`rounded-3xl border p-8 ${panel}`}>
+        <p className="text-xs font-bold tracking-[0.3em] text-blue-300">DISCLAIMER</p>
+        <h1 className="mt-3 text-4xl font-black text-white">إخلاء مسؤولية</h1>
+        <p className="mt-2 text-sm text-slate-400">آخر تحديث: 22 ديسمبر 2026</p>
+
+        <h2 className={h2}>عام</h2>
+        <p className={p}>
+          محتوى منصة TO.COM.LY (المقالات والشروحات والأدوات) يُقدَّم لأغراض المعرفة والتعليم فقط، ولا يُعدّ استشارة طبية أو فنية أو مالية أو قانونية. يبقى استخدامك للمحتوى والأدوات على مسؤوليتك، ويجب التحقق من أي معلومة حرجة من مصدر مختص قبل اتخاذ قرار.
+        </p>
+
+        <h2 className={h2}>دقة المحتوى</h2>
+        <p className={p}>
+          نبذل جهدها لتوثيق المعلومة وتحديثها، لكننا لا نضمن خلوّ المحتوى من الأخطاء أو أنه محدَّث في كل لحظة. بعض المشاريع منقولة من نطاقاتها القديمة كما هي (نسخ محفوظة)، وقد لا تعكس آخر التغييرات في الأنظمة الخارجية (مثل أكواد الأعطال أو اللوائح الغذائية).
+        </p>
+
+        <h2 className={h2}>الروابط الخارجية وبرامج العمولة</h2>
+        <p className={p}>
+          قد تتضمن المنصة روابط لمواقع خارجية وروابط عمولة (Affiliate). الروابط الخارجية لا تُدار منّا وتخضع لسياسات أصحابها، وأي تعامل أو شراء يتم بينك وبينهم مباشرة. روابط العمولة قد تُ Earn عمولة لنا دون أي تكلفة إضافية عليك، ولا تؤثر على تقييمنا الموضوعي لأي أداة أو خدمة.
+        </p>
+
+        <h2 className={h2}>الإعلانات</h2>
+        <p className={p}>
+          عند تفعيل شبكات إعلانية (مثل Google AdSense) لاحقاً، الإعلانات المعروضة محتوى خارجي لا يعبّر عن رأي المنصة، ومسؤولية التعامل معها موجّهة لصاحب الإعلان. لا تُعرض إعلانات داخل الأدوات الحسّسة (مثل فاحص الغذاء) حفاظاً على وضوح النتائج.
+        </p>
+
+        <h2 className={h2}>الحدود القانونية</h2>
+        <p className={p}>
+          لا تتحمّل المنصة أي مسؤولية عن أضرار مباشرة أو غير مباشرة ناتجة عن الاعتماد على محتواها أو استخدام أدواتها أو فتح مواقع خارجية من روابطها. بعض الدول تُلزم بإفصاح محدد عن العلاقات التجارية؛ إن كان قانونك يطلب ذلك، فالإفصاح أعلاه يُعدّ جزءاً منه.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/?page=privacy" className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500"><ShieldCheck className="h-4 w-4" />سياسة الخصوصية</a>
+          <a href="/?page=contact" className="inline-flex items-center gap-2 rounded-2xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 ring-1 ring-white/10 hover:bg-white/10">تواصل معنا</a>
         </div>
       </section>
     </div>
@@ -405,7 +468,9 @@ function Home({ theme }: { theme: Theme }) {
       )}
 
       {!q.trim() && (() => {
-        const latest = [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
+        const primaryLang = isEn ? "en" : "ar";
+        const pool = ARTICLES.filter((a) => (a.lang ?? "ar") === primaryLang);
+        const latest = [...(pool.length ? pool : ARTICLES)].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
         return (
           <section className="mt-16">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-r-4 border-blue-500 pr-4">
@@ -456,6 +521,7 @@ function Footer() {
           <a href="/articles" className="hover:text-white">{t("مقالات", "Articles")}</a>
           <a href="/?page=contact" className="hover:text-white">{t("تواصل / دعم", "Contact / Support")}</a>
           <a href="/?page=privacy" className="hover:text-white">{t("الخصوصية", "Privacy")}</a>
+          <a href="/?page=disclaimer" className="hover:text-white">{t("إخلاء مسؤولية", "Disclaimer")}</a>
           <a href={SITE.telegram} target="_blank" rel="noreferrer" className="hover:text-white">{t("تيليجرام", "Telegram")}</a>
           <a href={SITE.instagram} target="_blank" rel="noreferrer" className="hover:text-white">{t("إنستقرام", "Instagram")}</a>
           <a href="/sitemap.xml" className="hover:text-white" dir="ltr">Sitemap</a>
@@ -512,8 +578,8 @@ export default function App() {
     if (redirectTo) window.location.replace(redirectTo);
     // SEO titles per page
     const titles: Record<Page, string> = isEn
-      ? { home: `${SITE.domain} — Arabic projects and tools`, about: `About — ${SITE.domain}`, contact: `Contact & Support — ${SITE.domain}`, privacy: `Privacy Policy — ${SITE.domain}` }
-      : { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}` };
+      ? { home: `${SITE.domain} — Arabic projects and tools`, about: `About — ${SITE.domain}`, contact: `Contact & Support — ${SITE.domain}`, privacy: `Privacy Policy — ${SITE.domain}`, disclaimer: `Disclaimer — ${SITE.domain}` }
+      : { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}`, disclaimer: `إخلاء مسؤولية — ${SITE.domain}` };
     if (!requested && !preview && !redirectTo && !articleSlug && !articlesIndex) document.title = titles[page];
   }, [redirectTo, page, requested, preview, articleSlug, articlesIndex]);
 
@@ -553,6 +619,8 @@ export default function App() {
     <ContactPage theme={theme} />
   ) : page === "privacy" ? (
     <PrivacyPage theme={theme} />
+  ) : page === "disclaimer" ? (
+    <DisclaimerPage theme={theme} />
   ) : (
     <><Home theme={theme} /><AffiliateSection theme={theme} /></>
   );
