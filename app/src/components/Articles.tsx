@@ -140,7 +140,13 @@ export function ArticlesIndex({ theme }: { theme: Theme }) {
       </header>
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {sorted.map((a) => (
-          <a key={a.slug} href={`/articles/${a.slug}`} className={`group rounded-3xl border p-5 transition hover:-translate-y-1 hover:border-blue-400/40 ${panelFor(theme)}`}>
+          <a key={a.slug} href={`/articles/${a.slug}`} className={`group overflow-hidden rounded-3xl border p-5 transition hover:-translate-y-1 hover:border-blue-400/40 ${panelFor(theme)}`}>
+            {a.image && (
+              <div className="relative mb-4 h-32 overflow-hidden rounded-2xl">
+                <img src={a.image} alt={a.title} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                <div className="absolute inset-x-0 bottom-0 bg-white/10 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-xl line-clamp-1" dir={articleLang(a) === "en" ? "ltr" : "rtl"}>{a.title}</div>
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{a.date}</span>
               <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{readingTime(a)}</span>

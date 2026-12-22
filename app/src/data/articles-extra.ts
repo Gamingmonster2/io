@@ -9,7 +9,7 @@ export const EXTRA_ARTICLES: Article[] = [
     desc: "مقارنة هادئة بين الذهب والفضة والدولار: ماذا يحفظ القيمة فعلاً، ومتى يخسر كل واحد منها.",
     date: "2026-12-22",
     minutes: 5,
-    image: "/articles/gold-silver-dollar.png",
+    image: "/articles/gold-silver-dollar.jpg",
     body: `السؤال القديم: أضع مالي في الذهب أم الفضة أم الدولار؟ لا توجد إجابة واحدة، لأن كل واحد منها يحل مشكلة مختلفة.
 
 ## القاعدة أولاً
@@ -75,7 +75,7 @@ export const EXTRA_ARTICLES: Article[] = [
     desc: "خطة ميزانية شهرية عملية: قاعدة 50/30/20، صندوق الطوارئ، الديون، والفواتير الموسمية.",
     date: "2026-12-22",
     minutes: 5,
-    image: "/articles/household-budget.png",
+    image: "/articles/household-budget.jpg",
     body: `الراتب يأتي مرة واحدة شهرياً، والمصروفات تأتي كل يوم. هذه هي المشكلة كلها، وهذا الحل بسيط لكنه يحتاج انتظاماً.
 
 ## ابدأ بأرقام لا مشاعر
@@ -153,7 +153,7 @@ export const EXTRA_ARTICLES: Article[] = [
     desc: "E-numbers are not warnings. They are a dictionary. Learn the groups, the common ones, and how to read a label in seconds.",
     date: "2026-12-22",
     minutes: 5,
-    image: "/articles/food-additives.png",
+    image: "/articles/food-additives.jpg",
     body: `Food additives are everywhere: in bread, soda, yogurt, candy, and even in some products marketed as natural. The labels can look like chemistry homework.
 
 But behind the codes there is a simple idea. Additives are substances added on purpose to make food last longer, look better, taste better, or mix properly.
@@ -234,7 +234,7 @@ Additives are tools, not villains. The E-number system is a dictionary, not a wa
     desc: "What the check-engine light means, how to read a code, the most common ones, and when to stop and see a professional.",
     date: "2026-12-22",
     minutes: 5,
-    image: "/articles/obd-codes.png",
+    image: "/articles/obd-codes.jpg",
     body: `The check-engine light comes on. Most drivers do one of two things: ignore it for months, or drive straight to a mechanic and accept whatever bill appears.
 
 There is a third option: read the code yourself, understand roughly what it means, and make a better decision.
@@ -301,7 +301,7 @@ Knowledge does not replace the mechanic. It changes the conversation.
     desc: "What makes a website installable, how service workers enable offline use, and where PWAs still fall short.",
     date: "2026-12-22",
     minutes: 5,
-    image: "/articles/pwa-explained.png",
+    image: "/articles/pwa-explained.jpg",
     body: `For years, building an app meant choosing: a website, or a native app in a store.
 
 A Progressive Web App (PWA) is the third option: a website that can be installed like an app, work offline, and update instantly.

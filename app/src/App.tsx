@@ -5,6 +5,7 @@ import {
   projectHref, projectsByCategory, projectsByLetter, searchProjects, type Project, type Category
 } from "./data/projects";
 import { SITE } from "./data/site";
+import { ARTICLES } from "./data/articles";
 import { isEn, t, switchLang } from "./data/i18n";
 import AffiliateSection from "./components/AffiliateCard";
 import { ArticlePage, ArticlesIndex } from "./components/Articles";
@@ -402,6 +403,42 @@ function Home({ theme }: { theme: Theme }) {
           </div>
         </div>
       )}
+
+      {!q.trim() && (() => {
+        const latest = [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
+        return (
+          <section className="mt-16">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-r-4 border-blue-500 pr-4">
+              <div>
+                <h2 className="text-3xl font-black text-white">{t("أحدث المقالات", "Latest articles")}</h2>
+                <p className={`mt-1 text-sm ${muted}`}>{t("مقالات تشرح مشاريع المنصة وموضوعاتها.", "Articles explaining the platform projects and their topics.")}</p>
+              </div>
+              <a href="/articles" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-500">{t("كل المقالات", "All articles")}</a>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {latest.map((a) => (
+                <a key={a.slug} href={`/articles/${a.slug}`} className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] transition hover:-translate-y-1 hover:border-blue-400/40">
+                  {a.image && (
+                    <div className="relative h-36 overflow-hidden">
+                      <img src={a.image} alt={a.title} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                      <div className="absolute inset-x-0 bottom-0 bg-white/10 px-3 py-2 text-xs font-bold text-white backdrop-blur-xl line-clamp-1" dir={(a.lang ?? "ar") === "en" ? "ltr" : "rtl"}>{a.title}</div>
+                    </div>
+                  )}
+                  <div className="p-4">
+                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                      <span>{a.date}</span>
+                      <span>{a.minutes} {t("دقيقة", "min")}</span>
+                      {(a.lang ?? "ar") === "en" && <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 font-bold text-indigo-200">English</span>}
+                    </div>
+                    <h3 className="mt-2 font-black leading-7 text-white group-hover:text-blue-200" dir={(a.lang ?? "ar") === "en" ? "ltr" : "rtl"}>{a.title}</h3>
+                    <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-400">{a.desc}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
     </>
   );
 }
@@ -416,6 +453,7 @@ function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a href="/?page=about" className="hover:text-white">{t("عن المنصة", "About")}</a>
+          <a href="/articles" className="hover:text-white">{t("مقالات", "Articles")}</a>
           <a href="/?page=contact" className="hover:text-white">{t("تواصل / دعم", "Contact / Support")}</a>
           <a href="/?page=privacy" className="hover:text-white">{t("الخصوصية", "Privacy")}</a>
           <a href={SITE.telegram} target="_blank" rel="noreferrer" className="hover:text-white">{t("تيليجرام", "Telegram")}</a>
