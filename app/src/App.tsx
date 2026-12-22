@@ -5,16 +5,17 @@ import {
   projectHref, projectsByCategory, projectsByLetter, searchProjects, type Project, type Category
 } from "./data/projects";
 import { SITE } from "./data/site";
+import AffiliateSection from "./components/AffiliateCard";
 
 const FApp = lazy(() => import("./apps/f"));
 
 type View = "categories" | "en" | "ar";
 type Theme = "blue" | "dark";
-type Page = "home" | "about" | "contact";
+type Page = "home" | "about" | "contact" | "privacy";
 
 function pageFromUrl(): Page {
   const p = new URLSearchParams(window.location.search).get("page");
-  if (p === "about" || p === "contact") return p;
+  if (p === "about" || p === "contact" || p === "privacy") return p;
   return "home";
 }
 
@@ -188,6 +189,69 @@ function ContactPage({ theme }: { theme: Theme }) {
   );
 }
 
+function PrivacyPage({ theme }: { theme: Theme }) {
+  const panel = theme === "dark" ? "bg-white/[0.04] border-white/10" : "bg-slate-800/60 border-slate-700/60";
+  const h2 = "mt-8 text-2xl font-black text-white first:mt-0";
+  const p = "mt-3 text-sm leading-8 text-slate-300";
+  return (
+    <div className="space-y-6">
+      <section className={`rounded-3xl border p-8 ${panel}`}>
+        <p className="text-xs font-bold tracking-[0.3em] text-blue-300">PRIVACY</p>
+        <h1 className="mt-3 text-4xl font-black text-white">سياسة الخصوصية</h1>
+        <p className="mt-2 text-sm text-slate-400">آخر تحديث: 22 ديسمبر 2026</p>
+
+        <h2 className={h2}>من نحن</h2>
+        <p className={p}>
+          TO.COM.LY منصة تجمع مشاريع وأدوات ويب عربية. هذه السياسة تشرح أي بيانات تخصك قد تمر عبر المنصة وماذا نفعل بها. تواصلنا عبر تيليجرام أو البريد المذكور في صفحة التواصل.
+        </p>
+
+        <h2 className={h2}>ما نجمعه</h2>
+        <p className={p}>
+          لا نطلب حسابات، ولا كلمات مرور، ولا بيانات شخصية للتسجيل — لا يوجد تسجيل أصلاً.
+          التفضيلات التي تختارها (مثل الوضع الليلي) تُخزّن محلياً في متصفحك فقط (localStorage) ويمكنك مسحها في أي وقت من إعدادات المتصفح.
+          بعض المشاريع القديمة (النسخ المحفوظة) قد تحفظ بياناتها محلياً أيضاً في متصفحك بحسب تصميمها الأصلي؛ ولا تُرسَل إلى خادمنا.
+        </p>
+
+        <h2 className={h2}>سجلات الخادم والاستضافة</h2>
+        <p className={p}>
+          المنصة مستضافة على Cloudflare، وقد يسجّل مزود الاستضافة معلومات تقنية قانونية (عنوان IP، نوع المتصفح، وقت الطلب) لأغراض الأمان ومقاومة الهجمات والخدمة فقط.
+          إن فعّلنا تحليلات الزيارات فستكون مجهولة دون ملفات تعريف شخصية ودون تتبع عبر المواقع الأخرى.
+        </p>
+
+        <h2 className={h2}>الكوكيز</h2>
+        <p className={p}>
+          المنصة نفسها لا تستخدم كوكيز تتبع إعلانية. قد تستخدم مشاريع خارجية مفتوحة من روابطنا (مثل خدمات بلوجر القديمة) كوكيز خاصة بها بحسب سياساتها.
+        </p>
+
+        <h2 className={h2}>روابط خارجية</h2>
+        <p className={p}>
+          بعض البطاقات تفتح مواقع أخرى (مثل نطاقات المشاريع القديمة أو خدمات تابعة لجهات أخرى). لا نتحكم بمحتواها أو بياناتها، وسياسة كل موقع تحكم ما يحدث فيه.
+        </p>
+
+        <h2 className={h2}>الإعلانات مستقبلاً</h2>
+        <p className={p}>
+          إن أضفنا إعلانات (مثل Google AdSense) أو روابط عمولة، سنحدّث هذه السياسة قبل التشغيل، وقد تستخدم شبكات الإعلان كوكيز لعرض إعلانات ملائمة — ويُطلب موافقتك حيث يفرض القانون ذلك.
+        </p>
+
+        <h2 className={h2}>حقوقك</h2>
+        <p className={p}>
+          بما أننا لا نجمع حسابات ولا بيانات شخصية مخزنة عنك، فلا يوجد غالباً ما نُصحّحه أو نحذفه. إن كنت تعتقد أن بياناتك موجودة لدينا، راسلنا وسنبحث ونستجيب.
+        </p>
+
+        <h2 className={h2}>تغييرات السياسة</h2>
+        <p className={p}>
+          قد نحدّث هذه الصفحة عند إضافة ميزات جديدة، وآخر تحديث يظهر أعلى الصفحة دائماً.
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="/?page=contact" className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-500"><Mail className="h-4 w-4" />تواصل معنا</a>
+          <a href="/" className="inline-flex items-center gap-2 rounded-2xl bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 ring-1 ring-white/10 hover:bg-white/10">العودة للمشاريع</a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function Home({ theme }: { theme: Theme }) {
   const [q, setQ] = useState("");
   const [view, setView] = useState<View>("categories");
@@ -346,6 +410,7 @@ function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <a href="/?page=about" className="hover:text-white">عن المنصة</a>
           <a href="/?page=contact" className="hover:text-white">تواصل / دعم</a>
+          <a href="/?page=privacy" className="hover:text-white">الخصوصية</a>
           <a href={SITE.telegram} target="_blank" rel="noreferrer" className="hover:text-white">تيليجرام</a>
           <a href={SITE.instagram} target="_blank" rel="noreferrer" className="hover:text-white">إنستقرام</a>
           <a href="/sitemap.xml" className="hover:text-white" dir="ltr">Sitemap</a>
@@ -397,9 +462,19 @@ export default function App() {
   useEffect(() => {
     if (redirectTo) window.location.replace(redirectTo);
     // SEO titles per page
-    const titles: Record<Page, string> = { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}` };
+    const titles: Record<Page, string> = { home: `${SITE.domain} — منصة مشاريع وأدوات عربية`, about: `عن المنصة — ${SITE.domain}`, contact: `تواصل ودعم — ${SITE.domain}`, privacy: `سياسة الخصوصية — ${SITE.domain}` };
     if (!requested && !preview && !redirectTo) document.title = titles[page];
   }, [redirectTo, page, requested, preview]);
+
+  // Cloudflare Web Analytics: يعمل فقط عند وضع التوكن في src/data/site.ts
+  useEffect(() => {
+    if (!SITE.cfAnalyticsToken || requested || preview || redirectTo) return;
+    const s = document.createElement("script");
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.defer = true;
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: SITE.cfAnalyticsToken }));
+    document.head.appendChild(s);
+  }, [requested, preview, redirectTo]);
 
   const [theme, setTheme] = useState<Theme>("blue");
   const app = requested || (hostSlug === "f" ? "f" : null);
@@ -416,7 +491,7 @@ export default function App() {
     <main className={`min-h-screen ${rootCls}`} dir="rtl">
       <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-10">
         <Nav theme={theme} setTheme={setTheme} page={page} />
-        {page === "about" ? <AboutPage theme={theme} /> : page === "contact" ? <ContactPage theme={theme} /> : <Home theme={theme} />}
+        {page === "about" ? <AboutPage theme={theme} /> : page === "contact" ? <ContactPage theme={theme} /> : page === "privacy" ? <PrivacyPage theme={theme} /> : <><Home theme={theme} /><AffiliateSection theme={theme} /></>}
         <Footer />
       </div>
     </main>

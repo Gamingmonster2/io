@@ -3,6 +3,7 @@
   <url><loc>https://to.com.ly/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/?page=about</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/?page=contact</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://to.com.ly/?page=privacy</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://to.com.ly/?app=f</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/legacy/p/</loc><changefreq>weekly</changefreq></url>
   <url><loc>https://to.com.ly/legacy/g/</loc><changefreq>weekly</changefreq></url>
