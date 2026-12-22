@@ -54,3 +54,4 @@
 | 2026-12-18 | تحسين SEO+PWA للصفحات المنقولة (a g h i n p r t v) | manifest وأيقونات 192/512 وsw.js وcanonical وOG لكل صفحة + إصلاح توجيه Worker لكل المسارات + إصلاح تسجيل SW المعطوب | فُحصت في Chrome عبر chrome-devtools: صفر أخطاء console |
 | 2026-12-22 | نظام المقالات | /articles و /articles/<slug> + 10 مقالات أولى لكل موقع منقول + SEO (عنوان/canonical/description) + إضافتها للـsitemap | فُحص في Chrome: صفر أخطاء، والمحتوى يظهر |
 | 2026-12-22 | coin.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة gold-price-basics | شُطب cookienotice + beacon + challenge-platform؛ فُحص في Chrome |
+| 2026-12-22 | word.com.ly | نقل نسخة خفيفة (legacy) + توجيه Worker + مقالة dictionary-lookup-tips | شُطب cookienotice + beacon؛ فُحص في Chrome |

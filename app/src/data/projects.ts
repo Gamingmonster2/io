@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
   { slug: "way", letter: "W", oldDomain: "way.com.ly", name: "Way", nameAr: "مولّد مباني", desc: "توليد تصاميم مباني بارامترية.", category: "design", kind: "legacy", status: "soon" },
   { slug: "well", letter: "W", oldDomain: "well.ly", name: "Well", nameAr: "Well", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
   { slug: "whisper", letter: "W", oldDomain: "whisper.com.ly", name: "Whisper", nameAr: "همس", desc: "مساعدة على الطلاقة والكلام.", category: "tools", kind: "legacy", status: "soon" },
-  { slug: "word", letter: "W", oldDomain: "word.com.ly", name: "Word", nameAr: "كلمة", desc: "قاموس ومعاني كلمات سريع.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "word", letter: "W", oldDomain: "word.com.ly", name: "Word", nameAr: "كلمة", desc: "قاموس ومعاني كلمات سريع.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: word.com.ly" },
 ];
 
 export const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");

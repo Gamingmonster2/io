@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Word.com.ly - القاموس السريع. مترجم ذكي فوري يدعم العربية والإنجليزية مع تعريفات دقيقة، نطق صوتي، وأمثلة سياقية.">
+    <meta name="keywords" content="قاموس, مترجم, ليبي, إنجليزي, عربي, ترجمة فورية, تعلم اللغة, Word.com.ly, dictionary, translation">
+    <meta name="author" content="Word.com.ly Team">
+    
+    <title>Word.com.ly | القاموس السريع</title>
+    
+    <!-- Favicon (SVG Data URI) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230ea5e9%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial, sans-serif%22 font-weight=%22bold%22 font-size=%2255%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.35em%22>W.ly</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        slate: {
+                            850: '#1e293b', 
+                            900: '#0f172a', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #0ea5e9;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        .dark .loader {
+            border-color: #334155;
+            border-top-color: #0ea5e9;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulse animation for examples */
+        .hover-pulse:hover {
+            animation: pulse-soft 2s infinite;
+        }
+        @keyframes pulse-soft {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+    </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<script type="text/javascript" language="javascript">
+  // Supply ads personalization default for EEA readers
+  // See https://www.blogger.com/go/adspersonalization
+  adsbygoogle = window.adsbygoogle || [];
+  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
+    adsbygoogle.requestNonPersonalizedAds = 1;
+  }
+</script>
+
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 font-sans min-h-screen flex flex-col overflow-x-hidden transition-colors duration-300">
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 dark:bg-black/70 z-40 hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 right-0 h-full w-72 bg-white dark:bg-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l dark:border-slate-700">
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-brand-50/50 dark:bg-slate-800">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-600 text-white rounded-lg flex items-center justify-center text-xs font-bold shadow-md">
+                    W.ly
+                </div>
+                <h2 class="font-bold text-slate-800 dark:text-white text-lg tracking-tight">Word<span class="text-brand-600">.com.ly</span></h2>
+            </div>
+            <button onclick="toggleSidebar()" class="text-slate-400 hover:text-red-500 transition p-1">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="flex-grow p-4 overflow-y-auto">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" onclick="toggleSidebar(); document.getElementById('wordInput').focus();" class="flex items-center gap-3 px-4 py-3 bg-brand-50 dark:bg-slate-700 text-brand-700 dark:text-brand-400 rounded-xl font-medium transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        البحث
+                    </a>
+                </li>
+                
+                <li>
+                    <a href="javascript:void(0)" onclick="showFeatureNotAvailable()" class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl font-medium transition group cursor-help opacity-75">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                        </svg>
+                        الإشارات المرجعية
+                        <span class="mr-auto text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 py-0.5 rounded-full">قريباً</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="javascript:void(0)" onclick="showFeatureNotAvailable()" class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl font-medium transition group cursor-help opacity-75">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        الملاحظات
+                        <span class="mr-auto text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 py-0.5 rounded-full">قريباً</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" onclick="searchRandomWord()" class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 hover:text-brand-600 dark:hover:text-brand-400 rounded-xl font-medium transition group">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                        كلمة عشوائية
+                    </a>
+                </li>
+                
+                <li class="border-t border-slate-100 dark:border-slate-700 my-2 pt-2">
+                    <a href="javascript:void(0)" onclick="showFeatureNotAvailable()" class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-xl font-medium transition group cursor-help opacity-75">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        الإعدادات
+                        <span class="mr-auto text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-500 px-2 py-0.5 rounded-full">قريباً</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-slate-100 dark:border-slate-700 text-center text-xs text-slate-400">
+            الإصدار 2.1.0
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-slate-800 shadow-sm sticky top-0 z-30 transition-colors duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between max-w-3xl">
+            
+            <!-- Menu Button -->
+            <button onclick="toggleSidebar()" class="p-2 -mr-2 text-slate-600 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-600 rounded-xl transition duration-200 focus:outline-none focus:ring-2 focus:ring-brand-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+            </button>
+
+            <!-- Logo -->
+            <h1 class="text-2xl font-bold text-slate-800 dark:text-white hidden sm:block tracking-tight">
+                Word<span class="text-brand-600">.com.ly</span>
+            </h1>
+
+            <div class="flex items-center gap-3">
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-yellow-400 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
+                    <!-- Sun Icon (Hidden in Dark) -->
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon Icon (Hidden in Light) -->
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+
+                <!-- Date -->
+                <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-700 px-3 py-1.5 rounded-full border border-slate-100 dark:border-slate-600 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="currentDate" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">جاري التحميل...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-3xl">
+        
+        <!-- Search Section -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 mb-8 border border-slate-100 dark:border-slate-700 transition-colors duration-300">
+            <label class="block text-slate-600 dark:text-slate-300 mb-2 font-medium">أدخل كلمة للبحث</label>
+            <div class="relative flex items-center">
+                <input type="text" id="wordInput" 
+                    class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl py-4 pr-4 pl-14 text-lg text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition placeholder-slate-400 dark:placeholder-slate-500"
+                    placeholder="مثال: Book أو كتاب..."
+                    onkeypress="handleEnter(event)">
+                
+                <button onclick="searchWord()" class="absolute left-2 bg-brand-600 hover:bg-brand-700 text-white p-2.5 rounded-lg transition shadow-md group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="mt-2 text-xs text-slate-400 dark:text-slate-500 flex justify-between">
+                <span>يدعم ترجمة الجمل والأمثلة</span>
+                <span id="statusText"></span>
+            </div>
+        </div>
+
+        <!-- Examples Section (New) -->
+        <div id="examplesSection" class="mb-8 fade-in">
+            <h3 class="text-slate-600 dark:text-slate-300 font-bold mb-3 px-1 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                أمثلة سريعة (اضغط للاستماع)
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Simple -->
+                <div onclick="setInputAndSearch('Book')" class="bg-gradient-to-br from-green-50 to-green-100 dark:from-slate-800 dark:to-slate-700 border border-green-200 dark:border-green-900/50 p-4 rounded-xl cursor-pointer hover:shadow-md transition transform hover:-translate-y-1 hover-pulse group">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-green-600 dark:text-green-400 bg-white dark:bg-slate-900 px-2 py-1 rounded-md">سهل</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 opacity-0 group-hover:opacity-100 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </div>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white mt-2" dir="ltr">Book</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">كتاب</p>
+                </div>
+
+                <!-- Medium -->
+                <div onclick="setInputAndSearch('Journey')" class="bg-gradient-to-br from-orange-50 to-orange-100 dark:from-slate-800 dark:to-slate-700 border border-orange-200 dark:border-orange-900/50 p-4 rounded-xl cursor-pointer hover:shadow-md transition transform hover:-translate-y-1 hover-pulse group">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-orange-600 dark:text-orange-400 bg-white dark:bg-slate-900 px-2 py-1 rounded-md">متوسط</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-500 opacity-0 group-hover:opacity-100 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </div>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white mt-2" dir="ltr">Journey</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">رحلة</p>
+                </div>
+
+                <!-- Complex -->
+                <div onclick="setInputAndSearch('Serendipity')" class="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-slate-800 dark:to-slate-700 border border-purple-200 dark:border-purple-900/50 p-4 rounded-xl cursor-pointer hover:shadow-md transition transform hover:-translate-y-1 hover-pulse group">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 bg-white dark:bg-slate-900 px-2 py-1 rounded-md">متقدم</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500 opacity-0 group-hover:opacity-100 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                    </div>
+                    <p class="text-xl font-bold text-slate-800 dark:text-white mt-2" dir="ltr">Serendipity</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">الصدفة السعيدة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Introductory Cards (Visible Initially) -->
+        <div id="introCards" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 fade-in">
+            
+            <!-- Card 1: Word of the Day (Dynamic) -->
+            <div onclick="searchWordOfTheDay()" class="bg-gradient-to-br from-brand-500 to-brand-600 p-6 rounded-2xl shadow-lg border border-brand-400 flex flex-col items-center text-center hover:shadow-xl transition group cursor-pointer transform hover:-translate-y-1 relative overflow-hidden">
+                <!-- Decorative Circle -->
+                <div class="absolute -top-6 -right-6 w-20 h-20 bg-white/10 rounded-full"></div>
+                
+                <div class="w-12 h-12 bg-white/20 text-white rounded-full flex items-center justify-center mb-4 backdrop-blur-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <h3 class="font-bold text-white mb-1 text-lg">كلمة اليوم</h3>
+                <p id="wotdWord" class="text-white text-2xl font-extrabold tracking-wide mb-2 font-mono" dir="ltr">Loading...</p>
+                <span class="text-brand-100 text-xs bg-white/10 px-3 py-1 rounded-full">اضغط للترجمة</span>
+            </div>
+
+            <!-- Card 2: Dual Search -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-md transition group cursor-default">
+                <div class="w-12 h-12 bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                </div>
+                <h3 class="font-bold text-slate-800 dark:text-white mb-2">بحث مزدوج اللغة</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">اكتب الكلمة بالعربية أو الإنجليزية، وسيقوم النظام تلقائياً باكتشاف اللغة وجلب التعريفات.</p>
+            </div>
+
+            <!-- Card 3: Tips -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col items-center text-center hover:shadow-md transition group cursor-default">
+                <div class="w-12 h-12 bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                </div>
+                <h3 class="font-bold text-slate-800 dark:text-white mb-2">استمع وتعلم</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">استخدم زر الاستماع <span class="inline-block align-middle"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg></span> لمعرفة النطق الصحيح للكلمات والجمل.</p>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loader" class="hidden flex-col items-center justify-center py-12">
+            <div class="loader mb-3"></div>
+            <p class="text-slate-500 dark:text-slate-400 text-sm animate-pulse">جاري البحث، الترجمة، وجلب الأمثلة...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorMsg" class="hidden bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 text-red-600 dark:text-red-400 rounded-xl p-6 text-center mb-6 flex flex-col items-center gap-4">
+            <!-- Content injected via JS -->
+        </div>
+
+        <!-- Results Section (Dynamic Content) -->
+        <div id="result" class="hidden flex flex-col gap-6">
+            <!-- Cards will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-100 dark:border-slate-700 py-8 mt-auto transition-colors duration-300">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <div class="w-8 h-8 bg-brand-600 text-white rounded-lg flex items-center justify-center text-xs font-bold shadow-md">
+                    W.ly
+                </div>
+                <h2 class="font-bold text-slate-800 dark:text-white text-xl tracking-tight">Word<span class="text-brand-600">.com.ly</span></h2>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-6 text-sm font-medium">
+                <a href="javascript:void(0)" onclick="openModal('privacy')" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition">سياسة الخصوصية</a>
+                <a href="javascript:void(0)" onclick="openModal('terms')" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition">شروط الاستخدام</a>
+                <a href="javascript:void(0)" onclick="openModal('about')" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition">من نحن</a>
+            </div>
+            
+            <div class="border-t border-slate-100 dark:border-slate-700 pt-6 w-full max-w-xs mx-auto">
+                <p class="text-slate-400 dark:text-slate-600 text-xs">
+                    &copy; 2026 Word.com.ly. جميع الحقوق محفوظة.
+                </p>
+                <p class="text-brand-500 dark:text-brand-400 text-[10px] mt-2 font-mono tracking-widest uppercase opacity-70">
+                    Designed by Word.com.ly Team
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="fixed inset-0 bg-slate-900/60 dark:bg-black/80 z-50 hidden flex items-center justify-center backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-800 w-full max-w-lg rounded-2xl shadow-2xl p-6 m-4 transform scale-95 transition-transform duration-300 relative border border-slate-100 dark:border-slate-700">
+            <button onclick="closeModal()" class="absolute top-4 left-4 text-slate-400 hover:text-red-500 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <h3 id="modalTitle" class="text-xl font-bold text-slate-800 dark:text-white mb-4">عنوان</h3>
+            <div id="modalContent" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables
+        const wordInput = document.getElementById('wordInput');
+        const loader = document.getElementById('loader');
+        const resultDiv = document.getElementById('result');
+        const errorMsg = document.getElementById('errorMsg');
+        const introCards = document.getElementById('introCards');
+        const examplesSection = document.getElementById('examplesSection');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const currentDateEl = document.getElementById('currentDate');
+        const wotdElement = document.getElementById('wotdWord');
+        const modal = document.getElementById('infoModal');
+
+        // Manual Dictionary Override for Common Ambiguous Words
+        // This ensures "Book" translates to "كتاب" primarily, not "حجز".
+        const commonTranslations = {
+            "book": { primary: "كتاب", secondary: "حجز، يسجل" },
+            "journey": { primary: "رحلة", secondary: "سفر" },
+            "serendipity": { primary: "الصدفة السعيدة", secondary: "اكتشاف محظوظ" },
+            "watch": { primary: "ساعة يد", secondary: "يشاهد، يراقب" },
+            "right": { primary: "صحيح / حق", secondary: "يمين" },
+            "play": { primary: "يلعب", secondary: "مسرحية، يعزف" },
+            "run": { primary: "يركض", secondary: "يدير، يشغل" },
+            "sound": { primary: "صوت", secondary: "سليم، يبدو" },
+            "well": { primary: "جيداً", secondary: "بئر" },
+            "light": { primary: "ضوء", secondary: "خفيف" },
+            "match": { primary: "مباراة", secondary: "يطابق، عود ثقاب" },
+            "park": { primary: "حديقة", secondary: "يوقف السيارة" },
+            "can": { primary: "يستطيع", secondary: "علبة" }
+        };
+
+        // Advanced Academic Words List (30 Words)
+        const academicWords = [
+            "Paradigm", "Resilience", "Ubiquitous", "Ephemeral", "Serendipity",
+            "Eloquent", "Pragmatic", "Cognitive", "Ambivalent", "Esoteric",
+            "Meticulous", "Alleviate", "Benevolent", "Candid", "Diligent",
+            "Elucidate", "Fabricate", "Gregarious", "Hypothetical", "Impeccable",
+            "Juxtapose", "Lethargic", "Magnanimous", "Nostalgia", "Obsolete",
+            "Pernicious", "Quixotic", "Rejuvenate", "Substantiate", "Tenacious"
+        ];
+
+        // Basic Common Words for Level Detection (Heuristic)
+        const commonWords = new Set([
+            "the", "be", "to", "of", "and", "a", "in", "that", "have", "i", "it", "for", "not", "on", "with", "he", "as", "you", "do", "at", "this", "but", "his", "by", "from", "they", "we", "say", "her", "she", "or", "an", "will", "my", "one", "all", "would", "there", "their", "what", "so", "up", "out", "if", "about", "who", "get", "which", "go", "me", "when", "make", "can", "like", "time", "no", "just", "him", "know", "take", "people", "into", "year", "your", "good", "some", "could", "them", "see", "other", "than", "then", "now", "look", "only", "come", "its", "over", "think", "also", "back", "after", "use", "two", "how", "our", "work", "first", "well", "way", "even", "new", "want", "because", "any", "these", "give", "day", "most", "us", "is", "are", "was", "were", "has", "had", "hello", "hi", "yes", "no", "please", "thanks", "thank", "you", "love", "hate", "cat", "dog", "man", "woman", "boy", "girl", "house", "home", "car", "food", "water", "sleep", "eat", "run", "walk", "read", "write", "book", "pen", "school", "teacher", "student"
+        ]);
+
+        // Initialize App
+        function initApp() {
+            // Date
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            currentDateEl.textContent = today.toLocaleDateString('ar-EG', options);
+
+            // Word of the Day
+            const dayIndex = (today.getDate() - 1) % academicWords.length;
+            const todaysWord = academicWords[dayIndex];
+            wotdElement.textContent = todaysWord;
+
+            // Dark Mode Check
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+        initApp();
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Modal Logic
+        const modalContentData = {
+            'privacy': {
+                title: 'سياسة الخصوصية',
+                content: 'نحن في Word.com.ly نحترم خصوصيتك. نحن لا نقوم بجمع أي بيانات شخصية أو تخزين سجلات البحث الخاصة بك. جميع عمليات البحث تتم بشكل فوري وآمن.'
+            },
+            'terms': {
+                title: 'شروط الاستخدام',
+                content: 'باستخدامك لموقع Word.com.ly، فإنك توافق على استخدام الخدمة للأغراض التعليمية والشخصية. يُمنع استخدام الخدمة لأي أغراض غير قانونية أو ضارة.'
+            },
+            'about': {
+                title: 'من نحن',
+                content: 'Word.com.ly هو مشروع قاموس ذكي يهدف إلى تسهيل تعلم اللغة الإنجليزية للمتحدثين بالعربية، وتوفير ترجمة دقيقة مع أمثلة سياقية ونطق صحيح. وهو أحد مشاريع شبكة Dict.ly.'
+            }
+        };
+
+        function openModal(type) {
+            const data = modalContentData[type];
+            if(data) {
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalContent').textContent = data.content;
+                modal.classList.remove('hidden');
+                // Small delay for animation
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.querySelector('div').classList.remove('scale-95');
+                    modal.querySelector('div').classList.add('scale-100');
+                }, 10);
+            }
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Determine Word Level (Heuristic without Backend)
+        function getWordLevel(word) {
+            const cleanWord = word.toLowerCase().trim();
+            if (commonWords.has(cleanWord) || cleanWord.length <= 4) {
+                return { text: "مبتدئ", color: "bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800" };
+            } else if (cleanWord.length <= 8) {
+                return { text: "متوسط", color: "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:border-yellow-800" };
+            } else {
+                return { text: "متقدم", color: "bg-purple-100 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-400 dark:border-purple-800" };
+            }
+        }
+
+        // Search Word of the Day
+        function searchWordOfTheDay() {
+            const word = wotdElement.textContent;
+            wordInput.value = word;
+            searchWord();
+        }
+
+        // Search Random Word (From Sidebar)
+        function searchRandomWord() {
+            toggleSidebar(); // Close sidebar
+            const randomIndex = Math.floor(Math.random() * academicWords.length);
+            const randomWord = academicWords[randomIndex];
+            wordInput.value = randomWord;
+            searchWord();
+        }
+
+        // Set Input and Search (For Examples)
+        function setInputAndSearch(word) {
+            wordInput.value = word;
+            searchWord();
+        }
+
+        // Sidebar Logic
+        function toggleSidebar() {
+            const isClosed = sidebar.classList.contains('translate-x-full');
+            
+            if (isClosed) {
+                // Open
+                sidebar.classList.remove('translate-x-full');
+                sidebarOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    sidebarOverlay.classList.remove('opacity-0');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            } else {
+                // Close
+                sidebar.classList.add('translate-x-full');
+                sidebarOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    sidebarOverlay.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Feature Not Available Alert
+        function showFeatureNotAvailable() {
+            alert("هذه الميزة ستتوفر في نسخة متقدمة");
+        }
+        
+        // Handle Enter Key
+        function handleEnter(e) {
+            if (e.key === 'Enter') searchWord();
+        }
+
+        // Handle Input Change
+        wordInput.addEventListener('input', (e) => {
+            if (e.target.value.trim() === '') {
+                introCards.classList.remove('hidden');
+                examplesSection.classList.remove('hidden');
+                resultDiv.classList.add('hidden');
+                errorMsg.classList.add('hidden');
+                loader.style.display = 'none';
+            }
+        });
+
+        // Detect Language
+        function isArabic(text) {
+            return /[\u0600-\u06FF]/.test(text);
+        }
+
+        // Translate Function
+        async function translateText(text, fromLang, toLang) {
+            try {
+                const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${fromLang}|${toLang}`;
+                const response = await fetch(url);
+                const data = await response.json();
+                return data.responseData.translatedText;
+            } catch (e) {
+                console.error("Translation error:", e);
+                return text;
+            }
+        }
+
+        // Text to Speech
+        function speakText(text, lang = 'en-US') {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Play Audio
+        function playWordAudio(url, word) {
+            if (url) {
+                new Audio(url).play();
+            } else {
+                speakText(word);
+            }
+        }
+
+        // Copy to Clipboard Helper
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const activeBtn = document.activeElement;
+                const originalContent = activeBtn.innerHTML;
+                // Visual feedback
+                activeBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>';
+                setTimeout(() => {
+                    activeBtn.innerHTML = originalContent;
+                }, 1500);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Share Result Function
+        function shareResult(word, translation) {
+            if (navigator.share) {
+                navigator.share({
+                    title: `ترجمة كلمة ${word} - Word.com.ly`,
+                    text: `ترجمة كلمة "${word}" هي: ${translation}`,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                copyToClipboard(`${word}: ${translation} - via Word.com.ly`);
+                alert("تم نسخ الترجمة للحافظة");
+            }
+        }
+
+        // Main Search Function
+        async function searchWord() {
+            const rawInput = wordInput.value.trim();
+            if (!rawInput) return;
+
+            // UI Reset
+            introCards.classList.add('hidden');
+            examplesSection.classList.add('hidden');
+            loader.style.display = 'flex';
+            resultDiv.classList.add('hidden');
+            resultDiv.innerHTML = '';
+            errorMsg.classList.add('hidden');
+
+            try {
+                let searchWordEn = rawInput;
+                let mainTranslation = "";
+                let secondaryTranslation = "";
+
+                // 1. Language Handling & Translation
+                if (isArabic(rawInput)) {
+                    // If Arabic, translate to English for Dictionary API
+                    searchWordEn = await translateText(rawInput, 'ar', 'en');
+                    mainTranslation = rawInput;
+                } else {
+                    // If English, check local dictionary first for accuracy on common words
+                    const lowerInput = rawInput.toLowerCase();
+                    if (commonTranslations[lowerInput]) {
+                        mainTranslation = commonTranslations[lowerInput].primary;
+                        secondaryTranslation = commonTranslations[lowerInput].secondary;
+                        searchWordEn = rawInput; // Keep original for dictionary lookup
+                    } else {
+                        // If not in local dict, use API
+                        mainTranslation = await translateText(rawInput, 'en', 'ar');
+                        searchWordEn = rawInput;
+                    }
+                }
+
+                // 2. Fetch Dictionary Data (English)
+                const dictResponse = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(searchWordEn)}`);
+                
+                if (!dictResponse.ok) throw new Error("Word not found");
+                
+                const data = await dictResponse.json();
+
+                // 3. Process Entries
+                let cardsHtml = "";
+                
+                for (let i = 0; i < Math.min(data.length, 2); i++) {
+                    const entry = data[i];
+                    const phonetic = entry.phonetic || (entry.phonetics.find(p => p.text)?.text) || "";
+                    const audioObj = entry.phonetics.find(p => p.audio && p.audio !== "");
+                    const audioUrl = audioObj ? audioObj.audio : null;
+                    
+                    // Determine Level
+                    const level = getWordLevel(entry.word);
+
+                    // Process Meanings
+                    let meaningsHtml = "";
+                    for (const meaning of entry.meanings) {
+                        let definitionsHtml = "";
+                        
+                        // Extract Synonyms from this meaning block
+                        let synonyms = meaning.synonyms || [];
+                        // Limit synonyms
+                        const synonymsHtml = synonyms.length > 0 ? `
+                            <div class="mt-3 flex flex-wrap gap-2 items-center">
+                                <span class="text-xs text-slate-400 dark:text-slate-500 font-medium">مرادفات:</span>
+                                ${synonyms.slice(0, 5).map(syn => `
+                                    <button onclick="wordInput.value='${syn}';searchWord()" class="text-xs bg-slate-100 dark:bg-slate-700 hover:bg-brand-50 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-600 transition">
+                                        ${syn}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : '';
+
+                        for (let j = 0; j < Math.min(meaning.definitions.length, 2); j++) {
+                            const def = meaning.definitions[j];
+                            let exampleHtml = "";
+
+                            // Logic: If API has example, use it. If not, we rely on the definition.
+                            // To make it "Smart", we translate the example if present.
+                            if (def.example) {
+                                const translatedExample = await translateText(def.example, 'en', 'ar');
+                                exampleHtml = `
+                                    <div class="mt-3 bg-slate-50 dark:bg-slate-700/50 p-3 rounded-lg border border-slate-100 dark:border-slate-700">
+                                        <div class="flex items-start gap-2 justify-between">
+                                            <p class="text-slate-600 dark:text-slate-400 text-sm italic font-medium" dir="ltr">"${def.example}"</p>
+                                            <button onclick="speakText('${def.example.replace(/'/g, "\\'")}')" class="text-brand-500 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition p-1 rounded-full hover:bg-brand-50 dark:hover:bg-slate-600" title="استمع للجملة">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <p class="text-brand-700 dark:text-brand-300 text-sm mt-1 border-t border-slate-200 dark:border-slate-600 pt-1" dir="rtl">${translatedExample}</p>
+                                    </div>
+                                `;
+                            }
+
+                            definitionsHtml += `
+                                <li class="mb-4 last:mb-0">
+                                    <p class="text-slate-800 dark:text-slate-200 text-lg leading-relaxed" dir="ltr">${def.definition}</p>
+                                    ${exampleHtml}
+                                </li>
+                            `;
+                        }
+
+                        meaningsHtml += `
+                            <div class="mb-6 last:mb-0">
+                                <span class="inline-block bg-brand-100 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300 text-xs px-2.5 py-1 rounded-md uppercase font-bold tracking-wider mb-3" dir="ltr">${meaning.partOfSpeech}</span>
+                                <ul class="list-disc list-inside marker:text-brand-400 space-y-2 text-left" dir="ltr">
+                                    ${definitionsHtml}
+                                </ul>
+                                ${synonymsHtml}
+                            </div>
+                        `;
+                    }
+
+                    // Build Card HTML with Arabic Translation Prominently Displayed
+                    cardsHtml += `
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-100 dark:border-slate-700 overflow-hidden transition hover:shadow-lg fade-in">
+                            <div class="bg-brand-50 dark:bg-slate-700/50 p-5 border-b border-brand-100 dark:border-slate-700 flex items-center justify-between">
+                                <div>
+                                    <div class="flex items-center gap-3 flex-wrap">
+                                        <h2 class="text-3xl font-bold text-brand-900 dark:text-brand-400" dir="ltr">${entry.word}</h2>
+                                        <span class="text-slate-500 dark:text-slate-400 font-mono text-sm" dir="ltr">${phonetic}</span>
+                                        <span class="text-xs px-2 py-0.5 rounded border ${level.color} font-medium">${level.text}</span>
+                                    </div>
+                                    
+                                    <!-- Arabic Translation Section -->
+                                    <div class="flex flex-col mt-2 bg-white/50 dark:bg-slate-800/50 p-2 rounded-lg w-fit border border-brand-100/50 dark:border-slate-600">
+                                        <div class="flex items-center gap-2">
+                                            <p class="text-brand-700 dark:text-brand-300 font-extrabold text-2xl" dir="rtl">${mainTranslation}</p>
+                                            <button onclick="copyToClipboard('${mainTranslation}')" class="text-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition p-1.5 hover:bg-brand-100 dark:hover:bg-slate-700 rounded-md" title="نسخ المعنى">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                                </svg>
+                                            </button>
+                                            <button onclick="shareResult('${entry.word}', '${mainTranslation}')" class="text-brand-400 hover:text-brand-600 dark:hover:text-brand-300 transition p-1.5 hover:bg-brand-100 dark:hover:bg-slate-700 rounded-md" title="مشاركة">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        ${secondaryTranslation ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium" dir="rtl">معاني أخرى: ${secondaryTranslation}</p>` : ''}
+                                    </div>
+
+                                </div>
+                                <button onclick="playWordAudio('${audioUrl || ''}', '${entry.word}')" class="bg-white dark:bg-slate-700 text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 p-3 rounded-full shadow-sm border border-brand-100 dark:border-slate-600 transition active:scale-95 group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                ${meaningsHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                resultDiv.innerHTML = cardsHtml;
+                loader.style.display = 'none';
+                resultDiv.classList.remove('hidden');
+
+            } catch (err) {
+                console.error(err);
+                loader.style.display = 'none';
+                
+                // Enhanced Error Message with Google Search Button
+                errorMsg.innerHTML = `
+                    <p class="text-lg font-medium">عذراً، لم نتمكن من العثور على نتائج في القاموس.</p>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(rawInput)}" target="_blank" class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/>
+                        </svg>
+                        ابحث في Google
+                    </a>
+                `;
+                errorMsg.classList.remove('hidden');
+            }
+        }
+    </script>
+
+
+<!-- '\u200fتقع على عاتقك مسؤولية إشعار زوارك بملفات تعريف الارتباط المُستخدمة والبيانات التي يتم جمعها في مدونتك. يوفر لك تطبيق Blogger إشعارًا عاديًا لاستخدمه في مدونتك، ويمكنك تخصيصه أو استبداله بالإشعار الخاص بك. لمزيد من المعلومات، راجع http://www.blogger.com/go/cookiechoices.' -->
+<script src="/js/cookienotice.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(event) {
+    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
+        (window.cookieOptions && cookieOptions.msg) || '\u200fيستخدم الموقع الإلكتروني هذا ملفات تعريف الارتباط من Google لتقديم خدماته وتحليل عدد الزيارات. لهذا السبب، تتم مشاركة عنوان IP ووكيل المستخدم التابعَين لك مع Google، بالإضافة إلى مقاييس الأداء والأمان، لضمان جودة الخدمة وإنشاء إحصاءات الاستخدام واكتشاف إساءة الاستخدام ومعالجتها.',
+        (window.cookieOptions && cookieOptions.close) || 'أعي ذلك',
+        (window.cookieOptions && cookieOptions.learn) || 'معرفة المزيد',
+        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
+  });
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"cba63bb5b802479daa975c2f2e3188fd","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
