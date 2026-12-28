@@ -1,0 +1,27 @@
+{
+  "name": "U Stock Engine Pro | مولّد 3D",
+  "short_name": "U Engine",
+  "description": "مولّد مجسمات 3D ومقاطع فيديو للستوك داخل المتصفح.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "192x192",
+      "src": "icon-192.png"
+    },
+    {
+      "purpose": "any",
+      "type": "image/png",
+      "sizes": "512x512",
+      "src": "icon-512.png"
+    }
+  ]
+}

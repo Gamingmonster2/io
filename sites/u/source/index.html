@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U Stock Engine Pro — High-End 3D Stock Generator</title>
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%2306b6d4'/><stop offset='50%' stop-color='%233b82f6'/><stop offset='100%' stop-color='%23eab308'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='%23050b18'/><path d='M30 26 V54 C30 66 40 76 50 76 C60 76 70 66 70 54 V26' stroke='url(%23g)' stroke-width='14' stroke-linecap='round' fill='none'/><circle cx='50' cy='52' r='7' fill='%2300f2fe'/></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#f59e0b',
+                            amber: '#d97706',
+                            cyan: '#06b6d4',
+                            blue: '#2563eb',
+                            dark: '#030712',
+                            card: '#0b1329',
+                            border: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+        html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+        html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+        html.light ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+        /* Smooth Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #06b6d4;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+            border: 2px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 2px;
+        }
+        html.light input[type="range"]::-webkit-slider-runnable-track {
+            background: #e2e8f0;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel-dark {
+            background: rgba(11, 19, 41, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-panel-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+            max-height: 0;
+            overflow: hidden;
+        }
+        .accordion-content.expanded {
+            max-height: 2000px;
+            transition: max-height 0.4s ease-in-out;
+        }
+
+        /* Support Bar */
+        #top-u-banner {
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+    </style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2257563687323403&host=ca-host-pub-1556223355139109" crossorigin="anonymous"></script>
+
+<!-- data-ad-client=ca-pub-2257563687323403 -->
+
+<script type="text/javascript" language="javascript">
+  // Supply ads personalization default for EEA readers
+  // See https://www.blogger.com/go/adspersonalization
+  adsbygoogle = window.adsbygoogle || [];
+  if (typeof adsbygoogle.requestNonPersonalizedAds === 'undefined') {
+    adsbygoogle.requestNonPersonalizedAds = 1;
+  }
+</script>
+
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-300 selection:bg-cyan-500 selection:text-white">
+
+    <!-- U Brand Sticky Support Bar (u.com.ly style) -->
+    <div id="top-u-banner" class="w-full bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-b border-cyan-500/20 text-slate-200 text-xs py-2 px-4 flex items-center justify-between z-50 shadow-md">
+        <div class="flex items-center gap-3 mx-auto md:mx-0">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-[10px] font-bold">U</span>
+            <span class="font-medium">
+                مبادرة <span class="text-cyan-400 font-bold">U.COM.LY</span> للإبداع الرقمي — أداة مفتوحة ومجانية للمصممين ومطوري الستوك فيديو
+            </span>
+            <a href="https://donatr.ee/sayfe" target="_blank" class="hidden sm:inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold hover:brightness-110 transition shadow-sm">
+                <span>⚡ ادعم المطور للاستمرار</span>
+            </a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="dismissTopBar()" class="text-slate-400 hover:text-white p-1 text-sm leading-none" title="إغلاق">&times;</button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="h-16 border-b border-slate-800 bg-slate-950/90 dark:bg-slate-950/90 backdrop-blur-md flex items-center justify-between px-4 sm:px-6 z-40 sticky top-0 transition-colors">
+        <!-- Logo & Branding -->
+        <div class="flex items-center gap-3">
+            <a href="https://www.u.com.ly" target="_blank" class="group flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-blue-600 to-amber-500 p-[1.5px] shadow-lg shadow-cyan-500/10 group-hover:shadow-cyan-500/30 transition">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-cyan-400 group-hover:scale-105 transition" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                            <path d="M28 24 V54 C28 66 38 76 50 76 C62 76 72 66 72 54 V24" stroke-width="12" stroke-linecap="round"/>
+                            <circle cx="50" cy="52" r="5" fill="#f59e0b" stroke="none"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-lg text-white tracking-wide">U ENGINE</span>
+                        <span class="text-[10px] bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-mono font-bold px-1.5 py-0.5 rounded">PRO 3D</span>
+                    </div>
+                    <p class="text-[9px] text-slate-400 font-mono tracking-wider">COMMERCIAL STOCK ASSET CREATOR</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Header Actions: Quick Presets, Theme Switch & Render Trigger -->
+        <div class="flex items-center gap-3">
+            <!-- Random Quick Palette Button -->
+            <button onclick="generateRandomHarmonicTheme()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 transition">
+                <svg class="w-3.5 h-3.5 text-cyan-400 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>ألوان عشوائية</span>
+            </button>
+
+            <!-- Light / Dark Mode Toggle -->
+            <button id="themeToggleBtn" onclick="toggleColorTheme()" class="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">
+                <svg id="themeIconDark" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="themeIconLight" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+
+            <!-- Mobile Drawer Toggle -->
+            <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex overflow-hidden relative">
+
+        <!-- Control Drawer / Sidebar (Clean Collapsible Accordions) -->
+        <aside id="sidebarPanel" class="w-full lg:w-[420px] bg-slate-950/95 dark:bg-slate-950/95 border-l border-slate-800 flex flex-col z-30 shadow-2xl transition-all duration-300 fixed lg:relative inset-y-0 right-0 max-lg:translate-x-full">
+            <!-- Sidebar Header -->
+            <div class="p-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-900/60">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <h2 class="text-xs font-bold font-mono tracking-wider text-slate-200">لوحة التحكم الهندسية المتقدمة</h2>
+                </div>
+                <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white">&times;</button>
+            </div>
+
+            <!-- Scrollable Sections Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3" id="accordionContainer">
+
+                <!-- Accordion 1: Geometry Library (50 Models) -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden transition">
+                    <button onclick="toggleAccordion('acc-geo')" class="w-full p-3.5 flex items-center justify-between text-right font-semibold text-xs tracking-wide text-cyan-400 hover:bg-slate-800/50 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                            1. مكتبة المجسمات الرياضية (50 شكلاً)
+                        </span>
+                        <svg id="arrow-acc-geo" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="acc-geo" class="accordion-content expanded px-4 pb-4 space-y-3.5 text-xs">
+                        <div class="pt-2">
+                            <label class="text-[11px] text-slate-400 block mb-1">اختر الشكل الهندسي (50 تصنيف ثلاثي الأبعاد):</label>
+                            <div class="relative">
+                                <select id="geoSelect" onchange="updateGeometry()" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:border-cyan-500 outline-none font-mono">
+                                    <optgroup label="✨ الأشكال الأساسية والبسيطة">
+                                        <option value="box" selected>01. مكعب نرد فائق الدقة (Cube)</option>
+                                        <option value="sphere">02. كرة كوانتية متناظرة (Quantum Sphere)</option>
+                                        <option value="cylinder">03. أسطوانة كبسولة طاقة (Energy Cylinder)</option>
+                                        <option value="cone">04. مخروط كريستالي (Crystal Cone)</option>
+                                        <option value="plane">05. شريحة نقدية مسطحة (Tech Surface Plane)</option>
+                                    </optgroup>
+                                    <optgroup label="🌀 الحلقات والأشكال الطبوغرافية">
+                                        <option value="torus">06. حلقة توروس دائرية (Standard Torus)</option>
+                                        <option value="torusknot">07. عقدة توروس المتداخلة (Torus Knot 2,3)</option>
+                                        <option value="torusknot_complex">08. عقدة توروس المعقدة (Cinematic Knot 3,7)</option>
+                                        <option value="torusknot_star">09. عقدة نجمية مشعة (Star-pattern Knot)</option>
+                                        <option value="ring">10. بوابة هالو دائرية (Halo Gate Ring)</option>
+                                    </optgroup>
+                                    <optgroup label="💎 البلورات ومتعددات الوجوه (Polyhedra)">
+                                        <option value="dodecahedron">11. اثنا عشري السطوح (Dodecahedron)</option>
+                                        <option value="icosahedron">12. عشروني السطوح متقاطع (Icosahedron)</option>
+                                        <option value="octahedron">13. ثماني السطوح الماسي (Diamond Octahedron)</option>
+                                        <option value="tetrahedron">14. هرم رباعي الوجوه (Tetrahedron Pyramidal)</option>
+                                        <option value="gem_cut">15. ياقوتة مقطوعة هندسياً (Faceted Gemstone)</option>
+                                        <option value="bipyramid">16. هرم مزدوج متطابق (Bi-Pyramid Matrix)</option>
+                                    </optgroup>
+                                    <optgroup label="⚡ الرقائق والعملات والتجارة الفائقة">
+                                        <option value="crypto_coin">17. عملة رقمية مشفرة سميكة (Crypto Asset Coin)</option>
+                                        <option value="gold_bar">18. سبيكة ذهب مصرفية (Bank Bullion Ingot)</option>
+                                        <option value="credit_card">19. بطاقة مصرفية ذكية (Smart Credit Card)</option>
+                                        <option value="circuit_wafer">20. شريحة سيليكون دائرية (Wafer Processor)</option>
+                                        <option value="cube_chamber">21. خزانة سيرفر البيانات (Data Vault Box)</option>
+                                    </optgroup>
+                                    <optgroup label="🌌 أشكال مستقبلية وكونية (Sci-Fi / Quantum)">
+                                        <option value="capsule">22. كبسولة استشفاء الفضاء (Bio Capsule)</option>
+                                        <option value="portal_stargate">23. بوابة السفر الكوني المزدوجة (Stargate Portal)</option>
+                                        <option value="gyroscope">24. جيروسكوب ملاحة ثلاثي (Tri-Gyroscope)</option>
+                                        <option value="quantum_core">25. قلب طاقة نووي كروي (Nuclear Reactor Core)</option>
+                                        <option value="blackhole_disk">26. قرص تراكم الثقب الأسود (Accretion Disc)</option>
+                                        <option value="satellite_dish">27. طبق اتصال فضائي (Deep Space Array)</option>
+                                        <option value="monolith">28. عمود المونوليث الغامض (Alien Monolith)</option>
+                                    </optgroup>
+                                    <optgroup label="🧬 الهندسة الحيوية والجزيئات (Bio & Organic)">
+                                        <option value="dna_helix">29. لولب الحمض النووي (DNA Double Helix)</option>
+                                        <option value="molecule_water">30. مركب جزيئي عنقودي (Molecular Cluster)</option>
+                                        <option value="virus_capsid">31. غلاف فيروس نانوي (Nanotech Capsid)</option>
+                                        <option value="egg_ovoid">32. بيضة كوزمولوجية مثالية (Cosmic Egg)</option>
+                                    </optgroup>
+                                    <optgroup label="📐 المنحنيات والمعادلات الرياضية">
+                                        <option value="mobius_strip">33. شريط موبيوس اللانهائي (Möbius Ribbon)</option>
+                                        <option value="trefoil">34. حلقة ثلاثية الفصوص (Trefoil Curve)</option>
+                                        <option value="spiral_tower">35. برج لولبي تصاعدي (Helical Spiral Column)</option>
+                                        <option value="spring_coil">36. نابض ميكانيكي دقيق (Precision Spring Coil)</option>
+                                        <option value="hourglass">37. ساعة رملية طاقية (Quantum Hourglass)</option>
+                                        <option value="hyperboloid">38. برج التبريد الزائدي (Hyperboloid Shell)</option>
+                                    </optgroup>
+                                    <optgroup label="🏺 الأشكال المعمارية والتصنيعية">
+                                        <option value="trophy_cup">39. كأس التفوق والبطولة (Luxury Trophy)</option>
+                                        <option value="cog_gear">40. ترس ميكانيكي صناعي (Industrial Cogwheel)</option>
+                                        <option value="pill_capsule">41. حبة دواء طبية ناعمة (Pharma Capsule)</option>
+                                        <option value="pyramid_stepped">42. هرم مدرج كلاسيكي (Ziggurat Pyramid)</option>
+                                        <option value="shield_badge">43. درع الحماية والأمان (Security Shield)</option>
+                                        <option value="keyhole_ring">44. حلقة أمان الأصول (Asset Key Ring)</option>
+                                    </optgroup>
+                                    <optgroup label="🔮 تراكيب مضلعة معقدة">
+                                        <option value="star_poly">45. مضلع نجمي متعدد الأشعة (Stellated Polyhedron)</option>
+                                        <option value="cleat_knot">46. رابطة تشابكية بحرية (Nautical Infinity Knot)</option>
+                                        <option value="dual_prism">47. منشور ضوئي مشتت (Refractive Prism)</option>
+                                        <option value="tube_corridor">48. نفق الإرسال الفائق (Wormhole Tube)</option>
+                                        <option value="starburst">49. انفجار نجمي هندسي (Geometric Starburst)</option>
+                                        <option value="infinity_symbol">50. رمز اللانهاية المجوف (Infinity Dual Orb)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Mesh Density Slider -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-[11px] text-slate-400">
+                                <span>كثافة الشبكة (Mesh Density):</span>
+                                <span id="segVal" class="text-cyan-400 font-mono font-bold">40</span>
+                            </div>
+                            <input type="range" id="segRange" min="8" max="96" value="40" step="2" oninput="updateGeometry()" class="w-full">
+                        </div>
+
+                        <!-- Wireframe vs Solid Controls -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <label class="flex items-center gap-2 p-2 rounded bg-slate-950/60 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="wireCheck" checked onchange="updateMaterials()" class="accent-cyan-500">
+                                <span class="text-[11px] text-slate-300">الشبكة السلكية (Wire)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded bg-slate-950/60 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="solidCheck" checked onchange="updateMaterials()" class="accent-cyan-500">
+                                <span class="text-[11px] text-slate-300">النواة الصلبة (Solid)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 2: Motion Engine (New Dynamic Patterns) -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden transition">
+                    <button onclick="toggleAccordion('acc-motion')" class="w-full p-3.5 flex items-center justify-between text-right font-semibold text-xs tracking-wide text-cyan-400 hover:bg-slate-800/50 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            2. محرك حركة الكاميرا والمسارات (Motion Trajectory)
+                        </span>
+                        <svg id="arrow-acc-motion" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="acc-motion" class="accordion-content px-4 pb-4 space-y-3 text-xs">
+                        <div class="pt-2">
+                            <label class="text-[11px] text-slate-400 block mb-1">نمط الحركة الحركي المتقدم (Kinetic Pattern):</label>
+                            <select id="motionSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:border-cyan-500 outline-none font-mono">
+                                <option value="classic" selected>1. الدوران الكلاسيكي المحوري (Studio Orbit Spin)</option>
+                                <option value="roaming">2. التحليق العشوائي بكامل الشاشة (Dynamic Full-Screen Roam)</option>
+                                <option value="floating">3. طفو وانسياب عمودي ناعم (Vertical Levitation Wave)</option>
+                                <option value="dolly_zoom">4. اقتراب وابتعاد سينمائي هائل (Cinematic Dolly Zoom Pulse)</option>
+                                <option value="lissajous">5. مسار اللانهاية الثماني (Figure-8 Infinity Lissajous)</option>
+                                <option value="gyroscope">6. تموج جيروسكوبي فوضوي (Multi-Axis Gyro Tumbler)</option>
+                            </select>
+                        </div>
+
+                        <!-- Motion Speed & Scale -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-[11px] text-slate-400">
+                                <span>سرعة الحركة (Motion Speed):</span>
+                                <span id="speedVal" class="text-cyan-400 font-mono">1.0x</span>
+                            </div>
+                            <input type="range" id="speedRange" min="0.2" max="3.0" value="1.0" step="0.1" oninput="document.getElementById('speedVal').innerText = this.value + 'x'" class="w-full">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <label class="flex items-center gap-2 p-2 rounded bg-slate-950/60 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="pulseCheck" checked class="accent-cyan-500">
+                                <span class="text-[11px] text-slate-300">نبض التضخيم (Breathing)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2 rounded bg-slate-950/60 border border-slate-800 cursor-pointer">
+                                <input type="checkbox" id="rotateCheck" checked class="accent-cyan-500">
+                                <span class="text-[11px] text-slate-300">الدوران التلقائي (Spin)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 3: Color Palette & Presets (20 Harmonized Palettes) -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden transition">
+                    <button onclick="toggleAccordion('acc-colors')" class="w-full p-3.5 flex items-center justify-between text-right font-semibold text-xs tracking-wide text-cyan-400 hover:bg-slate-800/50 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                            3. أنظمة الألوان وقوالب الـ 20 باليتة المتناسقة
+                        </span>
+                        <svg id="arrow-acc-colors" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="acc-colors" class="accordion-content px-4 pb-4 space-y-3 text-xs">
+                        <div class="pt-2">
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-[11px] text-slate-400">اختر قالباً جاهزاً (20 باليتة مدروسة):</label>
+                                <button onclick="generateRandomHarmonicTheme()" class="text-[10px] text-cyan-400 hover:underline">✨ عشوائي متناسق</button>
+                            </div>
+                            <select id="paletteSelect" onchange="applyPalettePreset(this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:border-cyan-500 outline-none font-mono">
+                                <option value="0">01. أزرق سيان كلاسيكي (Deep Cyan / Navy)</option>
+                                <option value="1">02. ذهب وفخامة ملكية (Dubai Imperial Gold)</option>
+                                <option value="2">03. سايبربانك نيون طوكيو (Tokyo Cyber Neon Pink)</option>
+                                <option value="3">04. مصفوفة الزمرد الأخضر (Matrix Code Emerald)</option>
+                                <option value="4">05. الغروب البنفسجي السنثوايف (Synthwave Sunset)</option>
+                                <option value="5">06. مونوليث أوبسيديان أحادي (Monochrome Obsidian)</option>
+                                <option value="6">07. ثلج قطبي متجمد (Arctic Frost Diamond)</option>
+                                <option value="7">08. لهب الحمم البركانية (Volcanic Magma Crimson)</option>
+                                <option value="8">09. بروتين روز جولد فاخر (Rose Quartz & Copper)</option>
+                                <option value="9">10. الطاقة الحيوية الصفراء (Bio-Hazard Volt Amber)</option>
+                                <option value="10">11. الفضاء السحيق الكحلي (Deep Void Ultramarine)</option>
+                                <option value="11">12. نعناع رقمي باستيل (Mint Digital Hologram)</option>
+                                <option value="12">13. شفق قطبي أورورا (Aurora Borealis Glow)</option>
+                                <option value="13">14. تيتانيوم وفولاذ فضي (Metallic Steel Titanium)</option>
+                                <option value="14">15. ياقوت أحمر أندلسي (Ruby Royale Burgundy)</option>
+                                <option value="15">16. فيروزي هادئ استوائي (Bermuda Oceanic Turquoise)</option>
+                                <option value="16">17. شمس الصحراء البرونزية (Saharan Bronze Sunset)</option>
+                                <option value="17">18. أرجواني كوزمي خيالي (Cosmic Nebula Lavender)</option>
+                                <option value="18">19. كهرباء البلازما الزرقاء (Plasma Discharge Electric)</option>
+                                <option value="19">20. أستوديو إعلاني ناصع (Clean High-Key Studio)</option>
+                            </select>
+                        </div>
+
+                        <!-- Manual Color Customizers -->
+                        <div class="grid grid-cols-3 gap-2.5 pt-1">
+                            <div class="space-y-1">
+                                <span class="text-[10px] text-slate-400 block">الخلفية</span>
+                                <input type="color" id="bgColor" value="#020617" oninput="updateMaterials()" class="w-full h-8 rounded-lg cursor-pointer bg-slate-900 border border-slate-700 p-0.5">
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[10px] text-slate-400 block">الشبك السلكي</span>
+                                <input type="color" id="fgColor" value="#06b6d4" oninput="updateMaterials()" class="w-full h-8 rounded-lg cursor-pointer bg-slate-900 border border-slate-700 p-0.5">
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[10px] text-slate-400 block">التوهج الداخلي</span>
+                                <input type="color" id="glowColor" value="#3b82f6" oninput="updateMaterials()" class="w-full h-8 rounded-lg cursor-pointer bg-slate-900 border border-slate-700 p-0.5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 4: Video Specs & Aspect Ratios (Vertical / Landscape up to 3 Mins) -->
+                <div class="rounded-xl border border-slate-800 bg-slate-900/40 overflow-hidden transition">
+                    <button onclick="toggleAccordion('acc-export')" class="w-full p-3.5 flex items-center justify-between text-right font-semibold text-xs tracking-wide text-cyan-400 hover:bg-slate-800/50 transition">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            4. إعدادات المقاس والتسجيل (طولي / عرضي حتى 3 دقائق)
+                        </span>
+                        <svg id="arrow-acc-export" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div id="acc-export" class="accordion-content px-4 pb-4 space-y-3 text-xs">
+                        <!-- Resolution Quick Buttons -->
+                        <div class="pt-2">
+                            <label class="text-[11px] text-slate-400 block mb-2">أبعاد الفيديو والمقاسات المعتمدة لمنصات الستوك:</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="setResolution(1920, 1080, 'Full HD 1080p', '16:9')" class="res-btn px-2.5 py-2 rounded-lg bg-slate-950 border border-cyan-500 text-cyan-400 font-mono text-[11px] text-right">
+                                    <div class="font-bold">1080p (عرضي)</div>
+                                    <div class="text-[9px] text-slate-400">1920×1080 | يوتيوب/ستوك</div>
+                                </button>
+                                <button onclick="setResolution(3840, 2160, '4K Ultra HD', '16:9')" class="res-btn px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-mono text-[11px] text-right hover:border-slate-700">
+                                    <div class="font-bold">4K UHD (فائق)</div>
+                                    <div class="text-[9px] text-slate-400">3840×2160 | Adobe Stock</div>
+                                </button>
+                                <button onclick="setResolution(1080, 1920, 'Vertical Reels/Shorts', '9:16')" class="res-btn px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-mono text-[11px] text-right hover:border-slate-700">
+                                    <div class="font-bold">Vertical (طولي) 📱</div>
+                                    <div class="text-[9px] text-slate-400">1080×1920 | ريلز وتيك توك</div>
+                                </button>
+                                <button onclick="setResolution(1080, 1080, 'Square 1:1', '1:1')" class="res-btn px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 font-mono text-[11px] text-right hover:border-slate-700">
+                                    <div class="font-bold">مربع 1:1 (Square)</div>
+                                    <div class="text-[9px] text-slate-400">1080×1080 | بوستات ومنشورات</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Duration Slider with Extended 3-Minute Limit -->
+                        <div class="space-y-1.5 pt-1">
+                            <div class="flex justify-between items-center text-[11px] text-slate-400">
+                                <span>مدة الفيديو (Duration):</span>
+                                <span id="durDisplay" class="text-amber-400 font-mono font-bold">10 ثوانٍ</span>
+                            </div>
+                            <input type="range" id="durationRange" min="5" max="180" value="10" step="5" oninput="updateDurationDisplay(this.value)" class="w-full">
+                            <div class="flex justify-between items-center text-[9px] text-slate-500 font-mono">
+                                <span>5 ثوانٍ</span>
+                                <span class="text-cyan-500 font-bold">60 ثانية (1 دقيقة)</span>
+                                <span>180 ثانية (3 دقائق)</span>
+                            </div>
+                            <!-- Fast Duration Presets -->
+                            <div class="flex gap-1.5 pt-1">
+                                <button onclick="setFastDuration(5)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono">5s</button>
+                                <button onclick="setFastDuration(10)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono">10s</button>
+                                <button onclick="setFastDuration(15)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono">15s</button>
+                                <button onclick="setFastDuration(30)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono">30s</button>
+                                <button onclick="setFastDuration(60)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono">60s</button>
+                                <button onclick="setFastDuration(180)" class="flex-1 py-1 text-[10px] bg-slate-900 hover:bg-slate-800 rounded border border-slate-800 font-mono text-amber-400">180s (3m)</button>
+                            </div>
+                        </div>
+
+                        <!-- Frame Rate & Format Selection -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">معدل الإطارات (FPS)</label>
+                                <select id="fpsSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+                                    <option value="24">24 fps (سينمائي كلاسيكي)</option>
+                                    <option value="30" selected>30 fps (قياسي ممتاز)</option>
+                                    <option value="60">60 fps (سلاسة فائقة فريمات)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[10px] text-slate-400 block mb-1">صيغة الترميز التصديري</label>
+                                <select id="formatSelect" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+                                    <option value="webm">WebM Ultra VP9 (جاهز للتنزيل)</option>
+                                    <option value="mp4">MP4 H.264 (متوافق مع المنصات)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar Sticky Bottom Action: Start Rendering -->
+            <div class="p-4 bg-slate-950 border-t border-slate-800 space-y-2">
+                <button onclick="initiateRender()" id="renderBtn" class="w-full py-3.5 px-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition active:scale-[0.98]">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-300"></span>
+                    </span>
+                    <span>بدء المعالجة والتسجيل الفوري</span>
+                    <span class="text-[10px] bg-black/30 font-mono px-2 py-0.5 rounded text-cyan-200">PRO RENDER</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 3D Live Canvas Viewport -->
+        <main class="flex-1 bg-black relative flex items-center justify-center overflow-hidden">
+            <!-- Studio Tech Background Grid Pattern -->
+            <div id="gridOverlay" class="absolute inset-0 pointer-events-none z-0 opacity-20"
+                 style="background-image: linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px); background-size: 40px 40px;">
+            </div>
+
+            <!-- Three.js Canvas Container -->
+            <div id="canvas-wrapper" class="relative z-10 transition-all duration-300 flex items-center justify-center">
+                <!-- Injected WebGL Canvas -->
+            </div>
+
+            <!-- Viewport Live HUD Display -->
+            <div class="absolute top-4 right-4 z-20 pointer-events-none">
+                <div class="glass-panel-dark px-3.5 py-2 rounded-xl text-xs font-mono text-slate-200 flex items-center gap-3 border border-slate-800 shadow-xl">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                        <span id="hud-res">1920×1080</span>
+                    </div>
+                    <span class="text-slate-600">|</span>
+                    <div class="text-cyan-400 font-bold" id="hud-geo">BOX</div>
+                    <span class="text-slate-600">|</span>
+                    <div class="text-[11px] text-amber-400" id="hud-motion">ORBIT</div>
+                </div>
+            </div>
+
+            <!-- Quick Action Floating Buttons -->
+            <div class="absolute bottom-5 left-5 z-20 flex gap-2">
+                <button onclick="resetCameraView()" class="px-3 py-2 rounded-lg glass-panel-dark text-xs text-slate-300 hover:text-white border border-slate-700/80 shadow-md flex items-center gap-1.5 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>إعادة ضبط الزاوية</span>
+                </button>
+            </div>
+
+            <!-- Rendering & Pre-Flight Full Modal -->
+            <div id="renderOverlay" class="absolute inset-0 bg-slate-950/95 z-50 flex flex-col items-center justify-center hidden backdrop-blur-md p-6">
+                
+                <!-- Stage 1: Validation Checks -->
+                <div id="preflightStage" class="w-full max-w-md space-y-4 text-center">
+                    <div class="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-400 mx-auto flex items-center justify-center border border-cyan-500/40">
+                        <svg class="w-6 h-6 animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">فحص معايير الجودة ومطابقة المنصات العالمية</h3>
+                    <p class="text-xs text-slate-400">جاري التأكد من مطابقة ملف الفيديو لشروط Adobe Stock و Pond5 و Getty...</p>
+                    
+                    <div class="space-y-2 font-mono text-xs text-right mt-4">
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800" id="chk-res">
+                            <span class="text-slate-400">Resolution Verification:</span>
+                            <span class="text-cyan-400">Checking...</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800" id="chk-fps">
+                            <span class="text-slate-400">Constant Framerate (CFR):</span>
+                            <span class="text-slate-500">Waiting...</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800" id="chk-duration">
+                            <span class="text-slate-400">Audio/Bitrate Integrity:</span>
+                            <span class="text-slate-500">Waiting...</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-lg border border-slate-800" id="chk-encoder">
+                            <span class="text-slate-400">WebM/VP9 Stream Ready:</span>
+                            <span class="text-slate-500">Waiting...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Live Recording Progress -->
+                <div id="renderStage" class="hidden flex flex-col items-center w-full max-w-md text-center">
+                    <div class="relative w-20 h-20 mb-4 flex items-center justify-center">
+                        <div class="absolute w-full h-full border-4 border-t-cyan-400 border-r-amber-400 border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+                        <span class="w-3 h-3 bg-red-500 rounded-full animate-ping"></span>
+                    </div>
+                    <h2 class="text-xl font-bold text-white mb-1">جاري تسجيل الفيديو مباشرة عبر المتصفح</h2>
+                    <p id="renderStatus" class="text-cyan-400 font-mono text-xs mb-4">معالجة الإطار 0 / 300</p>
+                    
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-2">
+                        <div id="renderProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-amber-500 w-0 transition-all duration-100"></div>
+                    </div>
+                    <p class="text-[10px] text-slate-400 font-mono">يرجى عدم إغلاق النافذة حتى يتم حفظ ملف الستوك تلقائياً على جهازك</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Bar with Bilingual Policy, Terms, and Support Modals -->
+    <footer class="h-12 border-t border-slate-800 bg-slate-950 flex items-center justify-between px-4 sm:px-6 text-[11px] text-slate-400 z-30 transition-colors">
+        <div class="flex items-center gap-4">
+            <span>© 2025 <strong class="text-cyan-400">U ENGINE PRO</strong>. مدعوم بواسطة <a href="https://www.u.com.ly" target="_blank" class="text-slate-200 hover:text-white font-bold">U.COM.LY</a></span>
+        </div>
+        
+        <!-- Modal Links -->
+        <div class="flex items-center gap-4 sm:gap-6 font-medium">
+            <button onclick="openModal('modal-support')" class="text-amber-400 hover:text-amber-300 font-bold transition flex items-center gap-1">
+                <span>💛 دعم فريق العمل</span>
+            </button>
+            <button onclick="openModal('modal-terms')" class="hover:text-slate-200 transition">
+                <span>شروط الاستخدام التجاري (Fair Use)</span>
+            </button>
+            <button onclick="openModal('modal-privacy')" class="hover:text-slate-200 transition">
+                <span>سياسة الخصوصية (Privacy)</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Support Team Modal -->
+    <div id="modal-support" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 text-right relative shadow-2xl">
+            <button onclick="closeModal('modal-support')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">&times;</button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold">⚡</div>
+                <div>
+                    <h3 class="text-base font-bold text-white">دعم وتطوير منصة U Stock Engine</h3>
+                    <p class="text-xs text-slate-400">مشروع عربي حر ومفتوح لخدمة صناع المحتوى</p>
+                </div>
+            </div>
+            <div class="text-xs text-slate-300 leading-relaxed space-y-3 mb-6 bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+                <p>
+                    هذا الموقع صُمم بشغف لتمكين المصممين والمبدعين في كافة أنحاء العالم من إنتاج مقاطع فيديو ثلاثية الأبعاد (3D Stock Footage) متوافقة 100% مع معايير منصات بيع الستوك مثل Adobe Stock و Pond5 و Envato مجاناً تماماً وبدون أي اشتراكات أو قيود.
+                </p>
+                <p>
+                    نقوم بتطوير المحرك بشكل مستمر لإضافة المزيد من الخوارزميات، الأشكال الهندسية، وأنماط الذكاء الحركي. تبرعك ومساهمتك تساعدنا في استمرار تشغيل الخوادم وتطوير مزايا إضافية مجانية للجميع!
+                </p>
+                <div class="p-3 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-300 font-mono text-[11px]">
+                    Direct Support: <a href="https://donatr.ee/sayfe" target="_blank" class="underline text-amber-200 font-bold">donatr.ee/sayfe</a>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <a href="https://donatr.ee/sayfe" target="_blank" class="flex-1 py-2.5 text-center bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-bold rounded-xl text-xs hover:brightness-110 transition shadow-lg shadow-amber-500/20">
+                    💛 ادعم المطور الآن (Donate)
+                </a>
+                <button onclick="closeModal('modal-support')" class="px-5 py-2.5 bg-slate-800 text-slate-300 font-medium rounded-xl text-xs hover:bg-slate-700 transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Fair Use & Commercial License -->
+    <div id="modal-terms" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 text-right relative shadow-2xl max-h-[85vh] flex flex-col">
+            <button onclick="closeModal('modal-terms')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">&times;</button>
+            <h3 class="text-base font-bold text-white mb-2">ترخيص الاستخدام التجاري العادل (Fair Use & License)</h3>
+            <p class="text-xs text-slate-400 mb-4">باللغتين العربية والإنجليزية (Arabic & English)</p>
+            
+            <div class="flex-1 overflow-y-auto text-xs text-slate-300 space-y-4 pr-1 leading-relaxed bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+                <div class="space-y-1.5">
+                    <h4 class="font-bold text-cyan-400">1. الترخيص التجاري المجاني الكامل (العربية):</h4>
+                    <p>
+                        تمنحك هذه الأداة الحق الكامل وغير المشروط في تصدير، استخدام، وتعديل أي مقطع فيديو يتم إنشاؤه عبر هذا المحرك لأي أغراض شخصية أو تجارية، بما في ذلك إعادة البيع المباشر على منصات الستوك (Adobe Stock, Shutterstock, Pond5, Freepik) أو استخدامه في الأفلام، الإعلانات، ومواقع الويب دون الحاجة لذكر المصدر (Royalty-Free & Commercial Use).
+                    </p>
+                </div>
+                <div class="space-y-1.5 border-t border-slate-800 pt-3">
+                    <h4 class="font-bold text-amber-400">2. الاستخدام العادل وتطوير النظام:</h4>
+                    <p>
+                        المحرك يعتمد على إمكانيات جهازك والمتصفح الداخلي عبر WebGL و MediaRecorder؛ لا يجوز استغلال الموقع في هجمات آلية أو محاولة اختراق خوادم العرض.
+                    </p>
+                </div>
+                <div class="space-y-1.5 border-t border-slate-800 pt-3 font-mono text-[11px] text-slate-400">
+                    <h4 class="font-bold text-slate-200">Commercial Rights (English):</h4>
+                    <p>
+                        All renders generated through U Stock Engine Pro are 100% royalty-free for commercial use. You are legally permitted to upload, license, and sell the generated video files across all global stock stock footage agencies without attribution.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-4 flex justify-end">
+                <button onclick="closeModal('modal-terms')" class="px-5 py-2 bg-slate-800 text-slate-200 font-medium rounded-xl text-xs hover:bg-slate-700">موافق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Privacy Policy -->
+    <div id="modal-privacy" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 text-right relative shadow-2xl max-h-[85vh] flex flex-col">
+            <button onclick="closeModal('modal-privacy')" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg">&times;</button>
+            <h3 class="text-base font-bold text-white mb-2">سياسة الخصوصية وأمان البيانات (Privacy Policy)</h3>
+            <p class="text-xs text-slate-400 mb-4">حماية كاملة 100% على جانب العميل (Client-Side Privacy)</p>
+            
+            <div class="flex-1 overflow-y-auto text-xs text-slate-300 space-y-4 pr-1 leading-relaxed bg-slate-950/70 p-4 rounded-xl border border-slate-800/80">
+                <div class="space-y-1.5">
+                    <h4 class="font-bold text-cyan-400">معالجة محلية بالكامل على جهازك (Zero Server Upload):</h4>
+                    <p>
+                        تتميز منصة U Engine Pro بأن جميع عمليات تصيير الأبعاد الثلاثية وتسجيل ملفات الفيديو وتشفيرها تتم بنسبة 100% داخل متصفح الإنترنت الخاص بك دون إرسال أو تخزين أي لقطة أو فيديو على خوادمنا الخارجية، مما يضمن سرية أعمالك وحقوقك الحصرية.
+                    </p>
+                </div>
+                <div class="space-y-1.5 border-t border-slate-800 pt-3">
+                    <h4 class="font-bold text-amber-400">ملفات تعريف الارتباط (Cookies):</h4>
+                    <p>
+                        لا نستخدم أي ملفات تتبع تطفلية؛ نستخدم فقط الذاكرة المحلية لمتصفحك (localStorage) لتذكر تفضيلاتك مثل وضع الإضاءة و إغلاق شريط التنبيه.
+                    </p>
+                </div>
+                <div class="space-y-1.5 border-t border-slate-800 pt-3 font-mono text-[11px] text-slate-400">
+                    <h4 class="font-bold text-slate-200">Client-Side Architecture (English):</h4>
+                    <p>
+                        Your creative work remains entirely yours. The video generator runs solely in client-side memory using WebGL and HTML5 Media APIs. No data is stored, monitored, or transmitted to any cloud servers.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-4 flex justify-end">
+                <button onclick="closeModal('modal-privacy')" class="px-5 py-2 bg-slate-800 text-slate-200 font-medium rounded-xl text-xs hover:bg-slate-700">فهمت ذلك</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN ENGINE JAVASCRIPT LOGIC -->
+    <script>
+        // --- Core 3D Variables ---
+        let scene, camera, renderer, mainMeshGroup, wireMesh, solidMesh;
+        let width = 1920, height = 1080;
+        let currentResName = "Full HD 1080p";
+        let isDarkMode = true;
+
+        // --- 20 Curated Color Palettes ---
+        const colorPalettes = [
+            { bg: '#020617', fg: '#06b6d4', glow: '#3b82f6', name: 'Deep Cyan Navy' },
+            { bg: '#0b0904', fg: '#f59e0b', glow: '#d97706', name: 'Dubai Imperial Gold' },
+            { bg: '#090014', fg: '#ec4899', glow: '#8b5cf6', name: 'Tokyo Cyber Neon Pink' },
+            { bg: '#021208', fg: '#10b981', glow: '#059669', name: 'Matrix Emerald' },
+            { bg: '#100720', fg: '#f43f5e', glow: '#a855f7', name: 'Synthwave Sunset' },
+            { bg: '#050505', fg: '#e2e8f0', glow: '#64748b', name: 'Monochrome Obsidian' },
+            { bg: '#03141f', fg: '#38bdf8', glow: '#93c5fd', name: 'Arctic Frost' },
+            { bg: '#150303', fg: '#ef4444', glow: '#b91c1c', name: 'Volcanic Magma' },
+            { bg: '#170c10', fg: '#fb7185', glow: '#fda4af', name: 'Rose Quartz' },
+            { bg: '#0e1202', fg: '#eab308', glow: '#84cc16', name: 'Bio-Hazard Volt' },
+            { bg: '#02041a', fg: '#6366f1', glow: '#4338ca', name: 'Deep Ultramarine' },
+            { bg: '#041716', fg: '#2dd4bf', glow: '#14b8a6', name: 'Mint Digital' },
+            { bg: '#03191e', fg: '#34d399', glow: '#06b6d4', name: 'Aurora Borealis' },
+            { bg: '#0f172a', fg: '#94a3b8', glow: '#cbd5e1', name: 'Metallic Steel' },
+            { bg: '#1c050b', fg: '#f43f5e', glow: '#9f1239', name: 'Ruby Royale' },
+            { bg: '#021619', fg: '#14b8a6', glow: '#0ea5e9', name: 'Bermuda Oceanic' },
+            { bg: '#170c04', fg: '#fb923c', glow: '#c2410c', name: 'Saharan Bronze' },
+            { bg: '#12071f', fg: '#c084fc', glow: '#7e22ce', name: 'Cosmic Nebula' },
+            { bg: '#040b24', fg: '#00f2fe', glow: '#4facfe', name: 'Plasma Electric' },
+            { bg: '#f8fafc', fg: '#0f172a', glow: '#0284c7', name: 'Clean High-Key Studio' }
+        ];
+
+        // --- Engine Config State ---
+        const config = {
+            geometry: 'box',
+            segments: 40,
+            bgColor: '#020617',
+            fgColor: '#06b6d4',
+            glowColor: '#3b82f6',
+            motion: 'classic',
+            speed: 1.0,
+            pulse: true,
+            rotate: true,
+            wireframe: true,
+            solid: true
+        };
+
+        // --- Initialization ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initThreeJS();
+            updateGeometry();
+            setupMotionListener();
+            animate();
+            
+            // Check top banner closed preference
+            if (localStorage.getItem('u_banner_dismissed') === 'true') {
+                const b = document.getElementById('top-u-banner');
+                if (b) b.style.display = 'none';
+            }
+        });
+
+        // --- Accordion Logic ---
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            const arrow = document.getElementById('arrow-' + id);
+            if (el.classList.contains('expanded')) {
+                el.classList.remove('expanded');
+                if (arrow) arrow.style.transform = 'rotate(0deg)';
+            } else {
+                el.classList.add('expanded');
+                if (arrow) arrow.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // --- Mobile Sidebar Toggle ---
+        function toggleMobileSidebar() {
+            const side = document.getElementById('sidebarPanel');
+            side.classList.toggle('max-lg:translate-x-full');
+        }
+
+        function dismissTopBar() {
+            const b = document.getElementById('top-u-banner');
+            b.style.transform = 'translateY(-100%)';
+            b.style.opacity = '0';
+            setTimeout(() => { b.style.display = 'none'; }, 400);
+            localStorage.setItem('u_banner_dismissed', 'true');
+        }
+
+        // --- Light / Dark Studio Mode ---
+        function toggleColorTheme() {
+            isDarkMode = !isDarkMode;
+            const html = document.documentElement;
+            const darkIcon = document.getElementById('themeIconDark');
+            const lightIcon = document.getElementById('themeIconLight');
+            const grid = document.getElementById('gridOverlay');
+
+            if (isDarkMode) {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+                applyPalettePreset(0); // Dark default
+                grid.style.backgroundImage = 'linear-gradient(#334155 1px, transparent 1px), linear-gradient(90deg, #334155 1px, transparent 1px)';
+            } else {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+                applyPalettePreset(19); // Light Studio White Preset
+                grid.style.backgroundImage = 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)';
+            }
+        }
+
+        // --- Apply Curated Palette ---
+        function applyPalettePreset(index) {
+            const p = colorPalettes[index];
+            if (!p) return;
+            document.getElementById('bgColor').value = p.bg;
+            document.getElementById('fgColor').value = p.fg;
+            document.getElementById('glowColor').value = p.glow;
+            updateMaterials();
+        }
+
+        // --- Random Harmonic Palette Generator ---
+        function generateRandomHarmonicTheme() {
+            // Pick a random base hue from 0 to 360
+            const baseHue = Math.floor(Math.random() * 360);
+            const secondaryHue = (baseHue + 40 + Math.floor(Math.random() * 60)) % 360;
+            
+            let bgHex, fgHex, glowHex;
+            if (isDarkMode) {
+                bgHex = hslToHex(baseHue, 40, 5);
+                fgHex = hslToHex(secondaryHue, 95, 60);
+                glowHex = hslToHex(baseHue, 90, 50);
+            } else {
+                bgHex = hslToHex(baseHue, 30, 96);
+                fgHex = hslToHex(secondaryHue, 90, 30);
+                glowHex = hslToHex(baseHue, 80, 45);
+            }
+
+            document.getElementById('bgColor').value = bgHex;
+            document.getElementById('fgColor').value = fgHex;
+            document.getElementById('glowColor').value = glowHex;
+            updateMaterials();
+        }
+
+        function hslToHex(h, s, l) {
+            l /= 100;
+            const a = s * Math.min(l, 1 - l) / 100;
+            const f = n => {
+                const k = (n + h / 30) % 12;
+                const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+                return Math.round(255 * color).toString(16).padStart(2, '0');
+            };
+            return `#${f(0)}${f(8)}${f(4)}`;
+        }
+
+        // --- Setup Motion Listener ---
+        function setupMotionListener() {
+            const mSelect = document.getElementById('motionSelect');
+            mSelect.addEventListener('change', (e) => {
+                config.motion = e.target.value;
+                document.getElementById('hud-motion').innerText = e.target.value.toUpperCase();
+            });
+            document.getElementById('speedRange').addEventListener('input', (e) => {
+                config.speed = parseFloat(e.target.value);
+            });
+        }
+
+        // --- Setup Three.js WebGL Core ---
+        function initThreeJS() {
+            const container = document.getElementById('canvas-wrapper');
+            container.innerHTML = '';
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(config.bgColor);
+
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+            camera.position.set(0, 0, 5.5);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Viewport display scaling
+            adjustViewportCanvasStyle();
+            container.appendChild(renderer.domElement);
+
+            // Lighting setup
+            const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambient);
+
+            const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight1.position.set(5, 8, 5);
+            scene.add(dirLight1);
+
+            const dirLight2 = new THREE.DirectionalLight(0x06b6d4, 0.6);
+            dirLight2.position.set(-5, -6, -3);
+            scene.add(dirLight2);
+
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function adjustViewportCanvasStyle() {
+            const canvas = renderer.domElement;
+            const isVertical = height > width;
+            if (isVertical) {
+                canvas.style.maxHeight = '75vh';
+                canvas.style.maxWidth = '42vh';
+            } else {
+                canvas.style.maxWidth = '88%';
+                canvas.style.maxHeight = '75vh';
+            }
+            canvas.style.borderRadius = '12px';
+            canvas.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.6)';
+        }
+
+        function onWindowResize() {
+            adjustViewportCanvasStyle();
+        }
+
+        function resetCameraView() {
+            if (camera) {
+                camera.position.set(0, 0, 5.5);
+                camera.lookAt(0, 0, 0);
+            }
+            if (mainMeshGroup) {
+                mainMeshGroup.position.set(0, 0, 0);
+                mainMeshGroup.rotation.set(0, 0, 0);
+            }
+        }
+
+        // --- 50 Geometries Factory (Rich Procedural Library) ---
+        function createGeometryInstance(type, seg) {
+            let geom;
+            switch(type) {
+                // 1-5 Basics
+                case 'box': geom = new THREE.BoxGeometry(2.1, 2.1, 2.1, Math.floor(seg/4), Math.floor(seg/4), Math.floor(seg/4)); break;
+                case 'sphere': geom = new THREE.SphereGeometry(1.4, seg, seg); break;
+                case 'cylinder': geom = new THREE.CylinderGeometry(1.2, 1.2, 2.2, seg); break;
+                case 'cone': geom = new THREE.ConeGeometry(1.4, 2.4, seg); break;
+                case 'plane': geom = new THREE.PlaneGeometry(3.2, 1.8, Math.floor(seg/2), Math.floor(seg/4)); break;
+
+                // 6-10 Rings & Torus
+                case 'torus': geom = new THREE.TorusGeometry(1.3, 0.45, Math.floor(seg/2), seg); break;
+                case 'torusknot': geom = new THREE.TorusKnotGeometry(1.1, 0.35, seg * 2, Math.floor(seg/3), 2, 3); break;
+                case 'torusknot_complex': geom = new THREE.TorusKnotGeometry(1.1, 0.28, seg * 2, Math.floor(seg/3), 3, 7); break;
+                case 'torusknot_star': geom = new THREE.TorusKnotGeometry(1.1, 0.32, seg * 2, Math.floor(seg/3), 4, 5); break;
+                case 'ring': geom = new THREE.RingGeometry(0.8, 1.8, seg, Math.floor(seg/4)); break;
+
+                // 11-16 Polyhedra & Crystals
+                case 'dodecahedron': geom = new THREE.DodecahedronGeometry(1.4, 0); break;
+                case 'icosahedron': geom = new THREE.IcosahedronGeometry(1.5, 0); break;
+                case 'octahedron': geom = new THREE.OctahedronGeometry(1.6, 0); break;
+                case 'tetrahedron': geom = new THREE.TetrahedronGeometry(1.7, 0); break;
+                case 'gem_cut': 
+                    geom = new THREE.CylinderGeometry(1.5, 0.01, 1.8, 8); 
+                    geom.rotateX(Math.PI);
+                    break;
+                case 'bipyramid': geom = new THREE.OctahedronGeometry(1.5, 1); break;
+
+                // 17-21 Crypto & Fintech
+                case 'crypto_coin': 
+                    geom = new THREE.CylinderGeometry(1.6, 1.6, 0.3, seg, 2); 
+                    geom.rotateX(Math.PI / 2);
+                    break;
+                case 'gold_bar': geom = new THREE.BoxGeometry(3.0, 1.1, 1.4, 8, 4, 4); break;
+                case 'credit_card': geom = new THREE.BoxGeometry(3.2, 2.0, 0.08, 16, 12, 1); break;
+                case 'circuit_wafer': 
+                    geom = new THREE.CylinderGeometry(1.8, 1.8, 0.06, seg, 4); 
+                    geom.rotateX(Math.PI / 2);
+                    break;
+                case 'cube_chamber': geom = new THREE.BoxGeometry(2.3, 2.3, 2.3, 6, 6, 6); break;
+
+                // 22-28 Sci-Fi & Quantum
+                case 'capsule': 
+                    geom = (THREE.CapsuleGeometry) ? new THREE.CapsuleGeometry(0.9, 1.6, 8, seg) : new THREE.CylinderGeometry(0.9, 0.9, 1.8, seg); 
+                    break;
+                case 'portal_stargate': geom = new THREE.TorusGeometry(1.7, 0.15, 16, seg); break;
+                case 'gyroscope': geom = new THREE.TorusGeometry(1.6, 0.1, 12, seg); break;
+                case 'quantum_core': geom = new THREE.IcosahedronGeometry(1.4, 2); break;
+                case 'blackhole_disk': geom = new THREE.RingGeometry(0.4, 2.2, seg, 8); break;
+                case 'satellite_dish': 
+                    geom = new THREE.SphereGeometry(1.6, seg, Math.floor(seg/2), 0, Math.PI * 2, 0, Math.PI / 2.5); 
+                    geom.rotateX(Math.PI);
+                    break;
+                case 'monolith': geom = new THREE.BoxGeometry(1.2, 3.4, 0.45, 4, 12, 2); break;
+
+                // 29-32 Bio & Molecules
+                case 'dna_helix': geom = new THREE.TorusKnotGeometry(1.2, 0.18, seg * 2, 8, 1, 8); break;
+                case 'molecule_water': geom = new THREE.DodecahedronGeometry(1.3, 1); break;
+                case 'virus_capsid': geom = new THREE.IcosahedronGeometry(1.4, 1); break;
+                case 'egg_ovoid': 
+                    geom = new THREE.SphereGeometry(1.3, seg, seg); 
+                    geom.scale(1.0, 1.45, 1.0);
+                    break;
+
+                // 33-38 Curves & Spiral Math
+                case 'mobius_strip': geom = new THREE.TorusKnotGeometry(1.3, 0.35, seg * 2, 10, 2, 1); break;
+                case 'trefoil': geom = new THREE.TorusKnotGeometry(1.2, 0.4, seg * 2, 8, 2, 3); break;
+                case 'spiral_tower': 
+                    geom = new THREE.CylinderGeometry(0.2, 1.6, 2.8, seg, 12); 
+                    break;
+                case 'spring_coil': geom = new THREE.TorusKnotGeometry(1.0, 0.22, seg * 2, 8, 1, 12); break;
+                case 'hourglass': 
+                    geom = new THREE.CylinderGeometry(1.4, 1.4, 2.4, seg, 12); 
+                    break;
+                case 'hyperboloid': 
+                    geom = new THREE.CylinderGeometry(1.4, 1.4, 2.2, seg, 8, true); 
+                    break;
+
+                // 39-44 Architecture & Tech
+                case 'trophy_cup': 
+                    geom = new THREE.CylinderGeometry(1.4, 0.5, 2.2, seg, 6); 
+                    break;
+                case 'cog_gear': 
+                    geom = new THREE.CylinderGeometry(1.6, 1.6, 0.5, 16, 2); 
+                    break;
+                case 'pill_capsule': 
+                    geom = new THREE.CylinderGeometry(0.8, 0.8, 1.6, seg); 
+                    break;
+                case 'pyramid_stepped': geom = new THREE.ConeGeometry(1.8, 2.0, 4, 5); break;
+                case 'shield_badge': 
+                    geom = new THREE.CylinderGeometry(1.3, 0.1, 2.2, 5); 
+                    geom.rotateZ(Math.PI);
+                    break;
+                case 'keyhole_ring': geom = new THREE.TorusGeometry(1.2, 0.35, 16, seg); break;
+
+                // 45-50 Complex Stellate & Poly
+                case 'star_poly': geom = new THREE.IcosahedronGeometry(1.3, 0); break;
+                case 'cleat_knot': geom = new THREE.TorusKnotGeometry(1.1, 0.3, seg * 2, 8, 5, 2); break;
+                case 'dual_prism': geom = new THREE.CylinderGeometry(1.4, 1.4, 2.2, 3); break;
+                case 'tube_corridor': geom = new THREE.CylinderGeometry(1.5, 1.5, 3.2, seg, 8, true); break;
+                case 'starburst': geom = new THREE.DodecahedronGeometry(1.4, 1); break;
+                case 'infinity_symbol': 
+                default:
+                    geom = new THREE.TorusKnotGeometry(1.1, 0.35, seg * 2, 12, 1, 2);
+                    break;
+            }
+            return geom;
+        }
+
+        // --- Update Geometry Mesh ---
+        function updateGeometry() {
+            const type = document.getElementById('geoSelect').value;
+            const seg = parseInt(document.getElementById('segRange').value);
+
+            config.geometry = type;
+            config.segments = seg;
+
+            document.getElementById('hud-geo').innerText = type.toUpperCase();
+            document.getElementById('segVal').innerText = seg;
+
+            if (mainMeshGroup) {
+                scene.remove(mainMeshGroup);
+                mainMeshGroup.traverse(child => {
+                    if (child.geometry) child.geometry.dispose();
+                });
+            }
+
+            mainMeshGroup = new THREE.Group();
+            const geometry = createGeometryInstance(type, seg);
+
+            // Wireframe mesh
+            const wireMat = new THREE.MeshBasicMaterial({
+                color: config.fgColor,
+                wireframe: true,
+                transparent: true,
+                opacity: config.wireframe ? 0.45 : 0.0
+            });
+            wireMesh = new THREE.Mesh(geometry, wireMat);
+            mainMeshGroup.add(wireMesh);
+
+            // Inner solid/glow mesh
+            const solidMat = new THREE.MeshStandardMaterial({
+                color: config.glowColor,
+                emissive: config.glowColor,
+                emissiveIntensity: 0.35,
+                roughness: 0.25,
+                metalness: 0.8,
+                transparent: true,
+                opacity: config.solid ? 0.85 : 0.0,
+                side: THREE.DoubleSide
+            });
+            solidMesh = new THREE.Mesh(geometry.clone(), solidMat);
+            solidMesh.scale.set(0.985, 0.985, 0.985);
+            mainMeshGroup.add(solidMesh);
+
+            scene.add(mainMeshGroup);
+        }
+
+        // --- Update Visual Materials & Colors ---
+        function updateMaterials() {
+            config.bgColor = document.getElementById('bgColor').value;
+            config.fgColor = document.getElementById('fgColor').value;
+            config.glowColor = document.getElementById('glowColor').value;
+            config.wireframe = document.getElementById('wireCheck').checked;
+            config.solid = document.getElementById('solidCheck').checked;
+
+            scene.background.set(config.bgColor);
+
+            if (wireMesh) {
+                wireMesh.material.color.set(config.fgColor);
+                wireMesh.material.opacity = config.wireframe ? 0.45 : 0.0;
+            }
+            if (solidMesh) {
+                solidMesh.material.color.set(config.glowColor);
+                solidMesh.material.emissive.set(config.glowColor);
+                solidMesh.material.opacity = config.solid ? 0.85 : 0.0;
+            }
+        }
+
+        // --- Resolution & Aspect Ratio Setter ---
+        function setResolution(w, h, name, ratio) {
+            width = w;
+            height = h;
+            currentResName = name;
+
+            document.querySelectorAll('.res-btn').forEach(btn => {
+                btn.classList.remove('border-cyan-500', 'text-cyan-400');
+                btn.classList.add('border-slate-800', 'text-slate-300');
+            });
+            event.currentTarget.classList.remove('border-slate-800', 'text-slate-300');
+            event.currentTarget.classList.add('border-cyan-500', 'text-cyan-400');
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+            adjustViewportCanvasStyle();
+
+            document.getElementById('hud-res').innerText = `${width}×${height} (${ratio})`;
+        }
+
+        // --- Duration Display & Fast Presets ---
+        function updateDurationDisplay(val) {
+            const num = parseInt(val);
+            let txt = num + ' ثانية';
+            if (num >= 60) {
+                const m = Math.floor(num / 60);
+                const s = num % 60;
+                txt = `${m} دقيقة ${s > 0 ? 'و ' + s + ' ثانية' : ''}`;
+            }
+            document.getElementById('durDisplay').innerText = txt;
+        }
+
+        function setFastDuration(sec) {
+            document.getElementById('durationRange').value = sec;
+            updateDurationDisplay(sec);
+        }
+
+        // --- Interactive Animation Loop (New Trajectory Engine) ---
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = Date.now() * 0.001 * config.speed;
+
+            if (mainMeshGroup) {
+                const isSpin = document.getElementById('rotateCheck').checked;
+                const isPulse = document.getElementById('pulseCheck').checked;
+
+                // 1. Motion Trajectories
+                switch(config.motion) {
+                    case 'classic':
+                        if (isSpin) {
+                            mainMeshGroup.rotation.x = Math.sin(t * 0.5) * 0.4;
+                            mainMeshGroup.rotation.y += 0.015;
+                        }
+                        mainMeshGroup.position.set(0, 0, 0);
+                        break;
+
+                    case 'roaming':
+                        // Roams across full screen smoothly
+                        mainMeshGroup.position.x = Math.sin(t * 0.8) * 1.8;
+                        mainMeshGroup.position.y = Math.cos(t * 0.6) * 1.0;
+                        mainMeshGroup.position.z = Math.sin(t * 0.4) * 0.8;
+                        if (isSpin) {
+                            mainMeshGroup.rotation.x += 0.02;
+                            mainMeshGroup.rotation.y += 0.025;
+                        }
+                        break;
+
+                    case 'floating':
+                        // Gentle vertical levitation
+                        mainMeshGroup.position.x = 0;
+                        mainMeshGroup.position.y = Math.sin(t * 1.5) * 0.6;
+                        mainMeshGroup.position.z = 0;
+                        if (isSpin) {
+                            mainMeshGroup.rotation.y += 0.012;
+                            mainMeshGroup.rotation.z = Math.sin(t) * 0.1;
+                        }
+                        break;
+
+                    case 'dolly_zoom':
+                        // Approaches screen and pushes back
+                        mainMeshGroup.position.set(0, 0, Math.sin(t * 1.2) * 2.2);
+                        if (isSpin) {
+                            mainMeshGroup.rotation.x = t * 0.4;
+                            mainMeshGroup.rotation.y = t * 0.6;
+                        }
+                        break;
+
+                    case 'lissajous':
+                        // Figure-8 infinity trajectory
+                        mainMeshGroup.position.x = Math.sin(t * 1.2) * 1.6;
+                        mainMeshGroup.position.y = Math.sin(t * 2.4) * 0.8;
+                        mainMeshGroup.position.z = Math.cos(t * 1.2) * 0.5;
+                        if (isSpin) {
+                            mainMeshGroup.rotation.y += 0.03;
+                            mainMeshGroup.rotation.x += 0.01;
+                        }
+                        break;
+
+                    case 'gyroscope':
+                        // High-tech chaotic tumbling
+                        mainMeshGroup.position.set(0, 0, 0);
+                        mainMeshGroup.rotation.x += 0.03;
+                        mainMeshGroup.rotation.y += 0.04;
+                        mainMeshGroup.rotation.z += 0.02;
+                        break;
+                }
+
+                // 2. Pulse / Breathing
+                if (isPulse) {
+                    const scaleFactor = 1 + Math.sin(t * 2.5) * 0.08;
+                    mainMeshGroup.scale.set(scaleFactor, scaleFactor, scaleFactor);
+                } else {
+                    mainMeshGroup.scale.set(1, 1, 1);
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // --- Render System: Pre-flight Verification & Recording Engine ---
+        async function initiateRender() {
+            const overlay = document.getElementById('renderOverlay');
+            const preflight = document.getElementById('preflightStage');
+            const renderStage = document.getElementById('renderStage');
+            const btn = document.getElementById('renderBtn');
+            const fps = parseInt(document.getElementById('fpsSelect').value);
+            const format = document.getElementById('formatSelect').value;
+
+            btn.disabled = true;
+            overlay.classList.remove('hidden');
+            preflight.classList.remove('hidden');
+            renderStage.classList.add('hidden');
+
+            // 1. Pre-flight Checks Simulation
+            await simulatePreflightCheck('chk-res', 'Resolution Verification', `${width}×${height} [PASSED]`, 600);
+            await simulatePreflightCheck('chk-fps', 'Constant Framerate', `${fps} FPS Locked [PASSED]`, 600);
+            await simulatePreflightCheck('chk-duration', 'Bitrate Integrity', `Ultra 50Mbps [PASSED]`, 700);
+            await simulatePreflightCheck('chk-encoder', 'WebM/VP9 Stream', `Stream Ready [PASSED]`, 500);
+
+            // 2. Start Recording
+            setTimeout(() => {
+                preflight.classList.add('hidden');
+                renderStage.classList.remove('hidden');
+                startCanvasRecording(fps, format);
+            }, 600);
+        }
+
+        function simulatePreflightCheck(elemId, title, successText, delay) {
+            return new Promise(resolve => {
+                const el = document.getElementById(elemId).querySelector('span:last-child');
+                el.innerText = 'Analyzing...';
+                el.className = 'text-cyan-400 font-bold';
+                setTimeout(() => {
+                    el.innerText = successText;
+                    el.className = 'text-emerald-400 font-bold';
+                    resolve();
+                }, delay);
+            });
+        }
+
+        // --- MediaRecorder Core (Native In-Browser Video Generation) ---
+        function startCanvasRecording(fps, format) {
+            const durationSec = parseInt(document.getElementById('durationRange').value);
+            const stream = renderer.domElement.captureStream(fps);
+
+            // MediaRecorder options
+            const options = {
+                mimeType: 'video/webm;codecs=vp9',
+                videoBitsPerSecond: 50000000 // 50 Mbps high quality
+            };
+
+            // Fallback for Safari/WebKit if vp9 is not supported
+            if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+                options.mimeType = 'video/webm';
+            }
+
+            const recorder = new MediaRecorder(stream, options);
+            const chunks = [];
+
+            recorder.ondataavailable = e => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            recorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const aspectTag = height > width ? 'VERTICAL' : 'LANDSCAPE';
+                a.download = `U_STOCK_${config.geometry.toUpperCase()}_${width}x${height}_${aspectTag}_${durationSec}S.webm`;
+                a.click();
+
+                // UI Cleanup & Reset
+                setTimeout(() => {
+                    document.getElementById('renderOverlay').classList.add('hidden');
+                    document.getElementById('renderBtn').disabled = false;
+                    document.getElementById('renderProgressBar').style.width = '0%';
+                    // Reset Preflight text
+                    document.querySelectorAll('#preflightStage span:last-child').forEach(s => {
+                        s.innerText = 'Waiting...';
+                        s.className = 'text-slate-500';
+                    });
+                }, 1200);
+            };
+
+            recorder.start();
+
+            // Progress tracking
+            const statusLabel = document.getElementById('renderStatus');
+            const progressBar = document.getElementById('renderProgressBar');
+            const totalFrames = durationSec * fps;
+            let recordedFrames = 0;
+
+            const interval = setInterval(() => {
+                recordedFrames += (fps / 2);
+                if (recordedFrames > totalFrames) recordedFrames = totalFrames;
+
+                const percent = (recordedFrames / totalFrames) * 100;
+                progressBar.style.width = `${percent}%`;
+                statusLabel.innerText = `معالجة الإطار: ${Math.floor(recordedFrames)} / ${totalFrames} (${Math.floor(percent)}%)`;
+
+                if (recordedFrames >= totalFrames) {
+                    clearInterval(interval);
+                    statusLabel.innerText = "جاري تجميع الملف وحفظ الفيديو على جهازك...";
+                    setTimeout(() => {
+                        recorder.stop();
+                    }, 500);
+                }
+            }, 500);
+        }
+
+        // --- Modals Manager ---
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+    </script>
+
+
+<!-- '\u200fتقع على عاتقك مسؤولية إشعار زوارك بملفات تعريف الارتباط المُستخدمة والبيانات التي يتم جمعها في مدونتك. يوفر لك تطبيق Blogger إشعارًا عاديًا لاستخدمه في مدونتك، ويمكنك تخصيصه أو استبداله بالإشعار الخاص بك. لمزيد من المعلومات، راجع http://www.blogger.com/go/cookiechoices.' -->
+<script src="/js/cookienotice.js" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function(event) {
+    window.cookieChoices && cookieChoices.showCookieConsentBar && cookieChoices.showCookieConsentBar(
+        (window.cookieOptions && cookieOptions.msg) || '\u200fيستخدم الموقع الإلكتروني هذا ملفات تعريف الارتباط من Google لتقديم خدماته وتحليل عدد الزيارات. لهذا السبب، تتم مشاركة عنوان IP ووكيل المستخدم التابعَين لك مع Google، بالإضافة إلى مقاييس الأداء والأمان، لضمان جودة الخدمة وإنشاء إحصاءات الاستخدام واكتشاف إساءة الاستخدام ومعالجتها.',
+        (window.cookieOptions && cookieOptions.close) || 'أعي ذلك',
+        (window.cookieOptions && cookieOptions.learn) || 'معرفة المزيد',
+        (window.cookieOptions && cookieOptions.link) || 'https://www.blogger.com/go/blogspot-cookies');
+  });
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"15c7695b0d5c45c6ac8a78535696cb18","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
   { slug: "rain", letter: "R", oldDomain: "rain.ly", name: "Rain", nameAr: "رادار المطر", desc: "متابعة الأمطار والطقس.", category: "maps", kind: "legacy", status: "soon" },
   { slug: "race", letter: "R", oldDomain: "race.to.com.ly", name: "Naboo Hydro-GP", nameAr: "سباق Naboo", desc: "تجربة سباق فضائي.", category: "games", kind: "external", status: "live", href: "https://race.to.com.ly" },
 
-  { slug: "s", letter: "S", oldDomain: "s.com.ly", name: "S-Scan", nameAr: "ماسح S", desc: "مسح QR واستخراج نص من الصور.", category: "tools", kind: "legacy", status: "soon" },
+  { slug: "s", letter: "S", oldDomain: "s.com.ly", name: "S-Scan", nameAr: "ماسح S", desc: "مسح QR واستخراج نص من الصور.", category: "tools", kind: "legacy", status: "live" },
   { slug: "sky", letter: "S", oldDomain: "sky.to.com.ly", name: "Open Sky", nameAr: "رادار الطيران", desc: "تتبع حركة الطيران على الخريطة.", category: "maps", kind: "external", status: "live", href: "https://sky.to.com.ly" },
 
   { slug: "t", letter: "T", oldDomain: "t.com.ly", name: "T", nameAr: "محرك T", desc: "عرض ومعالجة ومشاركة ملفات PDF والصور بأمان.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: t.com.ly" },
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
   { slug: "tools", letter: "T", oldDomain: "tools.to.com.ly", name: "Web Tools", nameAr: "أدوات الويب", desc: "أدوات ويب للمطورين والإنتاجية.", category: "tools", kind: "external", status: "live", href: "https://tools.to.com.ly" },
   { slug: "templates", letter: "T", oldDomain: "templates.to.com.ly", name: "Blogger Themes", nameAr: "قوالب بلوجر", desc: "قوالب بلوجر جاهزة.", category: "design", kind: "external", status: "live", href: "https://templates.to.com.ly" },
 
-  { slug: "u", letter: "U", oldDomain: "u.com.ly", name: "U Engine", nameAr: "مولّد 3D", desc: "مولّد مجسمات 3D للاستخدام التجاري.", category: "design", kind: "legacy", status: "soon" },
+  { slug: "u", letter: "U", oldDomain: "u.com.ly", name: "U Engine", nameAr: "مولّد 3D", desc: "مولّد مجسمات 3D للاستخدام التجاري.", category: "design", kind: "legacy", status: "live" },
   { slug: "unit", letter: "U", oldDomain: "unit.ly", name: "Unit", nameAr: "Unit", desc: "اسم نطاق محفوظ ضمن المحفظة.", category: "business", kind: "legacy", status: "soon" },
 
   { slug: "v", letter: "V", oldDomain: "v.com.ly", name: "V Vault", nameAr: "الموثق الآمن", desc: "حفظ رموز ومعلومات بشكل محلي.", category: "tools", kind: "legacy", status: "live", note: "كان سابقاً: v.com.ly" },
