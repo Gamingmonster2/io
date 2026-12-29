@@ -1,5 +1,7 @@
 # خطة العمل — to.com.ly
 
+> **الخطة الرئيسية للتوحيد وسقف الـ30 نطاقاً:** [`MASTER-PLAN.md`](MASTER-PLAN.md) · تحليل نافذة الـ100 يوم: [`RENEWAL-100D.md`](RENEWAL-100D.md)
+
 ## قواعد ثابتة
 
 1. **خطوة خطوة:** لكل موقع: (أ) حفظ المصدر، (ب) تحليل المنطق، (ج) إعادة تصميم، (د) نقل البيانات، (هـ) تحقق، (و) الانتقال للتالي.
@@ -16,8 +18,8 @@
 | 2 | p.com.ly | p.to.com.ly | تشخيص أعطال السيارات | **تم النقل (legacy)** |
 | 3 | g.com.ly | g.to.com.ly | الجغرافيا / GeoPoint | **تم النقل (legacy)** |
 | 4 | b.com.ly | b.to.com.ly | تصميم السوشيال | لم يبدأ (مُبقى) |
-| 5 | s.com.ly | s.to.com.ly | QR و OCR | مؤجل (ميزانية) |
-| 6 | u.com.ly | u.to.com.ly | ستوك three-dimensional | مؤجل (ميزانية) |
+| 5 | s.com.ly | s.to.com.ly | QR و OCR | **تم النقل (legacy)** |
+| 6 | u.com.ly | u.to.com.ly | ستوك three-dimensional | **تم النقل (legacy)** |
 | 7 | n.com.ly | n.to.com.ly | صانع PWA | **تم النقل (legacy)** |
 | 8 | h.com.ly | h.to.com.ly | الكتابة الصوتية | **تم النقل (legacy)** |
 | 9 | i.com.ly | i.to.com.ly | المصروفات | **تم النقل (legacy)** |
@@ -63,3 +65,4 @@
 | 2026-12-28 | s.com.ly | حفظ المصدر الأصلي + نقل S-Scan (QR عبر html5-qrcode وOCR عبر Tesseract.js محلياً) + شطب 105KB أيقونات base64 واستبدالها بأيقونات PNG/manifest.webmanifest/sw.js + شطب Blogger/AdSense/beacon + canonical/OG وروابط الصفحات القانونية + مسار Worker | build ناجح؛ نُشر Pages + Worker؛ فُحص `s.to.com.ly` في Chrome: المكتبات محمّلة، manifest ثابت، صفر أخطاء Console |
 | 2026-12-28 | u.com.ly | حفظ المصدر الأصلي + نقل U Stock Engine Pro (50 مجسماً Three.js + 20 باليتة + MediaRecorder) + شطب إعلانات AdSense (`ca-pub-2257563687323403`) وBlogger/beacon + canonical/OG وPWA + مسار Worker | build ناجح؛ نُشر Pages + Worker؛ فُحص `u.to.com.ly` في Chrome: THREE محمّل، صفر أخطاء Console |
 | 2026-12-28 | n.com.ly.txt | مقارنة الملف المرفق بالمصدر المؤرشف `sites/n/source/index.html` | مطابق بايتاً ببايت (SHA-256)؛ لا تعديل مطلوب |
+| 2026-12-29 | توحيد النطاقات | كتابة `MASTER-PLAN.md`: سقف 30 نطاقاً (10 للبيع + 10 للعمل + 10 جانبية)، 10 مشاريع تركيز (مسودة بانتظار قائمتك)، جدول أبجدي لـ152 نطاقاً موثّقاً وأرشيف كل الخطط السابقة | مبني على PDF التجديد + `RENEWAL-100D.md` + جرد حي Cloudflare (18 Worker و10 Pages في آخر 6 أشهر)؛ `unit.ly` يُجدَّد ويُبقى على hold.ly؛ الكود يُنقل قبل إسقاط أي نطاق |
